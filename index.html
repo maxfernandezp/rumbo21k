@@ -65,6 +65,15 @@ button:focus-visible,summary:focus-visible,.slot:focus-within{outline:3px solid 
 .row .t{font-weight:600}
 .row .t span{display:block;font-weight:400;color:var(--soft);font-size:14px}
 .row .k{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;white-space:nowrap;text-align:right}
+.row{cursor:pointer}
+.row:hover .t{text-decoration:underline;text-decoration-color:var(--slate2);text-underline-offset:3px}
+.row:focus-visible{outline:3px solid var(--slate);outline-offset:2px;border-radius:8px}
+.ficha{margin:4px 0 0}
+.ficha dt{font-weight:600;margin-top:14px}
+.ficha dd{margin:2px 0 0;color:var(--soft)}
+.motiva{background:color-mix(in srgb,var(--coral) 12%,var(--bg));border-radius:14px;padding:14px 16px;margin:18px 0 0;font-size:17px;font-weight:500}
+.fase{display:inline-block;background:var(--card);border-radius:999px;padding:2px 10px;font-size:13px;color:var(--soft);margin-top:6px}
+.que{background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:3px;font-size:15px;margin:-6px auto 14px;display:block;min-height:44px}
 .row.today{background:color-mix(in srgb,var(--coral) 10%,transparent);margin:0 -10px;padding-inline:10px;border-radius:10px}
 .act{width:44px;height:44px;border-radius:50%;border:2px solid var(--slate);background:transparent;padding:0;display:grid;place-items:center;overflow:hidden}
 .act svg{width:20px;height:20px}
@@ -159,6 +168,19 @@ summary span{color:var(--soft);font-size:14px;display:block}
     <p class="msg" id="suM"></p>
     <button class="big alt" id="suOk" disabled>Guardar y marcar hecha</button>
     <button class="big ghost" id="suNo">Cancelar</button>
+  </div>
+</div>
+
+<!-- Hoja con el detalle de cada sesión -->
+<div class="sheet" id="info" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="inT">
+    <h3 id="inT"></h3>
+    <p class="sub" id="inS"></p>
+    <span class="fase" id="inF"></span>
+    <dl class="ficha" id="inX"></dl>
+    <p class="motiva" id="inM"></p>
+    <button class="big alt" id="inGo"></button>
+    <button class="big ghost" id="inNo">Cerrar</button>
   </div>
 </div>
 
@@ -271,7 +293,7 @@ function boton(s){
   return `<span class="act lock" aria-label="Todavía no">${ICO_LOCK}</span>`;
 }
 function filaSesion(s){
-  return `<div class="row${mismoDia(s.f,hoy)?" today":""}">
+  return `<div class="row${mismoDia(s.f,hoy)?" today":""}" data-info="${s.id}" role="button" tabindex="0" aria-label="Ver detalle: ${s.tipo}, ${fmtKm(s.km)} km">
     <div class="d"><b>${fmt(s.f,{weekday:"short"})}</b>${fmt(s.f,{day:"numeric",month:"short"})}</div>
     <div class="t">${s.tipo}<span>${s.desc}</span></div>
     <div class="k">${fmtKm(s.km)} km</div>
@@ -295,6 +317,7 @@ function vistaHoy(){
       <div class="km">${fmtKm(s.km)}<small> km</small></div>
       <div class="type">${s.tipo}</div>
       <p class="desc">${s.desc}</p>
+      <button class="que" data-info="${s.id}">¿De qué se trata?</button>
       <button class="big" data-subir="${s.id}">Subir fotos y marcar hecha</button>
     </div>`;
   } else {
@@ -448,6 +471,82 @@ $("suOk").addEventListener("click", async () => {
   pintar();
 });
 
+// ====== 8a. FICHA de cada sesión: qué es, cómo, para qué y un mensaje para Jo ======
+function ficha(s){
+  const d = s.desc;
+  if (/¡Carrera!/.test(d)) return {que:"El día. 21,1 km por las calles de Santiago.", como:"Los primeros 3 km más lento que tu meta (~7:15/km) para no gastarte. Después asienta en 7:05/km hasta el km 15 y desde ahí, lo que quede. Toma agua en cada puesto y el gel como lo practicaste.", por:"Todo lo que entrenaste desde diciembre ya está en tus piernas."};
+  if (/Test de 10K/.test(d)) return {que:"Un 10K a buen esfuerzo para medir cuánto has mejorado.", como:"Calienta 10 min trotando suave. Parte controlada (~7:15/km) y aprieta desde el km 6. Anota tu tiempo final: lo vamos a usar.", por:"Con este resultado se ajustan los ritmos del plan para lo que viene."};
+  if (/activación/.test(d)) return {que:"Un trote muy cortito para soltar las piernas.", como:"15–20 min muy suave. Si te sientes bien, 3 o 4 aceleraciones cortas al final.", por:"Llegar fresca a lo importante de mañana, sin cansarte."};
+  if (/fuerza/.test(d)) return {que:"Trote suave corto y después 15 min de fuerza.", como:"Trote conversable (8:15–9:00/km). Después, 2 o 3 vueltas de: 12 sentadillas, 10 zancadas por pierna, 15 puentes de glúteo, 30 s de plancha y 15 elevaciones de talón.", por:"Piernas y core fuertes te sostienen la postura en los últimos km y previenen lesiones."};
+  if (/Fartlek/.test(d)) return {que:"Juego de ritmos: cambios cortos entre rápido y suave.", como:"Calienta 10 min suave. Haz los cambios indicados: lo \"alegre\" es rápido pero controlado, como para decir frases cortas. Termina con 5–10 min suave.", por:"Despierta la velocidad sin cansarte de más y te enseña a cambiar de ritmo."};
+  if (/Cuestas/.test(d)) return {que:"Subidas cortas y fuertes.", como:"Busca una subida moderada. Calienta 10 min. Sube 45 s con zancada corta y brazos activos, y baja trotando muy suave. Cierra con 10 min suave.", por:"Fuerza específica para correr: más potencia, mejor técnica y menos lesiones. Y el recorrido de Santiago tiene sus subidas."};
+  if (/Tempo/.test(d)) return {que:"Ritmo \"cómodamente exigente\" sostenido.", como:"Calienta 10–15 min suave. El tempo va a ~6:50/km: puedes decir 2 o 3 palabras, pero no conversar. Termina con 10 min suave.", por:"Sube tu umbral, el ritmo que aguantas mucho rato sin reventarte. Es clave para un 21K."};
+  if (/Series/.test(d)) return {que:"Repeticiones más rápidas con descanso trotando.", como:"Calienta 10–15 min. Cada serie fuerte pero pareja (~6:20–6:30/km): la última tiene que salir igual que la primera. Recupera trotando suave. Cierra con 10 min suave.", por:"Mejora tu capacidad aeróbica, y así el ritmo de carrera se siente más fácil."};
+  if (/Largo|largo/.test(d) || s.tipo === "Largo") {
+    let como = "Suave todo el rato (8:15–9:00/km). Si no puedes conversar, baja el ritmo. Lleva agua si vas a pasar de 1 hora.";
+    if (/últimos/.test(d)) como += " Los últimos km van a 7:05/km: termina fuerte pero controlada.";
+    if (/gel/.test(d)) como += " Prueba un gel a los ~45 min y bebe un poco, para saber cómo te cae.";
+    if (/ropa de carrera/.test(d)) como += " Usa exactamente la ropa y las zapatillas del día de la carrera.";
+    return {que:"La salida larga de la semana.", como, por:"Construye el fondo, lo que más necesitas para los 21K. Cada largo te deja más cerca."};
+  }
+  if (/7:05/.test(d)) return {que:"Bloques al ritmo exacto del día de la carrera.", como:"Calienta 10 min. Corre cada bloque a 7:05/km mirando el reloj: ni más rápido ni más lento. Entre bloques, trote suave.", por:"Que el cuerpo memorice el ritmo de carrera. El 16 de mayo lo vas a sentir natural."};
+  if (/rectas/.test(d)) return {que:"Trote suave con aceleraciones cortas al final.", como:"Trote conversable. Al final, 4–6 rectas de 20 s: aceleras de a poco hasta ir rápida y relajada, sin apretar. Camina o trota 1 min entre cada una.", por:"Mejora la técnica y la zancada sin cansarte."};
+  return {que:"Trote suave.", como:"8:15–9:00/km. La regla: si no puedes conversar, vas muy rápido. Está bien caminar un poco si lo necesitas.", por:"Es la base del plan: la mayor parte del entrenamiento es suave. Así se construye resistencia sin lesionarse."};
+}
+const MENSAJES = [
+  "Jo, cada km de hoy suma para el 16 de mayo.",
+  "Paso a paso, Jo. La constancia le gana al talento.",
+  "Jo, lo difícil es salir por la puerta. Lo demás fluye.",
+  "Hoy no tienes que ser rápida, Jo. Solo tienes que ir.",
+  "Jo, tu yo del 16 de mayo te va a agradecer esta salida.",
+  "Disfruta el camino, Jo. La meta es la celebración.",
+  "Corre con la cabeza, Jo, y termina con el corazón.",
+  "Jo, sin apuro: la que va suave hoy llega fuerte en mayo.",
+  "Un cerro más de la cordillera, Jo. Vas subiendo.",
+  "Jo, confía en el plan. Está hecho para ti.",
+  "Respira, suelta los hombros y a disfrutar, Jo.",
+  "Jo, los días buenos se celebran y los malos se completan.",
+  "Jo, eres más fuerte de lo que crees. Demuéstratelo hoy.",
+  "Sonríe en la selfie, Jo. Este álbum va a ser increíble.",
+  "Un día a la vez, Jo. Así se corren 21 km.",
+  "Jo, hay que ponerle. ¡Vas increíble!",
+  "Jo, en octubre corriste 10K. Mira hasta dónde vas a llegar.",
+  "Hoy se entrena, Jo. En mayo se celebra."
+];
+function mensaje(s){
+  const i = s.w*4 + DIAS.findIndex(d => d.off === s.off);
+  if (i === 0) return "Jo, hoy empieza todo. Primer trote, primer cerro de la cordillera. ¡Vamos!";
+  if (/¡Carrera!/.test(s.desc)) return "Jo, llegó el día. Disfruta cada km: te lo ganaste en 24 semanas. Te espero en la meta.";
+  if (s.w === 23) return "Jo, semana de carrera: menos es más. Guarda la energía para el domingo.";
+  if (/Test de 10K/.test(s.desc)) return "Jo, hoy toca medir. Sin presión: corre tu carrera y que el reloj cuente la historia.";
+  if (/más largo del plan/.test(s.desc)) return "Jo, el largo más largo del plan. Después de hoy, los 21 km son tuyos.";
+  if (/Descarga/.test(PLAN[s.w].f) && s.off === 1) return "Jo, semana de descarga. Descansar también es entrenar.";
+  return MENSAJES[i % MENSAJES.length];
+}
+let infoId = null;
+function abrirInfo(k){
+  const s = POR_ID[k], f = ficha(s); infoId = k;
+  $("inT").textContent = `${s.tipo} · ${fmtKm(s.km)} km`;
+  $("inS").textContent = `${fmt(s.f,{weekday:"long",day:"numeric",month:"long"})} · Semana ${s.w+1}. ${s.desc}.`;
+  $("inF").textContent = PLAN[s.w].f;
+  $("inX").innerHTML = "";
+  [["De qué se trata",f.que],["Cómo hacerlo",f.como],["Para qué sirve",f.por]].forEach(([t,v]) => {
+    const dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = t; dd.textContent = v; $("inX").append(dt, dd);
+  });
+  $("inM").textContent = mensaje(s);
+  const b = $("inGo");
+  if (reg[k]) { b.textContent = "Ver mis fotos"; b.disabled = false; }
+  else if (s.f <= hoy) { b.textContent = "Subir fotos y marcar hecha"; b.disabled = false; }
+  else { b.textContent = "Se desbloquea el " + fmt(s.f,{weekday:"long",day:"numeric",month:"short"}); b.disabled = true; }
+  $("info").hidden = false;
+}
+$("inNo").addEventListener("click", () => { $("info").hidden = true; });
+$("inGo").addEventListener("click", () => {
+  const k = infoId; $("info").hidden = true;
+  if (reg[k]) abrirVer(k); else if (POR_ID[k].f <= hoy) abrirSubir(k);
+});
+
 // ====== 8. VER y BORRAR un registro ======
 let verId = null, confirmar = false;
 function abrirVer(k){
@@ -466,12 +565,14 @@ $("veDel").addEventListener("click", async () => {
   soltarUrls(verId); delete reg[verId];
   $("ver").hidden = true; pintar();
 });
-["subir","ver"].forEach(x => $(x).addEventListener("click", e => { if (e.target.id === x) $(x).hidden = true; }));
-document.addEventListener("keydown", e => { if (e.key === "Escape") { $("subir").hidden = true; $("ver").hidden = true; } });
+["subir","ver","info"].forEach(x => $(x).addEventListener("click", e => { if (e.target.id === x) $(x).hidden = true; }));
+document.addEventListener("keydown", e => { if (e.key === "Escape") { $("subir").hidden = true; $("ver").hidden = true; $("info").hidden = true; }
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".row[data-info]")) { e.preventDefault(); abrirInfo(e.target.dataset.info); } });
 
 document.addEventListener("click", e => {
   const a = e.target.closest("[data-subir]"); if (a) return abrirSubir(a.dataset.subir);
   const v = e.target.closest("[data-ver]"); if (v) return abrirVer(v.dataset.ver);
+  const n = e.target.closest("[data-info]"); if (n) return abrirInfo(n.dataset.info);
   const t = e.target.closest(".tab");
   if (t) { location.hash = t.dataset.v; mostrar(t.dataset.v); window.scrollTo(0,0); }
 });
