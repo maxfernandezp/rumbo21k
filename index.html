@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Rumbo 21K">
+<meta name="theme-color" content="#ffffff">
+<title>Rumbo a los 21K</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, cálido y deportivo
+   IDEA un dorsal de carrera + un álbum de fotos dobles (lo que ves + selfie)
+   PICTURE 24 cerros (alto = km de la semana) que se pintan coral al completarse
+   COLOUR blanco, tinta casi negra, pizarra andina, coral de dorsal
+   TYPE Barlow Condensed (números de dorsal) + Barlow
+   LAYOUT una columna tipo app de 560px; en escritorio centrada */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#15171c,#f1f2f4);--soft:light-dark(#5d6573,#a3a9b5);--line:light-dark(#e4e6ea,#2a2e37);--card:light-dark(#f4f5f7,#1b1e25);--slate:light-dark(#8e9bb3,#46536b);--slate2:light-dark(#c9d1de,#2f3848);--coral:#ff4f3a;--snow:light-dark(#ffffff,#e8ecf2)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.app{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 18px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 96px) max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:38px;text-wrap:balance}
+h2{font-size:26px;margin:22px 0 10px}
+h3{font-size:26px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.sub{color:var(--soft);font-size:15px;margin:4px 0 0}
+.count{text-align:right;flex:none}
+.count .num{font-size:52px;color:var(--coral);display:block}
+.count small{color:var(--soft);font-size:14px}
+.fig{position:relative;height:150px;margin:14px -16px 0}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.stat{background:var(--card);border-radius:12px;padding:10px 12px}
+.stat .num{font-size:26px;display:block;white-space:nowrap}
+.stat span{color:var(--soft);font-size:13px}
+.bib{position:relative;background:var(--coral);color:#fff;border-radius:18px;padding:20px 20px 18px;margin-top:6px}
+.bib::before,.bib::after{content:"";position:absolute;top:12px;width:12px;height:12px;border-radius:50%;background:var(--bg)}
+.bib::before{left:12px}.bib::after{right:12px}
+.bib .when{font-size:15px;text-align:center;opacity:.92}
+.bib .km{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(76px,24vw,112px);line-height:.95;text-align:center;margin:6px 0 2px;white-space:nowrap}
+.bib .km small{font-size:.38em}
+.bib .type{text-align:center;font-weight:600;font-size:19px}
+.bib .desc{text-align:center;margin:6px auto 16px;max-width:30em}
+.bib.rest{background:var(--card);color:var(--ink)}
+.bib.done{background:var(--ink);color:var(--bg)}
+.bib .duo{margin:4px auto 14px;max-width:260px}
+button{font:inherit;cursor:pointer;color:inherit}
+.big{display:block;width:100%;min-height:50px;border:0;border-radius:12px;background:var(--bg);color:var(--ink);font-weight:600;font-size:17px}
+.big.alt{background:var(--coral);color:#fff}
+.big:disabled{opacity:.4;cursor:not-allowed}
+.big.ghost{background:transparent;color:var(--soft);margin-top:6px}
+button:focus-visible,summary:focus-visible,.slot:focus-within{outline:3px solid var(--slate);outline-offset:2px}
+.next{margin-top:14px;color:var(--soft);font-size:15px}
+.row{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto 44px;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .d{font-size:14px;color:var(--soft);line-height:1.2}
+.row .d b{display:block;color:var(--ink);font-size:16px;text-transform:capitalize}
+.row .t{font-weight:600}
+.row .t span{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.row .k{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;white-space:nowrap;text-align:right}
+.row.today{background:color-mix(in srgb,var(--coral) 10%,transparent);margin:0 -10px;padding-inline:10px;border-radius:10px}
+.act{width:44px;height:44px;border-radius:50%;border:2px solid var(--slate);background:transparent;padding:0;display:grid;place-items:center;overflow:hidden}
+.act svg{width:20px;height:20px}
+.act.cam{border-color:var(--coral);color:var(--coral)}
+.act.lock{opacity:.35;cursor:default}
+.act.ok{border-color:var(--coral)}
+.act.ok img{width:100%;height:100%;object-fit:cover}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary b{font-size:17px}
+summary span{color:var(--soft);font-size:14px;display:block}
+.bar{height:6px;background:var(--slate2);border-radius:3px;overflow:hidden;margin-top:6px;width:110px}
+.bar i{display:block;height:100%;background:var(--coral)}
+.duo{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--slate2)}
+.duo>img{width:100%;height:100%;object-fit:cover;display:block}
+.duo .mini{position:absolute;top:8px;left:8px;width:34%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:2px solid #000}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.memo{border:0;background:transparent;padding:0;text-align:left}
+.memo p{margin:6px 0 0;font-size:14px;line-height:1.3}
+.memo p b{text-transform:capitalize}
+.memo p span{color:var(--soft)}
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.empty{background:var(--card);border-radius:14px;padding:22px;text-align:center;color:var(--soft)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(env(safe-area-inset-bottom,0px) + 6px)}
+.tabs div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:560px;gap:4px}
+.tab{min-height:48px;border:0;border-radius:12px;background:transparent;color:var(--soft);font-weight:600;font-size:15px}
+.tab[aria-selected=true]{background:var(--card);color:var(--ink)}
+.sheet{position:fixed;inset:0;z-index:10;background:rgba(10,12,16,.55);display:flex;align-items:flex-end;justify-content:center}
+.panel{background:var(--bg);width:100%;max-width:560px;max-height:100%;overflow-y:auto;border-radius:20px 20px 0 0;padding:20px max(16px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 16px)}
+.panel .sub{margin-bottom:14px}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.slot{position:relative;aspect-ratio:3/4;border:2px dashed var(--slate);border-radius:14px;display:grid;place-items:center;text-align:center;padding:10px;cursor:pointer;overflow:hidden;color:var(--soft);font-size:15px}
+.slot b{display:block;color:var(--ink);font-size:17px}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot.on{border-style:solid;border-color:var(--coral)}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.field{display:block;margin:14px 0 6px;font-weight:600}
+.panel input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.panel .big{margin-top:14px}
+.big.del{background:transparent;color:var(--coral);border:2px solid var(--coral)}
+.msg{color:var(--coral);font-size:14px;min-height:1.4em;margin:8px 0 0}
+.note{color:var(--soft);font-size:13px;margin-top:22px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.bib{animation:pop .35s ease-out}.panel{animation:up .25s ease-out}@keyframes pop{from{transform:scale(.97);opacity:.6}to{transform:none;opacity:1}}@keyframes up{from{transform:translateY(30px)}to{transform:none}}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div>
+      <h1>Rumbo a los 21K</h1>
+      <p class="sub">Maratón de Santiago · 16 de mayo · meta 2:30</p>
+    </div>
+    <div class="count"><span class="num" id="dias">0</span><small>días</small></div>
+  </header>
+
+  <div class="fig" aria-label="Perfil de las 24 semanas, del 1 de diciembre al 16 de mayo: cada cerro es una semana"><svg id="cerros"></svg></div>
+  <div class="stats">
+    <div class="stat"><span class="num" id="sSem">–</span><span>semana</span></div>
+    <div class="stat"><span class="num" id="sSes">–</span><span>sesiones hechas</span></div>
+    <div class="stat"><span class="num" id="sKm">–</span><span>km corridos</span></div>
+  </div>
+
+  <p class="msg" id="aviso" hidden></p>
+  <section id="v-hoy"></section>
+  <section id="v-semana" hidden></section>
+  <section id="v-plan" hidden></section>
+  <section id="v-fotos" hidden></section>
+
+  <p class="note">Plan de 24 semanas, 4 días por semana, meta 2:30 (7:05/km). Suave = poder conversar. Los test de 10K de febrero y abril sirven para ajustar los ritmos. Para marcar una sesión como hecha se suben 2 fotos: lo que ves y una selfie. Todo queda guardado en este teléfono.</p>
+</main>
+
+<nav class="tabs" role="tablist"><div>
+  <button class="tab" role="tab" id="t-hoy" data-v="hoy">Hoy</button>
+  <button class="tab" role="tab" id="t-semana" data-v="semana">Semana</button>
+  <button class="tab" role="tab" id="t-plan" data-v="plan">Plan</button>
+  <button class="tab" role="tab" id="t-fotos" data-v="fotos">Recuerdos</button>
+</div></nav>
+
+<!-- Hoja para subir las 2 fotos -->
+<div class="sheet" id="subir" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="suT">
+    <h3 id="suT">Sesión</h3>
+    <p class="sub" id="suS"></p>
+    <div class="slots">
+      <label class="slot" id="slA"><input class="vh" id="inA" type="file" accept="image/*" capture="environment"><img id="pvA" alt="" hidden><span><b>Lo que ves</b>Cámara trasera</span></label>
+      <label class="slot" id="slB"><input class="vh" id="inB" type="file" accept="image/*" capture="user"><img id="pvB" alt="" hidden><span><b>Selfie</b>Cámara frontal</span></label>
+    </div>
+    <label class="field" for="nota">Nota (opcional)</label>
+    <input type="text" id="nota" maxlength="140" placeholder="¿Cómo te sentiste?">
+    <p class="msg" id="suM"></p>
+    <button class="big alt" id="suOk" disabled>Guardar y marcar hecha</button>
+    <button class="big ghost" id="suNo">Cancelar</button>
+  </div>
+</div>
+
+<!-- Hoja para ver un registro -->
+<div class="sheet" id="ver" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="veT">
+    <h3 id="veT"></h3>
+    <p class="sub" id="veS"></p>
+    <div class="duo" id="veD"></div>
+    <p id="veN"></p>
+    <button class="big alt" id="veOk">Cerrar</button>
+    <button class="big del" id="veDel">Borrar registro</button>
+  </div>
+</div>
+
+<script>
+{
+// ====== 1. DATOS: el plan. Cada sesión es [km, "descripción"] ======
+const S = "Trote suave a 8:15–9:00/km";
+const L = "Largo suave a 8:15–9:00/km";
+const F = "Suave corto + 15 min de fuerza";
+const R = "Suave + 4 rectas de 20 s, rápidas y relajadas";
+const PLAN = [
+  {f:"Base",       ma:[4,S], ju:[5,R], sa:[3,F], dom:[8,L]},
+  {f:"Base",       ma:[5,S], ju:[5,R], sa:[3,F], dom:[8,L]},
+  {f:"Base",       ma:[5,S], ju:[5,"Fartlek: 6 × 1 min a ~6:30 / 1 min suave"], sa:[4,F], dom:[9,L]},
+  {f:"Descarga",   ma:[4,S], ju:[5,R], sa:[3,F], dom:[7,L]},
+  {f:"Base",       ma:[5,S], ju:[6,"Fartlek: 8 × 1 min a ~6:30 / 1 min suave"], sa:[4,F], dom:[10,L]},
+  {f:"Base",       ma:[5,S], ju:[6,"Fartlek: 5 × 2 min a ~6:40 / 1 min suave"], sa:[4,F], dom:[11,L]},
+  {f:"Base",       ma:[6,S], ju:[6,"Cuestas: 6 × 45 s subiendo fuerte, bajada trotando"], sa:[4,F], dom:[12,L]},
+  {f:"Descarga",   ma:[5,S], ju:[5,R], sa:[3,F], dom:[9,L]},
+  {f:"Desarrollo", ma:[6,S], ju:[7,"Tempo: 2 × 8 min a ~6:50 / 3 min suave"], sa:[4,F], dom:[12,L]},
+  {f:"Desarrollo", ma:[6,S], ju:[7,"Series: 5 × 3 min a ~6:20 / 2 min suave"], sa:[5,F], dom:[13,L]},
+  {f:"Desarrollo", ma:[6,S], ju:[8,"Tempo: 2 × 10 min a ~6:50 / 3 min suave"], sa:[5,F], dom:[14,L]},
+  {f:"Descarga + test", ma:[5,S], ju:[6,"Suave + 6 rectas de 20 s"], sa:[3,"Trote de activación 20 min"], dom:[10,"Test de 10K: parte a ~7:15 y aprieta desde el km 6"]},
+  {f:"Desarrollo", ma:[7,S], ju:[8,"Series: 6 × 3 min a ~6:20 / 2 min suave"], sa:[5,F], dom:[15,L]},
+  {f:"Desarrollo", ma:[7,S], ju:[8,"Tempo continuo de 20 min a ~6:50"], sa:[5,F], dom:[16,L]},
+  {f:"Desarrollo", ma:[7,S], ju:[9,"Series: 4 × 5 min a ~6:30 / 2 min suave"], sa:[5,F], dom:[16,"Largo: últimos 3 km a 7:05/km"]},
+  {f:"Descarga",   ma:[5,S], ju:[6,"Suave + 6 rectas de 20 s"], sa:[4,F], dom:[11,L]},
+  {f:"Específico", ma:[7,S], ju:[9,"Tempo: 2 × 12 min a ~6:50 / 3 min suave"], sa:[5,F], dom:[17,L]},
+  {f:"Específico", ma:[8,S], ju:[9,"3 × 2 km a 7:05/km / 3 min suave"], sa:[5,F], dom:[18,"Largo suave; prueba gel e hidratación"]},
+  {f:"Específico", ma:[8,S], ju:[10,"Tempo continuo de 25 min a ~6:50"], sa:[6,F], dom:[16,"Largo: últimos 5 km a 7:05/km"]},
+  {f:"Descarga + test", ma:[6,S], ju:[6,"Suave + 6 rectas de 20 s"], sa:[3,"Trote de activación 20 min"], dom:[10,"Test de 10K: define el ritmo final de carrera"]},
+  {f:"Específico", ma:[8,S], ju:[10,"3 × 3 km a 7:05/km / 3 min suave"], sa:[5,F], dom:[19,"El largo más largo del plan, con la ropa de carrera"]},
+  {f:"Afinamiento", ma:[7,S], ju:[8,"2 × 3 km a 7:05/km"], sa:[5,"Suave corto"], dom:[14,L]},
+  {f:"Afinamiento", ma:[6,S], ju:[7,"4 × 1 km a 7:05/km"], sa:[4,"Suave corto"], dom:[10,L]},
+  {f:"Carrera",    ma:[5,R], ju:[4,"Suave con 3 × 1 min a 7:05/km"], sa:[3,"Trote de activación 15–20 min"], dom:[21.1,"¡Carrera! Meta: 2:30 (7:05/km)"]}
+];
+const DIAS = [{k:"ma",off:1,tipo:"Suave"},{k:"ju",off:3,tipo:"Calidad"},{k:"sa",off:5,tipo:"Suave + fuerza"},{k:"dom",off:6,tipo:"Largo"}];
+const INICIO = new Date(2026,10,30);   // lunes de la semana 1; la primera sesión es el martes 1 dic (los meses parten en 0)
+const CARRERA = new Date(2027,4,16);   // domingo 16 may 2027
+const DIA = 86400000;
+
+// ====== 2. GUARDADO: fotos en IndexedDB (la "bodega" del navegador) ======
+// Modo prueba: abrir el link terminado en #prueba simula el 3 de diciembre y usa una bodega aparte
+const PRUEBA = location.hash === "#prueba";
+const BD = (() => {
+  let p;
+  const abrir = () => p || (p = new Promise((ok, mal) => {
+    const r = indexedDB.open(PRUEBA ? "rumbo21k-prueba" : "rumbo21k", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("reg");
+    r.onsuccess = () => ok(r.result);
+    r.onerror = () => mal(r.error);
+  }));
+  const op = (modo, fn) => abrir().then(db => new Promise((ok, mal) => {
+    const t = db.transaction("reg", modo), q = fn(t.objectStore("reg"));
+    t.oncomplete = () => ok(q && q.result);
+    t.onerror = () => mal(t.error);
+  }));
+  return {
+    poner: (k, v) => op("readwrite", s => s.put(v, k)),
+    borrar: k => op("readwrite", s => s.delete(k)),
+    todo: () => abrir().then(db => new Promise((ok, mal) => {
+      const out = {}, t = db.transaction("reg"), s = t.objectStore("reg");
+      const c = s.openCursor();
+      c.onsuccess = () => { const x = c.result; if (x) { out[x.key] = x.value; x.continue(); } };
+      t.oncomplete = () => ok(out);
+      t.onerror = () => mal(t.error);
+    }))
+  };
+})();
+let reg = {};            // id de sesión -> {a: foto, b: selfie, nota, ts}
+let persistente = true;
+const urls = {};
+const urlDe = (k, cual) => urls[k + cual] || (urls[k + cual] = URL.createObjectURL(reg[k][cual]));
+const soltarUrls = k => ["a","b"].forEach(c => { if (urls[k+c]) { URL.revokeObjectURL(urls[k+c]); delete urls[k+c]; } });
+
+// ====== 3. AYUDANTES ======
+const hoy = PRUEBA ? new Date(2026,11,3) : new Date(); hoy.setHours(0,0,0,0);
+const fecha = (w,off) => new Date(INICIO.getFullYear(), INICIO.getMonth(), INICIO.getDate() + w*7 + off);
+const fmt = (d,o) => d.toLocaleDateString("es-CL", o);
+const mismoDia = (a,b) => a.getTime() === b.getTime();
+const id = (w,off) => w + "-" + off;
+const kmSemana = w => DIAS.reduce((s,d) => s + PLAN[w][d.k][0], 0);
+const semActual = Math.min(23, Math.max(0, Math.floor((hoy - INICIO) / (7*DIA))));
+const sesion = (w,d) => ({id:id(w,d.off), w, off:d.off, tipo:d.tipo, km:PLAN[w][d.k][0], desc:PLAN[w][d.k][1], f:fecha(w,d.off)});
+const TODAS = PLAN.flatMap((_,w) => DIAS.map(d => sesion(w,d)));
+const POR_ID = Object.fromEntries(TODAS.map(s => [s.id, s]));
+const fmtKm = k => String(k).replace(".", ",");
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hechas = () => TODAS.filter(s => reg[s.id]);
+const ICO_CAM = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>`;
+const ICO_LOCK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
+const duo = k => `<img src="${urlDe(k,"a")}" alt="Lo que veía"><img class="mini" src="${urlDe(k,"b")}" alt="Selfie">`;
+
+// ====== 4. PANTALLAS ======
+function boton(s){
+  if (reg[s.id]) return `<button class="act ok" data-ver="${s.id}" aria-label="Ver fotos"><img src="${urlDe(s.id,"b")}" alt=""></button>`;
+  if (s.f <= hoy) return `<button class="act cam" data-subir="${s.id}" aria-label="Subir fotos y marcar hecha">${ICO_CAM}</button>`;
+  return `<span class="act lock" aria-label="Todavía no">${ICO_LOCK}</span>`;
+}
+function filaSesion(s){
+  return `<div class="row${mismoDia(s.f,hoy)?" today":""}">
+    <div class="d"><b>${fmt(s.f,{weekday:"short"})}</b>${fmt(s.f,{day:"numeric",month:"short"})}</div>
+    <div class="t">${s.tipo}<span>${s.desc}</span></div>
+    <div class="k">${fmtKm(s.km)} km</div>
+    ${boton(s)}
+  </div>`;
+}
+
+function vistaHoy(){
+  const s = TODAS.find(x => mismoDia(x.f,hoy));
+  const prox = TODAS.find(x => x.f > hoy);
+  const pend = TODAS.filter(x => x.f < hoy && x.w === semActual && !reg[x.id]);
+  let html;
+  if (hoy > CARRERA) {
+    html = `<div class="bib done"><div class="when">16 de mayo</div><div class="km">21,1<small> km</small></div><div class="type">¡Lo lograste!</div><p class="desc">Mira todo tu camino en Recuerdos.</p></div>`;
+  } else if (s && reg[s.id]) {
+    html = `<div class="bib done"><div class="when">Hoy · Semana ${s.w+1}</div><div class="type">${s.tipo}, ${fmtKm(s.km)} km. ¡Hecha!</div>
+      <button class="duo" data-ver="${s.id}" style="display:block;width:100%;border:0;padding:0">${duo(s.id)}</button></div>`;
+  } else if (s) {
+    html = `<div class="bib">
+      <div class="when">Hoy, ${fmt(s.f,{weekday:"long",day:"numeric",month:"long"})} · Semana ${s.w+1}</div>
+      <div class="km">${fmtKm(s.km)}<small> km</small></div>
+      <div class="type">${s.tipo}</div>
+      <p class="desc">${s.desc}</p>
+      <button class="big" data-subir="${s.id}">Subir fotos y marcar hecha</button>
+    </div>`;
+  } else {
+    const antes = hoy < INICIO;
+    html = `<div class="bib rest">
+      <div class="when">${antes ? "El plan parte el martes 1 de diciembre" : "Hoy, " + fmt(hoy,{weekday:"long",day:"numeric",month:"long"})}</div>
+      <div class="km">${antes ? "Listos" : "Descanso"}</div>
+      <p class="desc">${antes ? "Primera semana: 4 salidas suaves, con el largo de 8 km el domingo." : "El descanso también es entrenamiento. Camina, elonga, duerme bien."}</p>
+    </div>`;
+  }
+  if (pend.length) html += `<p class="next">Te falta subir: ${pend.map(x => `<b>${x.tipo} del ${fmt(x.f,{weekday:"long"})}</b>`).join(", ")}. Lo puedes hacer en Semana.</p>`;
+  if (prox && !(s && prox === s)) html += `<p class="next">Próxima: <b>${fmt(prox.f,{weekday:"long",day:"numeric",month:"short"})}</b> · ${prox.tipo}, ${fmtKm(prox.km)} km</p>`;
+  return html;
+}
+
+function vistaSemana(){
+  const w = semActual;
+  return `<h2>Semana ${w+1} · ${PLAN[w].f}</h2>` + DIAS.map(d => filaSesion(sesion(w,d))).join("");
+}
+
+function vistaPlan(){
+  return `<h2>Las 24 semanas</h2>` + PLAN.map((p,w) => {
+    const n = DIAS.filter(d => reg[id(w,d.off)]).length;
+    return `<details${w===semActual?" open":""}>
+      <summary><div><b>Semana ${w+1} · ${p.f}</b><span>${fmt(fecha(w,1),{day:"numeric",month:"short"})} – ${fmt(fecha(w,6),{day:"numeric",month:"short"})} · ${fmtKm(kmSemana(w))} km</span></div>
+      <div class="bar" aria-label="${n} de 4 hechas"><i style="width:${n*25}%"></i></div></summary>
+      ${DIAS.map(d => filaSesion(sesion(w,d))).join("")}
+    </details>`;
+  }).join("");
+}
+
+function vistaFotos(){
+  const hs = hechas();
+  if (!hs.length) return `<h2>Recuerdos</h2><div class="empty">Aquí se va armando el álbum del camino a los 21K. Cada sesión hecha suma una foto de lo que ves y una selfie.</div>`;
+  const km = hs.reduce((a,s) => a + s.km, 0);
+  const semanas = PLAN.filter((_,w) => DIAS.every(d => reg[id(w,d.off)])).length;
+  const largo = Math.max(...hs.map(s => s.km));
+  const cumpl = Math.round(100 * hs.length / Math.max(1, TODAS.filter(s => s.f <= hoy).length));
+  return `<h2>Recuerdos</h2>
+    <div class="sum">
+      <div class="stat"><span class="num">${fmtKm(Math.round(km*10)/10)} km</span><span>corridos en ${hs.length} ${hs.length===1?"sesión":"sesiones"}</span></div>
+      <div class="stat"><span class="num">${fmtKm(largo)} km</span><span>la salida más larga</span></div>
+      <div class="stat"><span class="num">${semanas}</span><span>semanas completas</span></div>
+      <div class="stat"><span class="num">${cumpl}%</span><span>de las sesiones a la fecha</span></div>
+    </div>
+    <div class="gal">${hs.slice().reverse().map(s => `<button class="memo" data-ver="${s.id}"><div class="duo">${duo(s.id)}</div>
+      <p><b>${fmt(s.f,{weekday:"short",day:"numeric",month:"short"})}</b><br><span>${s.tipo} · ${fmtKm(s.km)} km</span></p></button>`).join("")}</div>`;
+}
+
+// ====== 5. EL DIBUJO: la cordillera de semanas ======
+const svg = document.getElementById("cerros");
+function dibujar(){
+  const W = svg.clientWidth, H = svg.clientHeight;
+  if (!W) return;
+  const max = Math.max(...PLAN.map((_,w) => kmSemana(w)));
+  const paso = W / 24, base = H - 18;
+  let out = "";
+  PLAN.forEach((_,w) => {
+    const cx = paso*w + paso/2, alto = (kmSemana(w)/max) * (base - 14);
+    const n = DIAS.filter(d => reg[id(w,d.off)]).length;
+    const col = n===4 ? "var(--coral)" : (w===semActual ? "var(--slate)" : "var(--slate2)");
+    const ancho = paso*1.25, top = base - alto;
+    out += `<polygon points="${cx-ancho},${base} ${cx},${top} ${cx+ancho},${base}" fill="${col}"/>`;
+    out += `<polygon points="${cx-ancho*.22},${top+alto*.18} ${cx},${top} ${cx+ancho*.22},${top+alto*.18}" fill="var(--snow)" opacity=".9"/>`;
+    if (w===semActual) out += `<circle cx="${cx}" cy="${top-8}" r="4.5" fill="var(--coral)"/>`;
+  });
+  const fx = paso*23.5, fy = base - (base-14) * (kmSemana(23)/max);
+  out += `<line x1="${fx}" y1="${fy}" x2="${fx}" y2="${fy-14}" stroke="var(--ink)" stroke-width="2"/><polygon points="${fx},${fy-14} ${fx+11},${fy-10} ${fx},${fy-6}" fill="var(--coral)"/>`;
+  out += `<rect x="0" y="${base}" width="${W}" height="${H-base}" fill="var(--bg)"/>`;
+  out += `<text x="16" y="${H-2}" font-size="13" fill="var(--soft)">1 dic</text><text x="${W-16}" y="${H-2}" font-size="13" fill="var(--soft)" text-anchor="end">16 may</text>`;
+  svg.innerHTML = out;
+}
+const ro = new ResizeObserver(dibujar); ro.observe(svg);
+
+// ====== 6. PINTAR y navegación ======
+const VISTAS = ["hoy","semana","plan","fotos"];
+function pintar(){
+  document.getElementById("dias").textContent = Math.max(0, Math.round((CARRERA - hoy)/DIA));
+  document.getElementById("sSem").textContent = (hoy < INICIO ? 0 : semActual+1) + "/24";
+  const hs = hechas();
+  document.getElementById("sSes").textContent = hs.length + "/" + TODAS.length;
+  document.getElementById("sKm").textContent = fmtKm(Math.round(hs.reduce((a,s)=>a+s.km,0)*10)/10);
+  const abiertas = [...document.querySelectorAll("#v-plan details")].map(d => d.open);
+  document.getElementById("v-hoy").innerHTML = vistaHoy();
+  document.getElementById("v-semana").innerHTML = vistaSemana();
+  document.getElementById("v-plan").innerHTML = vistaPlan();
+  document.getElementById("v-fotos").innerHTML = vistaFotos();
+  if (abiertas.length) document.querySelectorAll("#v-plan details").forEach((d,i) => d.open = abiertas[i]);
+  dibujar();
+}
+function mostrar(v){
+  if (!VISTAS.includes(v)) v = "hoy";
+  VISTAS.forEach(x => {
+    document.getElementById("v-"+x).hidden = x!==v;
+    document.getElementById("t-"+x).setAttribute("aria-selected", x===v);
+  });
+}
+
+// ====== 7. SUBIR FOTOS: las 2 son obligatorias para marcar hecha ======
+const $ = i => document.getElementById(i);
+let actual = null, fotoA = null, fotoB = null;
+
+function comprimir(file){            // achica la foto a 1280 px para que no pese tanto
+  return new Promise((ok, mal) => {
+    const u = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth*k); c.height = Math.round(img.naturalHeight*k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u);
+      c.toBlob(b => b ? ok(b) : mal(new Error("sin imagen")), "image/jpeg", 0.82);
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); mal(new Error("no se pudo leer")); };
+    img.src = u;
+  });
+}
+function abrirSubir(k){
+  const s = POR_ID[k]; actual = k; fotoA = fotoB = null;
+  $("suT").textContent = `${s.tipo} · ${fmtKm(s.km)} km`;
+  $("suS").textContent = `${fmt(s.f,{weekday:"long",day:"numeric",month:"long"})}. Sube las dos fotos para marcarla como hecha.`;
+  ["A","B"].forEach(x => { $("pv"+x).hidden = true; $("pv"+x).removeAttribute("src"); $("sl"+x).classList.remove("on"); $("in"+x).value = ""; });
+  $("nota").value = ""; $("suM").textContent = ""; $("suOk").disabled = true;
+  $("subir").hidden = false;
+}
+async function elegir(x, file){
+  if (!file) return;
+  $("suM").textContent = "";
+  try {
+    const b = await comprimir(file);
+    if (x === "A") fotoA = b; else fotoB = b;
+    const pv = $("pv"+x);
+    if (pv.src) URL.revokeObjectURL(pv.src);
+    pv.src = URL.createObjectURL(b); pv.hidden = false;
+    $("sl"+x).classList.add("on");
+  } catch(e) { $("suM").textContent = "No pude leer esa foto. Prueba con otra."; }
+  $("suOk").disabled = !(fotoA && fotoB);
+}
+$("inA").addEventListener("change", e => elegir("A", e.target.files[0]));
+$("inB").addEventListener("change", e => elegir("B", e.target.files[0]));
+$("suNo").addEventListener("click", () => { $("subir").hidden = true; });
+$("suOk").addEventListener("click", async () => {
+  if (!(fotoA && fotoB)) return;
+  const r = {a:fotoA, b:fotoB, nota:$("nota").value.trim(), ts:Date.now()};
+  $("suOk").disabled = true;
+  try { if (persistente) await BD.poner(actual, r); }
+  catch(e) { persistente = false; }
+  reg[actual] = r;
+  avisar();
+  $("subir").hidden = true;
+  pintar();
+});
+
+// ====== 8. VER y BORRAR un registro ======
+let verId = null, confirmar = false;
+function abrirVer(k){
+  const s = POR_ID[k], r = reg[k]; verId = k; confirmar = false;
+  $("veT").textContent = `${s.tipo} · ${fmtKm(s.km)} km`;
+  $("veS").textContent = `${fmt(s.f,{weekday:"long",day:"numeric",month:"long"})} · Semana ${s.w+1}`;
+  $("veD").innerHTML = duo(k);
+  $("veN").textContent = r.nota ? "“" + r.nota + "”" : "";
+  $("veDel").textContent = "Borrar registro";
+  $("ver").hidden = false;
+}
+$("veOk").addEventListener("click", () => { $("ver").hidden = true; });
+$("veDel").addEventListener("click", async () => {
+  if (!confirmar) { confirmar = true; $("veDel").textContent = "¿Segura? Toca de nuevo para borrar"; return; }
+  try { if (persistente) await BD.borrar(verId); } catch(e) {}
+  soltarUrls(verId); delete reg[verId];
+  $("ver").hidden = true; pintar();
+});
+["subir","ver"].forEach(x => $(x).addEventListener("click", e => { if (e.target.id === x) $(x).hidden = true; }));
+document.addEventListener("keydown", e => { if (e.key === "Escape") { $("subir").hidden = true; $("ver").hidden = true; } });
+
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-subir]"); if (a) return abrirSubir(a.dataset.subir);
+  const v = e.target.closest("[data-ver]"); if (v) return abrirVer(v.dataset.ver);
+  const t = e.target.closest(".tab");
+  if (t) { location.hash = t.dataset.v; mostrar(t.dataset.v); window.scrollTo(0,0); }
+});
+window.addEventListener("hashchange", () => mostrar(location.hash.slice(1)));
+
+function avisar(){
+  const m = $("aviso");
+  m.hidden = persistente && !PRUEBA;
+  m.textContent = PRUEBA ? "Modo prueba: simulando el jueves 3 de diciembre. Lo que subas aquí no se mezcla con el plan real." : "Este navegador no deja guardar fotos: lo que subas se perderá al cerrar la app.";
+}
+
+// ====== 9. ARRANQUE: cargar fotos guardadas y pintar ======
+avisar();
+pintar();
+mostrar(location.hash.slice(1));
+(async () => {
+  try { reg = await BD.todo(); }
+  catch(e) { persistente = false; reg = {}; }
+  avisar();
+  pintar();
+})();
+}
+</script>
+</body>
+</html>
