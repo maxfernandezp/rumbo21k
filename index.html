@@ -11,41 +11,44 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700&family=Familjen+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday, cálido y deportivo
-   IDEA un dorsal de carrera + un álbum de fotos dobles (lo que ves + selfie)
-   PICTURE 24 cerros (alto = km de la semana) que se pintan coral al completarse
-   COLOUR blanco, tinta casi negra, pizarra andina, coral de dorsal
-   TYPE Barlow Condensed (números de dorsal) + Barlow
+/* VOICE everyday, energía de día de carrera
+   IDEA el dorsal de la Maratón de Santiago + un álbum de fotos dobles (lo que ves + selfie)
+   PICTURE el skyline de Santiago con la cordillera: la torre tiene 24 pisos, uno por semana, y se van encendiendo en naranjo
+   COLOUR blanco, azul intenso, naranjo y ámbar (paleta de la maratón), cielo celeste
+   TYPE Familjen Grotesk (títulos y texto) + Barlow Condensed cursiva solo para los números grandes (sello de la maratón)
    LAYOUT una columna tipo app de 560px; en escritorio centrada */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#15171c,#f1f2f4);--soft:light-dark(#5d6573,#a3a9b5);--line:light-dark(#e4e6ea,#2a2e37);--card:light-dark(#f4f5f7,#1b1e25);--slate:light-dark(#8e9bb3,#46536b);--slate2:light-dark(#c9d1de,#2f3848);--coral:#ff4f3a;--snow:light-dark(#ffffff,#e8ecf2)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1033);--ink:light-dark(#0d1440,#f2f4ff);--soft:light-dark(#4f5a7a,#aab3d6);--line:light-dark(#e3e7f2,#232b5e);--card:light-dark(#f2f5fb,#141b4a);--slate:light-dark(#8f9cc4,#4a578f);--slate2:light-dark(#d3dbee,#26306a);--coral:#ff6a00;--rojo:#ff4f12;--ambar:#ffba00;--azul:light-dark(#001fbd,#5c7bff);--snow:light-dark(#ffffff,#e8ecf2);--cielo1:light-dark(#9fd0ff,#0a1450);--cielo2:light-dark(#e9f5ff,#1e2f86);--monte1:light-dark(#cfdcf1,#34458a);--monte2:light-dark(#a9bde0,#253473);--edif:light-dark(#1a2a8c,#060a28);--vidrio:light-dark(#3150c9,#1a2670)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .app{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 18px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 96px) max(16px,env(safe-area-inset-left,0px))}
-h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05;margin:0}
-h1{font-size:38px;text-wrap:balance}
-h2{font-size:26px;margin:22px 0 10px}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;font-weight:500;letter-spacing:-.03em;line-height:1.05;margin:0}
+.num{font-family:"Barlow Condensed","Familjen Grotesk",sans-serif;font-weight:700;font-style:italic;letter-spacing:-.01em;line-height:1.05;font-variant-numeric:tabular-nums}
+h1{font-size:40px}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .ln>span{display:block}
+h2{font-size:26px;margin:26px 0 12px}
 h3{font-size:26px}
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .sub{color:var(--soft);font-size:15px;margin:4px 0 0}
 .count{text-align:right;flex:none}
-.count .num{font-size:52px;color:var(--coral);display:block}
+.count .num{font-size:56px;color:var(--coral);display:block;font-style:italic}
 .count small{color:var(--soft);font-size:14px}
-.fig{position:relative;height:150px;margin:14px -16px 0}
+.fig{position:relative;height:190px;margin:14px -16px 0}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
 .stat{background:var(--card);border-radius:12px;padding:10px 12px}
 .stat .num{font-size:26px;display:block;white-space:nowrap}
 .stat span{color:var(--soft);font-size:13px}
-.bib{position:relative;background:var(--coral);color:#fff;border-radius:18px;padding:20px 20px 18px;margin-top:6px}
+.bib{position:relative;background:linear-gradient(135deg,var(--rojo) 0%,var(--coral) 55%,#ff9c00 100%);color:#fff;overflow:hidden;border-radius:18px;padding:20px 20px 18px;margin-top:6px}
 .bib::before,.bib::after{content:"";position:absolute;top:12px;width:12px;height:12px;border-radius:50%;background:var(--bg)}
 .bib::before{left:12px}.bib::after{right:12px}
 .bib .when{font-size:15px;text-align:center;opacity:.92}
-.bib .km{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(76px,24vw,112px);line-height:.95;text-align:center;margin:6px 0 2px;white-space:nowrap}
+.bib .km{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-style:italic;font-size:clamp(76px,24vw,112px);line-height:.95;text-align:center;margin:6px 0 2px;white-space:nowrap}
 .bib .km small{font-size:.38em}
 .bib .type{text-align:center;font-weight:600;font-size:19px}
 .bib .desc{text-align:center;margin:6px auto 16px;max-width:30em}
@@ -54,7 +57,7 @@ h3{font-size:26px}
 .bib .duo{margin:4px auto 14px;max-width:260px}
 button{font:inherit;cursor:pointer;color:inherit}
 .big{display:block;width:100%;min-height:50px;border:0;border-radius:12px;background:var(--bg);color:var(--ink);font-weight:600;font-size:17px}
-.big.alt{background:var(--coral);color:#fff}
+.big.alt{background:var(--azul);color:#fff}
 .big:disabled{opacity:.4;cursor:not-allowed}
 .big.ghost{background:transparent;color:var(--soft);margin-top:6px}
 button:focus-visible,summary:focus-visible,.slot:focus-within{outline:3px solid var(--slate);outline-offset:2px}
@@ -64,7 +67,7 @@ button:focus-visible,summary:focus-visible,.slot:focus-within{outline:3px solid 
 .row .d b{display:block;color:var(--ink);font-size:16px;text-transform:capitalize}
 .row .t{font-weight:600}
 .row .t span{display:block;font-weight:400;color:var(--soft);font-size:14px}
-.row .k{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;white-space:nowrap;text-align:right}
+.row .k{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:700;font-size:23px;white-space:nowrap;text-align:right}
 .row{cursor:pointer}
 .row:hover .t{text-decoration:underline;text-decoration-color:var(--slate2);text-underline-offset:3px}
 .row:focus-visible{outline:3px solid var(--slate);outline-offset:2px;border-radius:8px}
@@ -99,9 +102,9 @@ summary span{color:var(--soft);font-size:14px;display:block}
 .sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:18px}
 .empty{background:var(--card);border-radius:14px;padding:22px;text-align:center;color:var(--soft)}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(env(safe-area-inset-bottom,0px) + 6px)}
-.tabs div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:560px;gap:4px}
-.tab{min-height:48px;border:0;border-radius:12px;background:transparent;color:var(--soft);font-weight:600;font-size:15px}
-.tab[aria-selected=true]{background:var(--card);color:var(--ink)}
+.tabs div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:560px;gap:0}
+.tab{min-height:48px;border:0;border-radius:12px;background:transparent;color:var(--soft);font-weight:600;font-size:14px;padding:0 2px}
+.tab[aria-selected=true]{background:var(--card);color:var(--azul)}
 .sheet{position:fixed;inset:0;z-index:10;background:rgba(10,12,16,.55);display:flex;align-items:flex-end;justify-content:center}
 .panel{background:var(--bg);width:100%;max-width:560px;max-height:100%;overflow-y:auto;border-radius:20px 20px 0 0;padding:20px max(16px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 16px)}
 .panel .sub{margin-bottom:14px}
@@ -117,24 +120,193 @@ summary span{color:var(--soft);font-size:14px;display:block}
 .big.del{background:transparent;color:var(--coral);border:2px solid var(--coral)}
 .msg{color:var(--coral);font-size:14px;min-height:1.4em;margin:8px 0 0}
 .note{color:var(--soft);font-size:13px;margin-top:22px}
+.bib .pts{display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;padding:2px 12px;font-weight:600;font-size:15px;margin-top:6px}
+.bib .centro{text-align:center}
+.alitas{background:#001fbd;color:#fff;border-radius:18px;padding:18px}
+.alitas-top{display:grid;grid-template-columns:124px minmax(0,1fr);gap:14px;align-items:center}
+.alitas .balde{width:124px;height:151px}
+.alitas .num{font-size:clamp(56px,17vw,80px);line-height:.95;white-space:nowrap}
+.alitas .num small{font-size:.3em;font-style:normal;font-family:"Familjen Grotesk",sans-serif;font-weight:500}
+.alitas p{margin:6px 0 0;font-size:15px}
+.cupos{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:14px;color:rgba(255,255,255,.16)}
+.alita{width:100%;height:auto;aspect-ratio:1}
+.baldes{display:grid;gap:10px}
+.balde-fila{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px}
+.balde-fila .balde{width:60px;height:73px}
+.balde-fila b{display:block}
+.balde-fila span{color:var(--soft);font-size:14px}
+.balde-fila.ok{opacity:.65}
+.canjear{width:auto;min-height:44px;padding:0 16px;font-size:15px}
+.nivel{background:#001fbd;color:#fff;border-radius:18px;padding:20px}
+.nivel .num{font-size:clamp(64px,20vw,96px);font-style:italic;line-height:.95;white-space:nowrap}
+.nivel .num small{font-size:.32em;font-style:normal}
+.nivel p{margin:6px 0 0}
+.nivel .barra{height:10px;background:rgba(255,255,255,.25);border-radius:5px;overflow:hidden;margin-top:12px}
+.nivel .barra i{display:block;height:100%;background:var(--ambar)}
+.desglose{margin-top:12px}
+.desglose div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.desglose b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.logros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.logro{background:var(--card);border-radius:14px;padding:12px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start}
+.logro svg{width:40px;height:40px}
+.logro b{display:block;line-height:1.2}
+.logro span{display:block;color:var(--soft);font-size:13px;line-height:1.3;margin-top:2px}
+.logro em{font-style:normal;font-weight:600;font-size:13px;color:var(--coral)}
+.logro.off{opacity:.5}
+.logro.off svg{filter:grayscale(1)}
+.premio{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.premio b{white-space:nowrap}
+.premio.ok span{font-weight:600}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);transform:translateX(-50%);z-index:20;background:var(--azul);color:#fff;border-radius:14px;padding:12px 18px;font-weight:600;box-shadow:0 8px 24px rgba(0,20,120,.3);max-width:min(92vw,420px);text-align:center}
+.toast big{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-style:italic;font-size:34px;line-height:1;color:var(--ambar)}
+/* Movimiento (tasteskill motion.md): hover 150ms, salida 120ms, presión 90ms, una sola curva */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--ease-enter:cubic-bezier(.22,1,.36,1)}
+.big,.tab,.act,.que,.memo,.row{transition:transform 120ms var(--ease),background-color 120ms var(--ease),box-shadow 120ms var(--ease),filter 120ms var(--ease)}
+.big:active:not(:disabled),.act:active,.tab:active{transform:translateY(1px) scale(.985);transition-duration:90ms}
+.row:active{transform:scale(.995);transition-duration:90ms}
+.memo .duo>img:first-child{transition:transform 400ms var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .big:hover:not(:disabled){transform:translateY(-1px);filter:brightness(.9);transition-duration:150ms}
+  .big.ghost:hover{filter:none;background:var(--card)}
+  .act:hover{transform:translateY(-1px);transition-duration:150ms}
+  .tab:hover{color:var(--ink)}
+  .memo:hover{transform:translateY(-2px);transition-duration:180ms}
+  .memo:hover .duo>img:first-child{transform:scale(1.03);transition-duration:600ms}
+}
+button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within{outline:2px solid var(--azul);outline-offset:2px;transition:none}
+/* Pestañas: un indicador que viaja solo con transform */
+.tabs div{position:relative}
+.tab-ind{position:absolute;left:0;top:0;bottom:0;width:20%;border-radius:12px;background:var(--card);transition:transform 240ms cubic-bezier(.65,0,.35,1);pointer-events:none}
+.tab{position:relative;z-index:1}
+.tab[aria-selected=true]{background:transparent}
+/* Entrada al abrir: el título sube línea a línea, luego lo demás; la torre se asienta */
+@media (prefers-reduced-motion:no-preference){
+  h1 .ln>span{animation:sube 700ms var(--ease-enter) both}
+  h1 .ln:nth-child(2)>span{animation-delay:80ms}
+  .top .sub,.count,.stats,#v-hoy{animation:aparece 520ms var(--ease-enter) both}
+  .top .sub{animation-delay:420ms}.count{animation-delay:480ms}.stats{animation-delay:540ms}#v-hoy{animation-delay:600ms}
+  #cerros{animation:asienta 900ms var(--ease-enter) both}
+  @keyframes sube{from{transform:translateY(105%)}to{transform:none}}
+  @keyframes aparece{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes asienta{from{transform:scale(.98)}to{transform:none}}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Chicken Jo: la mascota que vive en el dibujo de Santiago */
+.pollo{position:absolute;left:5%;bottom:4px;width:64px;height:74px;border:0;background:none;padding:0;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
+.pollo svg{width:100%;height:100%;overflow:visible;display:block}
+.pollo .p-cuerpo{transform-box:fill-box;transform-origin:50% 100%}
+.pollo .p-ala{transform-box:fill-box;transform-origin:80% 20%}
+.pollo .p-pata{transform-box:fill-box;transform-origin:50% 0%}
+.pollo .p-ojo{transform-box:fill-box;transform-origin:50% 50%}
+.pollo .p-dormido{display:none}
+.pollo.duerme .p-ojo{display:none}
+.pollo.duerme .p-dormido{display:inline}
+.globo{position:absolute;left:4%;bottom:84px;max-width:min(56%,240px);background:#fff;color:#0d1440;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.3;font-weight:500;box-shadow:0 4px 14px rgba(0,20,120,.15);z-index:3;transition:opacity 200ms var(--ease),transform 200ms var(--ease)}
+.globo::after{content:"";position:absolute;left:28px;bottom:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+.globo.oculto{opacity:0;transform:translateY(6px);pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .pollo .p-cuerpo{animation:respira 2.4s ease-in-out infinite}
+  .pollo.parpadea .p-ojo{transform:scaleY(.1)}
+  .pollo.saluda .p-ala{animation:saluda 300ms ease-in-out 3 alternate}
+  .pollo.salta{animation:salta 600ms var(--ease-enter)}
+  .pollo.corre .p-pata.i{animation:paso 280ms ease-in-out infinite alternate}
+  .pollo.corre .p-pata.d{animation:paso 280ms ease-in-out infinite alternate-reverse}
+  .pollo.corre .p-cuerpo{animation:trote 280ms ease-in-out infinite alternate}
+  .pollo.duerme .p-cuerpo{animation:respira 3.6s ease-in-out infinite}
+  @keyframes respira{0%,100%{transform:none}50%{transform:translateY(-2px) scaleY(1.02)}}
+  @keyframes saluda{from{transform:rotate(0)}to{transform:rotate(-55deg)}}
+  @keyframes salta{0%,100%{transform:none}40%{transform:translateY(-22px)}70%{transform:translateY(0) scaleY(.92)}}
+  @keyframes paso{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+  @keyframes trote{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+}
+/* Coach Chicken Jo en la ficha */
+.coach{display:grid;grid-template-columns:80px minmax(0,1fr);gap:12px;align-items:start;margin-top:14px}
+.coach>svg{width:80px;height:98px;overflow:visible}
+.coach .p-cuerpo{transform-box:fill-box;transform-origin:50% 100%}
+.coach .c-tabla{transform-box:fill-box;transform-origin:20% 80%}
+.burbuja{position:relative;background:var(--card);border-radius:16px;padding:6px 16px 14px}
+.burbuja::before{content:"";position:absolute;left:-8px;top:26px;border:8px solid transparent;border-right-color:var(--card);border-left:0}
+.burbuja .quien{margin:8px 0 0;font-size:13px;font-weight:600;color:var(--coral)}
+.burbuja .ficha dt:first-of-type{margin-top:6px}
+@media (prefers-reduced-motion:no-preference){
+  .coach .p-cuerpo{animation:respira 2.4s ease-in-out infinite}
+  #info:not([hidden]) .coach .c-tabla{animation:anota 500ms var(--ease-enter) 250ms 2 alternate}
+  @keyframes anota{from{transform:rotate(0)}to{transform:rotate(-12deg)}}
+}
+/* Celebración al completar un entrenamiento */
+.fiesta{position:fixed;inset:0;z-index:30;background:rgba(5,10,40,.6);display:grid;place-items:center;padding:16px}
+.fiesta .caja{position:relative;width:min(360px,100%);background:var(--bg);border-radius:24px;padding:18px 18px 16px;text-align:center;overflow:hidden}
+.escenario{position:relative;overflow:hidden;height:200px;margin:-4px -18px 4px;background:linear-gradient(180deg,#ffd27a,#ff9c00 70%,#ff6a00)}
+.escenario .cj{position:absolute;left:50%;bottom:8px;width:150px;height:160px;margin-left:-75px;overflow:visible}
+.cj .ala{transform-box:fill-box}
+.cj .ala.l{transform-origin:90% 70%}
+.cj .ala.r{transform-origin:10% 70%}
+.regalo{position:absolute;bottom:14px;width:54px;height:54px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.regalo.l{left:calc(50% - 98px)}.regalo.r{right:calc(50% - 98px)}
+.regalo svg{width:100%;height:100%}
+.confeti{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px}
+.fiesta h3{font-size:30px;margin-top:6px}
+.fiesta .fmsg{margin:6px 0 0;font-size:17px;color:var(--ink)}
+.fiesta .premio-txt{display:inline-block;margin-top:12px;background:var(--card);border-radius:999px;padding:6px 14px;font-weight:600}
+.fiesta .extra{margin:10px 0 0;color:var(--coral);font-weight:600}
+@media (prefers-reduced-motion:no-preference){
+  .fiesta .caja{animation:up 260ms var(--ease-enter)}
+  .cj .ala.l{animation:aleteaL 220ms ease-in-out infinite alternate}
+  .cj .ala.r{animation:aleteaR 220ms ease-in-out infinite alternate}
+  .cj .cuerpo-cj{animation:brinca 440ms ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+  .regalo.l{animation:daL 900ms var(--ease-enter) 450ms both}
+  .regalo.r{animation:daR 900ms var(--ease-enter) 600ms both}
+  .confeti{animation:cae 1.8s linear both}
+  @keyframes aleteaL{from{transform:rotate(10deg)}to{transform:rotate(-35deg)}}
+  @keyframes aleteaR{from{transform:rotate(-10deg)}to{transform:rotate(35deg)}}
+  @keyframes brinca{from{transform:none}to{transform:translateY(-6px)}}
+  @keyframes daL{0%{transform:translate(40px,-80px) scale(.2) rotate(-40deg);opacity:0}40%{opacity:1}70%{transform:translate(-4px,-30px) scale(1.1) rotate(10deg)}100%{transform:none}}
+  @keyframes daR{0%{transform:translate(-40px,-80px) scale(.2) rotate(40deg);opacity:0}40%{opacity:1}70%{transform:translate(4px,-30px) scale(1.1) rotate(-10deg)}100%{transform:none}}
+  @keyframes cae{0%{transform:translateY(0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translateY(215px) rotate(540deg);opacity:0}}
+}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:no-preference){.bib{animation:pop .35s ease-out}.panel{animation:up .25s ease-out}@keyframes pop{from{transform:scale(.97);opacity:.6}to{transform:none;opacity:1}}@keyframes up{from{transform:translateY(30px)}to{transform:none}}}
+@media(prefers-reduced-motion:no-preference){.panel{animation:up 200ms var(--ease-enter)}@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}}
 </style>
 </head>
 <body>
 <main class="app">
   <header class="top">
     <div>
-      <h1>Rumbo a los 21K</h1>
+      <h1><span class="ln"><span>Rumbo a</span></span><span class="ln"><span>los 21K</span></span></h1>
       <p class="sub">Maratón de Santiago · 16 de mayo · meta 2:30</p>
     </div>
     <div class="count"><span class="num" id="dias">0</span><small>días</small></div>
   </header>
 
-  <div class="fig" aria-label="Perfil de las 24 semanas, del 1 de diciembre al 16 de mayo: cada cerro es una semana"><svg id="cerros"></svg></div>
+  <div class="fig"><svg id="cerros" role="img" aria-label="Skyline de Santiago con la cordillera: la torre tiene 24 pisos, uno por semana, que se encienden al completarlas"></svg>
+  <button class="pollo" id="pollo" aria-label="Chicken Jo, tócalo para que te diga algo">
+    <svg viewBox="0 0 80 92" aria-hidden="true">
+      <ellipse cx="40" cy="89" rx="20" ry="3" fill="#000" opacity=".15"/>
+      <g class="p-pata i"><path d="M33 62 L31 78" stroke="#f2a400" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M19 80 q1-7 9-7 h7 q5 0 6 5 v3 q0 3-3 3 h-17 q-3 0-2-4z" fill="#001fbd"/><path d="M18 84 h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M27 76 l3 3 M31 75 l3 3" stroke="#ffba00" stroke-width="1.6" stroke-linecap="round"/></g>
+      <g class="p-pata d"><path d="M46 62 L48 78" stroke="#f2a400" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M37 80 q1-7 9-7 h7 q5 0 6 5 v3 q0 3-3 3 h-17 q-3 0-2-4z" fill="#ff6a00"/><path d="M36 84 h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M45 76 l3 3 M49 75 l3 3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>
+      <g class="p-cuerpo">
+        <path d="M13 40 q-9-3-8-12 q6 4 12 3" fill="#fff" stroke="#e7dcc8" stroke-width="1.5"/>
+        <ellipse cx="40" cy="44" rx="25" ry="23" fill="#fff" stroke="#e7dcc8" stroke-width="1.5"/>
+        <path d="M31 9 q2-8 8-5 q3-7 9-2 q6-3 6 5 q-2 5-8 6 h-12 q-5-1-3-4z" fill="#ff4f12" transform="translate(0 7)"/>
+        <rect x="18" y="22" width="44" height="7" rx="3.5" fill="#ff6a00"/><rect x="18" y="22" width="44" height="2.5" rx="1.2" fill="#ffba00"/>
+        <g class="p-ojo"><circle cx="32" cy="35" r="3.6" fill="#0d1440"/><circle cx="33.2" cy="33.8" r="1.1" fill="#fff"/></g>
+        <g class="p-ojo"><circle cx="49" cy="35" r="3.6" fill="#0d1440"/><circle cx="50.2" cy="33.8" r="1.1" fill="#fff"/></g>
+        <g class="p-dormido"><path d="M28 35 q4 3 8 0 M45 35 q4 3 8 0" stroke="#0d1440" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+        <circle cx="26" cy="42" r="3.5" fill="#ff9c9c" opacity=".55"/><circle cx="55" cy="42" r="3.5" fill="#ff9c9c" opacity=".55"/>
+        <path d="M36 40 l5-1 l5 1 l-5 6z" fill="#ffba00" stroke="#f2a400" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M41 46 q-3 5 0 8 q3-3 0-8z" fill="#ff4f12"/>
+        <path class="p-ala" d="M55 46 q12 2 11 14 q-8 0-13-7z" fill="#fff" stroke="#e7dcc8" stroke-width="1.5"/>
+        <rect x="31" y="55" width="18" height="11" rx="2" fill="#fff" stroke="#001fbd" stroke-width="1.5"/><text x="40" y="63.5" font-size="7.5" font-weight="700" text-anchor="middle" fill="#001fbd" font-family="Barlow Condensed,sans-serif">21K</text>
+      </g>
+    </svg>
+  </button>
+  <div class="globo oculto" id="globo" role="status" aria-live="polite"></div>
+</div>
   <div class="stats">
     <div class="stat"><span class="num" id="sSem">–</span><span>semana</span></div>
-    <div class="stat"><span class="num" id="sSes">–</span><span>sesiones hechas</span></div>
+    <div class="stat"><span class="num" id="sPts">0</span><span>alitas</span></div>
     <div class="stat"><span class="num" id="sKm">–</span><span>km corridos</span></div>
   </div>
 
@@ -143,15 +315,48 @@ summary span{color:var(--soft);font-size:14px;display:block}
   <section id="v-semana" hidden></section>
   <section id="v-plan" hidden></section>
   <section id="v-fotos" hidden></section>
+  <section id="v-puntos" hidden></section>
 
-  <p class="note">Plan de 24 semanas, 4 días por semana, meta 2:30 (7:05/km). Suave = poder conversar. Los test de 10K de febrero y abril sirven para ajustar los ritmos. Para marcar una sesión como hecha se suben 2 fotos: lo que ves y una selfie. Todo queda guardado en este teléfono.</p>
+  <p class="note">Plan de 24 semanas, 4 días por semana, meta 2:30 (7:05/km). Cada piso de la torre es una semana. Suave = poder conversar. Los test de 10K de febrero y abril sirven para ajustar los ritmos. Para marcar una sesión como hecha se suben 2 fotos: lo que ves y una selfie. Todo queda guardado en este teléfono.</p>
 </main>
 
-<nav class="tabs" role="tablist"><div>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="fiesta" id="fiesta" hidden>
+  <div class="caja" role="dialog" aria-modal="true" aria-labelledby="fiT">
+    <div class="escenario" id="fiE">
+      <svg class="cj" viewBox="0 0 120 130" aria-hidden="true">
+        <ellipse cx="60" cy="126" rx="30" ry="4" fill="#000" opacity=".18"/>
+        <path d="M50 92 L48 112 M70 92 L72 112" stroke="#f2a400" stroke-width="5" stroke-linecap="round"/>
+        <path d="M30 117 q1-9 12-9 h9 q6 0 7 6 v3 q0 4-4 4 h-21 q-4 0-3-4z" fill="#001fbd"/><path d="M62 117 q1-9 12-9 h9 q6 0 7 6 v3 q0 4-4 4 h-21 q-4 0-3-4z" fill="#ff6a00"/>
+        <path d="M28 123 h30 M60 123 h30" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+        <g class="cuerpo-cj">
+          <path class="ala l" d="M26 66 q-22-6 -24-26 q14 4 30 16z" fill="#fff" stroke="#e7dcc8" stroke-width="2"/>
+          <path class="ala r" d="M94 66 q22-6 24-26 q-14 4 -30 16z" fill="#fff" stroke="#e7dcc8" stroke-width="2"/>
+          <ellipse cx="60" cy="64" rx="36" ry="33" fill="#fff" stroke="#e7dcc8" stroke-width="2"/>
+          <path d="M45 22 q3-11 12-7 q4-10 13-3 q9-4 9 7 q-3 7-12 9 h-17 q-7-1-5-6z" fill="#ff4f12" transform="translate(0 9)"/>
+          <rect x="26" y="36" width="68" height="10" rx="5" fill="#ff6a00"/><rect x="26" y="36" width="68" height="3.5" rx="1.7" fill="#ffba00"/>
+          <path d="M43 55 q4-6 9 0 M68 55 q4-6 9 0" stroke="#0d1440" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="38" cy="63" r="5" fill="#ff9c9c" opacity=".6"/><circle cx="82" cy="63" r="5" fill="#ff9c9c" opacity=".6"/>
+          <path d="M52 60 q8 14 16 0z" fill="#ffba00" stroke="#f2a400" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M60 70 q-4 7 0 11 q4-4 0-11z" fill="#ff4f12"/>
+          <rect x="47" y="80" width="26" height="15" rx="3" fill="#fff" stroke="#001fbd" stroke-width="2"/><text x="60" y="91.5" font-size="10.5" font-weight="700" text-anchor="middle" fill="#001fbd" font-family="Barlow Condensed,sans-serif">21K</text>
+        </g>
+      </svg>
+      <span class="regalo l"></span><span class="regalo r"></span>
+    </div>
+    <h3 id="fiT">¡Felicitaciones, Jo!</h3>
+    <p class="fmsg" id="fiM"></p>
+    <span class="premio-txt" id="fiP"></span>
+    <p class="extra" id="fiX" hidden></p>
+    <button class="big alt" id="fiOk" style="margin-top:16px">¡Gracias, Chicken Jo!</button>
+  </div>
+</div>
+<nav class="tabs" role="tablist"><div><span class="tab-ind" id="tabInd" aria-hidden="true"></span>
   <button class="tab" role="tab" id="t-hoy" data-v="hoy">Hoy</button>
   <button class="tab" role="tab" id="t-semana" data-v="semana">Semana</button>
   <button class="tab" role="tab" id="t-plan" data-v="plan">Plan</button>
   <button class="tab" role="tab" id="t-fotos" data-v="fotos">Recuerdos</button>
+  <button class="tab" role="tab" id="t-puntos" data-v="puntos">Alitas</button>
 </div></nav>
 
 <!-- Hoja para subir las 2 fotos -->
@@ -177,7 +382,32 @@ summary span{color:var(--soft);font-size:14px;display:block}
     <h3 id="inT"></h3>
     <p class="sub" id="inS"></p>
     <span class="fase" id="inF"></span>
-    <dl class="ficha" id="inX"></dl>
+    <div class="coach">
+      <svg viewBox="0 0 80 98" aria-hidden="true">
+        <defs><clipPath id="c-cuerpo"><ellipse cx="40" cy="48" rx="25" ry="23"/></clipPath></defs>
+        <ellipse cx="40" cy="95" rx="18" ry="3" fill="#000" opacity=".15"/>
+        <path d="M34 68 L33 82 M46 68 L47 82" stroke="#f2a400" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M21 86 q1-6 8-6 h6 q4 0 5 4 v2 q0 3-3 3 h-14 q-3 0-2-3z" fill="#001fbd"/><path d="M39 86 q1-6 8-6 h6 q4 0 5 4 v2 q0 3-3 3 h-14 q-3 0-2-3z" fill="#ff6a00"/>
+        <path d="M20 90 h21 M38 90 h21" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+        <g class="p-cuerpo">
+          <path d="M13 44 q-9-3-8-12 q6 4 12 3" fill="#fff" stroke="#e7dcc8" stroke-width="1.5"/>
+          <ellipse cx="40" cy="48" rx="25" ry="23" fill="#fff" stroke="#e7dcc8" stroke-width="1.5"/>
+          <g clip-path="url(#c-cuerpo)"><rect x="10" y="52" width="60" height="25" fill="#001fbd"/><rect x="10" y="52" width="60" height="3" fill="#ffba00"/><path d="M40 55 v20" stroke="#fff" stroke-opacity=".6" stroke-width="1.2"/><path d="M33 52 l7 6 l7-6" fill="#fff"/></g>
+          <path d="M44 9 q4-5 8-1 q4-2 4 4 q-3 3-8 2z" fill="#ff4f12"/>
+          <path d="M18 27 q2-15 22-15 q18 0 21 14 z" fill="#001fbd"/><path d="M40 13 v13" stroke="#ffba00" stroke-width="1.5"/><circle cx="40" cy="13" r="2" fill="#ffba00"/>
+          <path d="M14 27 q-4 1-10 5 q6 2 12 1 z" fill="#ffba00"/><rect x="16" y="25" width="47" height="4" rx="2" fill="#ff6a00"/>
+          <g><circle cx="32" cy="38" r="3.6" fill="#0d1440"/><circle cx="33.2" cy="36.8" r="1.1" fill="#fff"/></g>
+          <g><circle cx="49" cy="38" r="3.6" fill="#0d1440"/><circle cx="50.2" cy="36.8" r="1.1" fill="#fff"/></g>
+          <path d="M27 32.5 q4.5-2 9 0 M45 32.5 q4.5-2 9 0" stroke="#0d1440" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="26" cy="45" r="3.5" fill="#ff9c9c" opacity=".55"/><circle cx="55" cy="45" r="3.5" fill="#ff9c9c" opacity=".55"/>
+          <path d="M36 43 l5-1 l5 1 l-5 6z" fill="#ffba00" stroke="#f2a400" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M30 53 q10 12 18 6" fill="none" stroke="#ff4f12" stroke-width="1.4"/><rect x="45" y="56" width="8" height="4.5" rx="2" fill="#c9ced8" stroke="#8a93a6" stroke-width=".8"/>
+          <g class="c-tabla"><rect x="56" y="44" width="17" height="22" rx="2" fill="#c98a4b" transform="rotate(10 64 55)"/><rect x="58.5" y="48" width="12" height="16" rx="1" fill="#fff" transform="rotate(10 64 55)"/><path d="M60 53 h8 M60 56.5 h8 M60 60 h5" stroke="#8a93a6" stroke-width="1" transform="rotate(10 64 55)"/><rect x="61" y="42.5" width="7" height="3.5" rx="1" fill="#8a93a6" transform="rotate(10 64 55)"/>
+          <path d="M55 50 q9 4 6 14 q-7-1-10-8z" fill="#fff" stroke="#e7dcc8" stroke-width="1.5"/></g>
+        </g>
+      </svg>
+      <div class="burbuja"><p class="quien">Coach Chicken Jo</p><dl class="ficha" id="inX"></dl></div>
+    </div>
     <p class="motiva" id="inM"></p>
     <button class="big alt" id="inGo"></button>
     <button class="big ghost" id="inNo">Cerrar</button>
@@ -286,6 +516,73 @@ const ICO_CAM = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 const ICO_LOCK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
 const duo = k => `<img src="${urlDe(k,"a")}" alt="Lo que veía"><img class="mini" src="${urlDe(k,"b")}" alt="Selfie">`;
 
+// ====== 3b. ALITAS, BALDES Y LOGROS ======
+// 2 alitas por entrenamiento hecho. Cada 20 alitas = 1 balde = 1 salida a comer.
+const ALAS = 2, POR_BALDE = 20;
+const LOGROS = [
+  {id:"primer", n:"Primer paso",       d:"Completa tu primera sesión",      ok:c => c.n >= 1},
+  {id:"semana", n:"Semana perfecta",   d:"Las 4 sesiones de una semana",    ok:c => c.full >= 1},
+  {id:"dos",    n:"Dos dígitos",       d:"Un largo de 10 km o más",         ok:c => c.largoMax >= 10},
+  {id:"km50",   n:"50 km",             d:"Suma 50 km corridos",             ok:c => c.km >= 50},
+  {id:"km100",  n:"100 km",            d:"Suma 100 km corridos",            ok:c => c.km >= 100},
+  {id:"racha4", n:"Imparable",         d:"4 semanas completas seguidas",    ok:c => c.maxRacha >= 4},
+  {id:"test",   n:"A prueba",          d:"Completa un test de 10K",         ok:c => c.test >= 1},
+  {id:"mitad",  n:"Mitad del camino",  d:"Completa 48 sesiones",            ok:c => c.n >= 48},
+  {id:"km250",  n:"250 km",            d:"Suma 250 km corridos",            ok:c => c.km >= 250},
+  {id:"fondo",  n:"Fondo de acero",    d:"Completa el largo de 19 km",      ok:c => c.largoMax >= 19},
+  {id:"meta",   n:"Medio maratonista", d:"Termina los 21K el 16 de mayo",   ok:c => c.carrera}
+];
+function calcular(){
+  const hs = hechas();
+  const c = {n:hs.length, km:0, largoMax:0, test:0, carrera:false, full:0, maxRacha:0};
+  hs.forEach(s => {
+    c.km += s.km;
+    if (s.tipo === "Largo") c.largoMax = Math.max(c.largoMax, s.km);
+    if (/Test de 10K/.test(s.desc)) c.test++;
+    if (/¡Carrera!/.test(s.desc)) c.carrera = true;
+  });
+  let run = 0;
+  PLAN.forEach((_,w) => { if (DIAS.every(d => reg[id(w,d.off)])) { c.full++; run++; c.maxRacha = Math.max(c.maxRacha, run); } else run = 0; });
+  c.logros = LOGROS.filter(l => l.ok(c));
+  c.alas = c.n * ALAS;
+  c.baldes = Math.floor(c.alas / POR_BALDE);
+  c.resto = c.alas % POR_BALDE;
+  return c;
+}
+// Canjes de baldes: se guardan en el teléfono
+const KEY_CANJE = PRUEBA ? "rumbo21k-canjes-prueba" : "rumbo21k-canjes";
+let canjes = [];
+try { canjes = JSON.parse(localStorage.getItem(KEY_CANJE)) || []; } catch(e) {}
+const guardarCanjes = () => { try { localStorage.setItem(KEY_CANJE, JSON.stringify(canjes)); } catch(e) {} };
+const MEDALLA = (a,b) => `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 2h6l-3 12h-6zM21 2h6l3 10h-6z" fill="${b}"/><circle cx="20" cy="25" r="12" fill="${a}"/><circle cx="20" cy="25" r="8" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/></svg>`;
+// Un trutro de pollo frito (cuadro de 40x40): carne dorada con brillo y hueso con sus dos nudos
+const TRUTRO_D = `<path d="M23 23 L32 32" stroke="#5c2418" stroke-width="7.5" stroke-linecap="round"/><circle cx="34.5" cy="30" r="3.6" fill="#f6eee8" stroke="#5c2418" stroke-width="1.5"/><circle cx="30" cy="34.5" r="3.6" fill="#f6eee8" stroke="#5c2418" stroke-width="1.5"/><path d="M23 23 L32 32" stroke="#f6eee8" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M5 15 C4 6 13 1 21 4 C29 7 31 17 25 23 C22 26 18 26 15 25 C9 24 5 21 5 15Z" fill="#d4682a" stroke="#5c2418" stroke-width="1.6"/>
+  <path d="M10 10 C12 7 16 5.5 20 6.5" stroke="#f3a862" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="13" cy="17" r="1.1" fill="#a94c1c"/><circle cx="19" cy="13" r="1" fill="#a94c1c"/><circle cx="20" cy="19" r="1.2" fill="#a94c1c"/>`;
+const ALITA = (lleno = true) => lleno
+  ? `<svg class="alita" viewBox="0 0 40 40" aria-hidden="true">${TRUTRO_D}</svg>`
+  : `<svg class="alita vacia" viewBox="0 0 40 40" aria-hidden="true"><path d="M23 23 L32 32" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="34.5" cy="30" r="3.6" fill="currentColor"/><circle cx="30" cy="34.5" r="3.6" fill="currentColor"/><path d="M5 15 C4 6 13 1 21 4 C29 7 31 17 25 23 C22 26 18 26 15 25 C9 24 5 21 5 15Z" fill="currentColor"/></svg>`;
+// El balde: 10 trutros (2 alitas cada uno) que se apilan de abajo hacia arriba; lleno, rebosa y uno sale volando
+const PILA = [[12,30,-120],[32,32,-150],[52,30,-100],[72,32,-160],[21,17,-135],[42,15,-110],[62,17,-165],[31,3,-125],[52,1,-150],[41,-11,-140]];
+let nBalde = 0;
+function BALDE(fill){
+  const n = Math.max(0, Math.min(10, Math.round(fill*10))), u = "b" + (nBalde++);
+  let pila = "";
+  for (let i = 0; i < n; i++) { const [x,y,r] = PILA[i]; pila += `<g transform="translate(${x} ${y}) scale(1.1) rotate(${r} 20 20)">${TRUTRO_D}</g>`; }
+  if (fill >= 1) pila += `<g transform="translate(84 -22) scale(.85) rotate(-60 20 20)">${TRUTRO_D}</g>`;
+  let rayas = ""; for (let i = 0; i < 7; i++) rayas += `<path d="M${22+i*12.6} 60 h6.3 l${(i-3)*1.5} 54 h-6.3z" fill="#e4002b"/>`;
+  const forma = "M18 60 h84 l-10 52 q-32 7 -64 0z";
+  return `<svg class="balde" viewBox="0 -24 120 146" aria-hidden="true">
+    <ellipse cx="60" cy="118" rx="36" ry="4" fill="#000" opacity=".15"/>
+    <path d="M20 60 q40 -10 80 0" fill="#7a1a12"/>
+    ${pila}
+    <defs><clipPath id="${u}"><path d="${forma}"/></clipPath></defs>
+    <path d="${forma}" fill="#fff"/><g clip-path="url(#${u})">${rayas}<path d="M24 64 l7 46" stroke="#fff" stroke-opacity=".35" stroke-width="4"/></g>
+    <path d="${forma}" fill="none" stroke="#5c2418" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect x="14" y="55" width="92" height="9" rx="4.5" fill="#fff" stroke="#5c2418" stroke-width="1.8"/>
+  </svg>`;
+}
+
 // ====== 4. PANTALLAS ======
 function boton(s){
   if (reg[s.id]) return `<button class="act ok" data-ver="${s.id}" aria-label="Ver fotos"><img src="${urlDe(s.id,"b")}" alt=""></button>`;
@@ -316,6 +613,7 @@ function vistaHoy(){
       <div class="when">Hoy, ${fmt(s.f,{weekday:"long",day:"numeric",month:"long"})} · Semana ${s.w+1}</div>
       <div class="km">${fmtKm(s.km)}<small> km</small></div>
       <div class="type">${s.tipo}</div>
+      <div class="centro"><span class="pts">+2 alitas</span></div>
       <p class="desc">${s.desc}</p>
       <button class="que" data-info="${s.id}">¿De qué se trata?</button>
       <button class="big" data-subir="${s.id}">Subir fotos y marcar hecha</button>
@@ -367,44 +665,100 @@ function vistaFotos(){
       <p><b>${fmt(s.f,{weekday:"short",day:"numeric",month:"short"})}</b><br><span>${s.tipo} · ${fmtKm(s.km)} km</span></p></button>`).join("")}</div>`;
 }
 
-// ====== 5. EL DIBUJO: la cordillera de semanas ======
+function vistaPuntos(){
+  const c = calcular();
+  const cupos = Array.from({length:POR_BALDE}, (_,i) => ALITA(i < c.resto)).join("");
+  let html = `<h2>Alitas</h2>
+    <div class="alitas">
+      <div class="alitas-top">${BALDE(c.resto / POR_BALDE)}<div><div class="num">${c.alas}<small> alitas</small></div>
+        <p>${c.resto} de ${POR_BALDE} en el balde actual · faltan ${POR_BALDE - c.resto} para llenarlo</p></div></div>
+      <div class="cupos" aria-label="${c.resto} de ${POR_BALDE} alitas en el balde">${cupos}</div>
+    </div>
+    <h2>Baldes · ${c.baldes}</h2>`;
+  if (!c.baldes) html += `<div class="empty">Con 20 alitas llenas tu primer balde y lo canjeas por una salida a comer. Son 10 entrenamientos.</div>`;
+  else html += `<div class="baldes">${Array.from({length:c.baldes}, (_,i) => { const k = canjes[i];
+      return `<div class="balde-fila${k ? " ok" : ""}">${BALDE(1)}<div><b>Balde ${i+1}</b><span>${k ? "Canjeado el " + fmt(new Date(k),{day:"numeric",month:"long"}) : "Vale por una salida a comer"}</span></div>
+        ${k ? "" : `<button class="big alt canjear" data-canje="${i}">Canjear</button>`}</div>`; }).join("")}</div>`;
+  html += `<h2>Logros · ${c.logros.length} de ${LOGROS.length}</h2>
+    <div class="logros">${LOGROS.map(l => { const ok = c.logros.includes(l);
+      return `<div class="logro${ok ? "" : " off"}">${MEDALLA(ok ? "var(--coral)" : "var(--slate)", ok ? "var(--azul)" : "var(--slate2)")}<div><b>${l.n}</b><span>${l.d}</span></div></div>`; }).join("")}</div>
+    <p class="note">Cada entrenamiento hecho suma 2 alitas. Cada 20 alitas llenas un balde y lo canjeas por una salida a comer. El plan completo son 192 alitas: 9 baldes.</p>`;
+  return html;
+}
+let canjeConfirma = null;
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-canje]"); if (!b) return;
+  const i = +b.dataset.canje;
+  if (canjeConfirma !== i) { canjeConfirma = i; b.textContent = "¿Canjear? Toca otra vez"; return; }
+  canjeConfirma = null; canjes[i] = Date.now(); guardarCanjes(); pintar();
+  const t = $("toast"); t.innerHTML = `<big>¡Balde canjeado!</big>Salida a comer. Muéstraselo a Max.`;
+  t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, 4000);
+});
+
+// ====== 5. EL DIBUJO: Santiago con la cordillera; la torre tiene un piso por semana ======
 const svg = document.getElementById("cerros");
 function dibujar(){
   const W = svg.clientWidth, H = svg.clientHeight;
   if (!W) return;
-  const max = Math.max(...PLAN.map((_,w) => kmSemana(w)));
-  const paso = W / 24, base = H - 18;
-  let out = "";
-  PLAN.forEach((_,w) => {
-    const cx = paso*w + paso/2, alto = (kmSemana(w)/max) * (base - 14);
+  const suelo = H - 6;
+  let out = `<defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--cielo1)"/><stop offset="1" stop-color="var(--cielo2)"/></linearGradient></defs>`;
+  out += `<rect width="${W}" height="${H}" fill="url(#cielo)"/>`;
+  // Cordillera de fondo con nieve
+  const picos = [[0,.62],[.08,.42],[.17,.30],[.27,.40],[.36,.18],[.45,.33],[.55,.22],[.66,.36],[.76,.20],[.86,.34],[.95,.26],[1,.40]];
+  const pt = ([x,y]) => `${(x*W).toFixed(1)},${(y*H).toFixed(1)}`;
+  out += `<polygon points="0,${H} ${picos.map(pt).join(" ")} ${W},${H}" fill="var(--monte1)"/>`;
+  // Nieve: sigue la misma línea de la cumbre hasta un 40% de bajada, con borde irregular
+  picos.forEach(([x,y],i) => { if (i === 0 || i === picos.length-1 || y > picos[i-1][1] || y > picos[i+1][1]) return;
+    const P = [x*W, y*H], A = [picos[i-1][0]*W, picos[i-1][1]*H], B = [picos[i+1][0]*W, picos[i+1][1]*H];
+    const en = (Q,t) => [P[0] + (Q[0]-P[0])*t, P[1] + (Q[1]-P[1])*t];
+    const l = en(A,.55), r = en(B,.55), l2 = en(A,.3), r2 = en(B,.35);
+    const m = [(l[0]+r[0])/2 + W*.01, Math.max(l[1],r[1]) - H*.01];
+    const f = q => q.map(v => v.toFixed(1)).join(",");
+    out += `<polygon points="${f(P)} ${f(r)} ${f([r2[0], r2[1]+H*.05])} ${f(m)} ${f([l2[0], l2[1]+H*.06])} ${f(l)}" fill="var(--snow)" opacity=".95"/>`; });
+  out += `<polygon points="0,${H} 0,${H*.72} ${W*.12},${H*.6} ${W*.3},${H*.7} ${W*.5},${H*.58} ${W*.7},${H*.68} ${W*.88},${H*.6} ${W},${H*.66} ${W},${H}" fill="var(--monte2)" opacity=".8"/>`;
+  // Edificios (siempre iguales gracias a una semilla fija)
+  let sd = 7; const rnd = () => (sd = sd*16807 % 2147483647) / 2147483647;
+  const tx = W*.6, tw = Math.max(34, Math.min(58, W*.11));
+  for (let x = -6; x < W; ) {
+    const w = 14 + rnd()*26, alto = H*(.16 + rnd()*.3);
+    if (x + w > tx - tw*.9 && x < tx + tw*.9) { x += w*.6; continue; }
+    out += `<rect x="${x.toFixed(1)}" y="${(suelo-alto).toFixed(1)}" width="${w.toFixed(1)}" height="${alto.toFixed(1)}" fill="var(--edif)" opacity="${(.82 + rnd()*.18).toFixed(2)}"/>`;
+    x += w + 2;
+  }
+  // La torre: 24 pisos, de abajo (semana 1) hacia arriba (semana 24)
+  const top = 14, alto = suelo - top, piso = alto / 24, ancho = y => tw*(.55 + .45*(y - top)/alto);
+  for (let w = 0; w < 24; w++) {
+    const y1 = suelo - w*piso, y0 = y1 - piso + 1, a1 = ancho(y1)/2, a0 = ancho(y0)/2;
     const n = DIAS.filter(d => reg[id(w,d.off)]).length;
-    const col = n===4 ? "var(--coral)" : (w===semActual ? "var(--slate)" : "var(--slate2)");
-    const ancho = paso*1.25, top = base - alto;
-    out += `<polygon points="${cx-ancho},${base} ${cx},${top} ${cx+ancho},${base}" fill="${col}"/>`;
-    out += `<polygon points="${cx-ancho*.22},${top+alto*.18} ${cx},${top} ${cx+ancho*.22},${top+alto*.18}" fill="var(--snow)" opacity=".9"/>`;
-    if (w===semActual) out += `<circle cx="${cx}" cy="${top-8}" r="4.5" fill="var(--coral)"/>`;
-  });
-  const fx = paso*23.5, fy = base - (base-14) * (kmSemana(23)/max);
-  out += `<line x1="${fx}" y1="${fy}" x2="${fx}" y2="${fy-14}" stroke="var(--ink)" stroke-width="2"/><polygon points="${fx},${fy-14} ${fx+11},${fy-10} ${fx},${fy-6}" fill="var(--coral)"/>`;
-  out += `<rect x="0" y="${base}" width="${W}" height="${H-base}" fill="var(--bg)"/>`;
-  out += `<text x="16" y="${H-2}" font-size="13" fill="var(--soft)">1 dic</text><text x="${W-16}" y="${H-2}" font-size="13" fill="var(--soft)" text-anchor="end">16 may</text>`;
+    const col = n === 4 ? "var(--coral)" : (w === semActual && hoy >= INICIO ? "var(--ambar)" : (n ? "#ff9c00" : "var(--vidrio)"));
+    out += `<polygon points="${tx-a1},${y1} ${tx-a0},${y0} ${tx+a0},${y0} ${tx+a1},${y1}" fill="${col}"/>`;
+  }
+  out += `<path d="M${tx-ancho(top)/2} ${top} l-3 -9 M${tx+ancho(top)/2} ${top} l3 -9" stroke="var(--edif)" stroke-width="2"/>`;
+  out += `<line x1="${tx+ancho(suelo)/2-2}" y1="${suelo}" x2="${tx+ancho(top)/2}" y2="${top}" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>`;
+  out += `<rect x="0" y="${suelo}" width="${W}" height="${H-suelo}" fill="var(--bg)"/>`;
+  // Etiqueta de la semana actual
+  if (hoy >= INICIO && hoy <= CARRERA) {
+    const ym = Math.min(suelo - 12, suelo - semActual*piso - piso/2), xe = tx + ancho(ym)/2;
+    out += `<line x1="${xe+3}" y1="${ym}" x2="${xe+19}" y2="${ym}" stroke="var(--bg)" stroke-width="2"/><rect x="${xe+19}" y="${ym-10}" width="74" height="20" rx="10" fill="var(--bg)"/><text x="${xe+56}" y="${ym+4.5}" font-size="13" font-weight="600" text-anchor="middle" fill="var(--ink)">Semana ${semActual+1}</text>`;
+  }
   svg.innerHTML = out;
 }
 const ro = new ResizeObserver(dibujar); ro.observe(svg);
 
 // ====== 6. PINTAR y navegación ======
-const VISTAS = ["hoy","semana","plan","fotos"];
+const VISTAS = ["hoy","semana","plan","fotos","puntos"];
 function pintar(){
   document.getElementById("dias").textContent = Math.max(0, Math.round((CARRERA - hoy)/DIA));
   document.getElementById("sSem").textContent = (hoy < INICIO ? 0 : semActual+1) + "/24";
   const hs = hechas();
-  document.getElementById("sSes").textContent = hs.length + "/" + TODAS.length;
+  document.getElementById("sPts").textContent = calcular().alas;
   document.getElementById("sKm").textContent = fmtKm(Math.round(hs.reduce((a,s)=>a+s.km,0)*10)/10);
   const abiertas = [...document.querySelectorAll("#v-plan details")].map(d => d.open);
   document.getElementById("v-hoy").innerHTML = vistaHoy();
   document.getElementById("v-semana").innerHTML = vistaSemana();
   document.getElementById("v-plan").innerHTML = vistaPlan();
   document.getElementById("v-fotos").innerHTML = vistaFotos();
+  document.getElementById("v-puntos").innerHTML = vistaPuntos();
   if (abiertas.length) document.querySelectorAll("#v-plan details").forEach((d,i) => d.open = abiertas[i]);
   dibujar();
 }
@@ -414,6 +768,7 @@ function mostrar(v){
     document.getElementById("v-"+x).hidden = x!==v;
     document.getElementById("t-"+x).setAttribute("aria-selected", x===v);
   });
+  document.getElementById("tabInd").style.transform = `translateX(${VISTAS.indexOf(v)*100}%)`;
 }
 
 // ====== 7. SUBIR FOTOS: las 2 son obligatorias para marcar hecha ======
@@ -462,6 +817,7 @@ $("suNo").addEventListener("click", () => { $("subir").hidden = true; });
 $("suOk").addEventListener("click", async () => {
   if (!(fotoA && fotoB)) return;
   const r = {a:fotoA, b:fotoB, nota:$("nota").value.trim(), ts:Date.now()};
+  const antes = calcular();
   $("suOk").disabled = true;
   try { if (persistente) await BD.poner(actual, r); }
   catch(e) { persistente = false; }
@@ -469,6 +825,10 @@ $("suOk").addEventListener("click", async () => {
   avisar();
   $("subir").hidden = true;
   pintar();
+  const despues = calcular(), nuevos = despues.logros.filter(l => !antes.logros.includes(l));
+  const t = $("toast");
+  const balde = despues.baldes > antes.baldes;
+  abrirFiesta(POR_ID[actual], despues, balde, nuevos);
 });
 
 // ====== 8a. FICHA de cada sesión: qué es, cómo, para qué y un mensaje para Jo ======
@@ -502,7 +862,7 @@ const MENSAJES = [
   "Disfruta el camino, Jo. La meta es la celebración.",
   "Corre con la cabeza, Jo, y termina con el corazón.",
   "Jo, sin apuro: la que va suave hoy llega fuerte en mayo.",
-  "Un cerro más de la cordillera, Jo. Vas subiendo.",
+  "Un piso más de la torre, Jo. Vas subiendo.",
   "Jo, confía en el plan. Está hecho para ti.",
   "Respira, suelta los hombros y a disfrutar, Jo.",
   "Jo, los días buenos se celebran y los malos se completan.",
@@ -515,7 +875,7 @@ const MENSAJES = [
 ];
 function mensaje(s){
   const i = s.w*4 + DIAS.findIndex(d => d.off === s.off);
-  if (i === 0) return "Jo, hoy empieza todo. Primer trote, primer cerro de la cordillera. ¡Vamos!";
+  if (i === 0) return "Jo, hoy empieza todo. Primer trote, primer piso de la torre. ¡Vamos!";
   if (/¡Carrera!/.test(s.desc)) return "Jo, llegó el día. Disfruta cada km: te lo ganaste en 24 semanas. Te espero en la meta.";
   if (s.w === 23) return "Jo, semana de carrera: menos es más. Guarda la energía para el domingo.";
   if (/Test de 10K/.test(s.desc)) return "Jo, hoy toca medir. Sin presión: corre tu carrera y que el reloj cuente la historia.";
@@ -528,7 +888,7 @@ function abrirInfo(k){
   const s = POR_ID[k], f = ficha(s); infoId = k;
   $("inT").textContent = `${s.tipo} · ${fmtKm(s.km)} km`;
   $("inS").textContent = `${fmt(s.f,{weekday:"long",day:"numeric",month:"long"})} · Semana ${s.w+1}. ${s.desc}.`;
-  $("inF").textContent = PLAN[s.w].f;
+  $("inF").textContent = `${PLAN[s.w].f} · +2 alitas`;
   $("inX").innerHTML = "";
   [["De qué se trata",f.que],["Cómo hacerlo",f.como],["Para qué sirve",f.por]].forEach(([t,v]) => {
     const dt = document.createElement("dt"), dd = document.createElement("dd");
@@ -546,6 +906,34 @@ $("inGo").addEventListener("click", () => {
   const k = infoId; $("info").hidden = true;
   if (reg[k]) abrirVer(k); else if (POR_ID[k].f <= hoy) abrirSubir(k);
 });
+
+// ====== 7b. FIESTA: Chicken Jo felicita y entrega las 2 alitas ======
+function felicitacion(s){
+  const d = s.desc;
+  if (/¡Carrera!/.test(d)) return "¡Medio maratonista! 21,1 km por Santiago. Lo lograste.";
+  if (/Test de 10K/.test(d)) return "¡Test listo! Con este tiempo ajustamos los ritmos que vienen.";
+  if (s.tipo === "Largo") return `¡${fmtKm(s.km)} km en las piernas! Cada largo te acerca a los 21.`;
+  if (s.tipo === "Calidad") return "¡Calidad cumplida! Esas piernas están cada vez más rápidas.";
+  if (s.tipo === "Suave + fuerza") return "¡Trote y fuerza listos! Piernas de acero para mayo.";
+  return "¡Suavecito y constante! Así se construye un 21K.";
+}
+let fiestaFin = null;
+function abrirFiesta(s, c, balde, nuevos){
+  $("fiM").textContent = felicitacion(s);
+  $("fiP").textContent = `+2 alitas · ${balde ? "¡balde lleno!" : `llevas ${c.resto} de 20 en el balde`}`;
+  const x = balde ? "Llenaste un balde: canjéalo por una salida a comer en Alitas." : nuevos.length ? "Nuevo logro: " + nuevos.map(l => l.n).join(", ") : "";
+  $("fiX").textContent = x; $("fiX").hidden = !x;
+  // Las dos alitas que entrega (se vuelven a crear para que la animación corra cada vez)
+  document.querySelectorAll("#fiE .regalo").forEach(r => { const n = r.cloneNode(false); n.innerHTML = ALITA(true); r.replaceWith(n); });
+  document.querySelectorAll("#fiE .confeti").forEach(c => c.remove());
+  const cols = ["#ff4f12","#ffba00","#001fbd","#ffffff","#ff9c00"];
+  for (let i = 0; i < 16; i++) { const c = document.createElement("span"); c.className = "confeti";
+    c.style.left = (4 + Math.random()*92) + "%"; c.style.background = cols[i % cols.length]; c.style.animationDelay = (Math.random()*0.6) + "s"; $("fiE").append(c); }
+  fiestaFin = () => window.__polloCelebra && window.__polloCelebra(balde, nuevos);
+  $("fiesta").hidden = false;
+  $("fiOk").focus();
+}
+$("fiOk").addEventListener("click", () => { $("fiesta").hidden = true; if (fiestaFin) { fiestaFin(); fiestaFin = null; } });
 
 // ====== 8. VER y BORRAR un registro ======
 let verId = null, confirmar = false;
@@ -566,7 +954,7 @@ $("veDel").addEventListener("click", async () => {
   $("ver").hidden = true; pintar();
 });
 ["subir","ver","info"].forEach(x => $(x).addEventListener("click", e => { if (e.target.id === x) $(x).hidden = true; }));
-document.addEventListener("keydown", e => { if (e.key === "Escape") { $("subir").hidden = true; $("ver").hidden = true; $("info").hidden = true; }
+document.addEventListener("keydown", e => { if (e.key === "Escape") { $("subir").hidden = true; $("ver").hidden = true; $("info").hidden = true; if (!$("fiesta").hidden) $("fiOk").click(); }
   if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".row[data-info]")) { e.preventDefault(); abrirInfo(e.target.dataset.info); } });
 
 document.addEventListener("click", e => {
@@ -584,6 +972,52 @@ function avisar(){
   m.textContent = PRUEBA ? "Modo prueba: simulando el jueves 3 de diciembre. Lo que subas aquí no se mezcla con el plan real." : "Este navegador no deja guardar fotos: lo que subas se perderá al cerrar la app.";
 }
 
+// ====== 8b. CHICKEN JO: se presenta, saluda, duerme, corre y celebra ======
+const NOMBRE = "Chicken Jo";
+const pollo = $("pollo"), globo = $("globo");
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let tGlobo;
+function decir(t, ms = 6000){
+  globo.textContent = t; globo.classList.remove("oculto");
+  clearTimeout(tGlobo); tGlobo = setTimeout(() => globo.classList.add("oculto"), ms);
+}
+function hacer(c, ms){ pollo.classList.remove(c); void pollo.offsetWidth; pollo.classList.add(c); setTimeout(() => pollo.classList.remove(c), ms); }
+function saludoDelDia(){
+  const s = TODAS.find(x => mismoDia(x.f, hoy));
+  pollo.classList.remove("duerme");
+  if (hoy > CARRERA) return "¡Medio maratonista! Qué orgullo, Jo.";
+  if (hoy < INICIO) return "¡Hola, Jo! Partimos el martes 1 de diciembre.";
+  if (s && reg[s.id]) return "¡Hoy ya cumpliste! Descansa esas patas.";
+  if (s) return `¡Hola, Jo! Hoy toca ${s.tipo.toLowerCase()}: ${fmtKm(s.km)} km.`;
+  pollo.classList.add("duerme");
+  return "Zzz… hoy es día de descanso.";
+}
+const FRASES = [`¡Soy ${NOMBRE}, tu compañero de entrenamiento!`,"¡Vamos, Jo!","¿Salimos a trotar?","Cocoricó… digo, ¡a correr!","Mis zapatillas están listas.","Cada salida enciende un piso de la torre.","Hidrátate, Jo.","¡A mover las patas!","Suave hoy, fuerte en mayo.","¿Ya viste tu balde de alitas?","Yo corro contigo, Jo.",`Jo y ${NOMBRE}: el mejor equipo del 21K.`];
+let iFrase = Math.floor(Math.random()*FRASES.length);
+pollo.addEventListener("click", () => {
+  if (pollo.classList.contains("duerme")) { pollo.classList.remove("duerme"); hacer("salta", 600); decir("¡Uy! Me despertaste. Igual hoy es descanso."); setTimeout(() => pollo.classList.add("duerme"), 6000); return; }
+  const acciones = [["saluda",900],["salta",600]];
+  const [c, ms] = acciones[Math.floor(Math.random()*acciones.length)];
+  hacer(c, ms); decir(FRASES[iFrase++ % FRASES.length]);
+});
+// Parpadea cada tanto
+(function parpadear(){ setTimeout(() => { if (!pollo.classList.contains("duerme")) hacer("parpadea", 150); parpadear(); }, 3000 + Math.random()*3000); })();
+// Corre de un lado a otro (al guardar una sesión)
+function correr(despues){
+  if (quieto || !pollo.animate) { despues && despues(); return; }
+  const W = pollo.parentElement.clientWidth, dx = W*0.42;
+  pollo.classList.remove("duerme"); pollo.classList.add("corre");
+  const a = pollo.animate([
+    {transform:"translateX(0)"},{transform:`translateX(${dx}px)`, offset:.45},
+    {transform:`translateX(${dx}px) scaleX(-1)`, offset:.5},{transform:"translateX(0) scaleX(-1)", offset:.95},{transform:"translateX(0)"}
+  ], {duration:2600, easing:"linear"});
+  a.onfinish = () => { pollo.classList.remove("corre"); despues && despues(); };
+}
+window.__polloCelebra = (balde, logros) => {
+  globo.classList.add("oculto");
+  correr(() => { hacer("salta", 600); hacer("saluda", 900); decir(balde ? "¡Balde lleno! ¿A dónde vamos a comer?" : "Esas alitas no son mías, ¿cierto?"); });
+};
+
 // ====== 9. ARRANQUE: cargar fotos guardadas y pintar ======
 avisar();
 pintar();
@@ -593,6 +1027,19 @@ mostrar(location.hash.slice(1));
   catch(e) { persistente = false; reg = {}; }
   avisar();
   pintar();
+  // La primera vez se presenta; después, el saludo del día
+  let presentado = false;
+  try { presentado = localStorage.getItem("rumbo21k-presentado") === "1"; } catch(e) {}
+  setTimeout(() => {
+    if (!presentado) {
+      pollo.classList.remove("duerme"); hacer("salta", 600); hacer("saluda", 900);
+      decir(`¡Hola, Jo! Soy ${NOMBRE} y voy a correr contigo hasta el 16 de mayo.`, 8000);
+      try { localStorage.setItem("rumbo21k-presentado", "1"); } catch(e) {}
+      setTimeout(() => { decir(saludoDelDia(), 7000); }, 8500);
+    } else {
+      decir(saludoDelDia(), 7000); if (!pollo.classList.contains("duerme")) hacer("saluda", 900);
+    }
+  }, 1300);
 })();
 }
 </script>
