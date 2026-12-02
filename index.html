@@ -273,6 +273,39 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
   @keyframes daR{0%{transform:translate(-40px,-80px) scale(.2) rotate(40deg);opacity:0}40%{opacity:1}70%{transform:translate(4px,-30px) scale(1.1) rotate(-10deg)}100%{transform:none}}
   @keyframes cae{0%{transform:translateY(0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translateY(215px) rotate(540deg);opacity:0}}
 }
+/* Lifesavers */
+.ls-box{margin-top:10px}
+.ls-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--card);color:var(--ink)}
+.ls-btn svg{width:24px;height:24px;flex:none}
+.ls-dias p{margin:12px 0 8px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--azul);background:transparent;color:var(--azul);font-weight:600;text-transform:capitalize}
+.chip:hover{background:var(--azul);color:#fff}
+.escenario.mar{background:#bfe6ff}
+.rescate{position:absolute;inset:0;width:100%;height:100%}
+.rescate .cara-feliz{opacity:0}
+.rescate .re-ala{transform-box:fill-box}
+.rescate .re-ala.l{transform-origin:100% 100%}
+.rescate .re-ala.r{transform-origin:0% 100%}
+@media (prefers-reduced-motion:no-preference){
+  .rescate .ola{animation:olas 3s linear infinite}
+  .rescate .o2{animation-duration:2.2s}
+  .rescate .re-pollo{animation:flota 1.2s ease-in-out infinite alternate}
+  .rescate .re-ala.l{animation:pide 260ms ease-in-out 6 alternate}
+  .rescate .re-ala.r{animation:pideR 260ms ease-in-out 6 alternate}
+  .rescate .re-aro,.rescate .re-aro-frente{animation:cae-aro 900ms cubic-bezier(.3,1.4,.5,1) 500ms both}
+  .rescate .re-aro-frente,.rescate .re-aro{transform-box:view-box}
+  .rescate .cara-susto{animation:fuera 1ms linear 1.5s forwards}
+  .rescate .cara-feliz{animation:dentro 1ms linear 1.5s forwards}
+  @keyframes olas{to{transform:translateX(-80px)}}
+  @keyframes flota{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+  @keyframes pide{from{transform:rotate(0)}to{transform:rotate(30deg)}}
+  @keyframes pideR{from{transform:rotate(0)}to{transform:rotate(-30deg)}}
+  @keyframes cae-aro{from{transform:translateY(-190px)}to{transform:none}}
+  @keyframes fuera{to{opacity:0}}
+  @keyframes dentro{to{opacity:1}}
+}
+@media (prefers-reduced-motion:reduce){.rescate .cara-susto{opacity:0}.rescate .cara-feliz{opacity:1}}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:no-preference){.panel{animation:up 200ms var(--ease-enter)}@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}}
 </style>
@@ -330,6 +363,43 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
 </main>
 
 <div class="toast" id="toast" role="status" hidden></div>
+<div class="fiesta" id="rescate" hidden>
+  <div class="caja" role="dialog" aria-modal="true" aria-labelledby="reT">
+    <div class="escenario mar" id="reE">
+      <svg class="rescate" viewBox="0 0 300 200" aria-hidden="true">
+        <defs><linearGradient id="agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fa9f5"/><stop offset="1" stop-color="#0b4fd6"/></linearGradient></defs>
+        <rect width="300" height="200" fill="#bfe6ff"/>
+        <circle cx="250" cy="34" r="18" fill="#ffd25a"/>
+        <path class="ola o1" d="M-60 112 q20-10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V200 H-60z" fill="#62b8f7"/>
+        <g class="re-aro">
+          <path d="M102 136 A48 15 0 0 1 198 136" fill="none" stroke="#fff" stroke-width="13"/>
+          <path d="M102 136 A48 15 0 0 1 198 136" fill="none" stroke="#e4002b" stroke-width="13" stroke-dasharray="20 22"/>
+        </g>
+        <g transform="translate(150 140) scale(1.25) translate(-150 -136)"><g class="re-pollo">
+          <path class="re-ala l" d="M118 116 q-18-10 -22-28 q14 6 26 18z" fill="#fff" stroke="#5c2418" stroke-width="2.5"/>
+          <path class="re-ala r" d="M182 116 q18-10 22-28 q-14 6 -26 18z" fill="#fff" stroke="#5c2418" stroke-width="2.5"/>
+          <path d="M126 140 q-4-34 24-36 q28 2 24 36z" fill="#fff" stroke="#5c2418" stroke-width="2.5"/>
+          <path d="M140 92 q-1-10 8-9 q4-8 12-3 q8-1 6 8 q-3 4-9 4z" fill="#ff4f12" stroke="#5c2418" stroke-width="2"/>
+          <rect x="128" y="96" width="44" height="7" rx="3.5" fill="#ff6a00"/>
+          <g class="cara-susto"><circle cx="141" cy="113" r="4.5" fill="#fff" stroke="#0d1440" stroke-width="2"/><circle cx="141" cy="113" r="1.8" fill="#0d1440"/><circle cx="159" cy="113" r="4.5" fill="#fff" stroke="#0d1440" stroke-width="2"/><circle cx="159" cy="113" r="1.8" fill="#0d1440"/><ellipse cx="150" cy="125" rx="4" ry="5" fill="#a9330f"/><path d="M172 100 q-6 9 0 12 q6-3 0-12z" fill="#bfe6ff" stroke="#001fbd" stroke-width="1.5"/></g>
+          <g class="cara-feliz"><path d="M136 114 q5-6 10 0 M154 114 q5-6 10 0" stroke="#0d1440" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="135" cy="121" r="4" fill="#ff9c9c" opacity=".7"/><circle cx="165" cy="121" r="4" fill="#ff9c9c" opacity=".7"/></g>
+          <path d="M145 118 l5 4 l5-4 l-5 -2z" fill="#ffba00" stroke="#5c2418" stroke-width="1.5" stroke-linejoin="round"/>
+        </g></g>
+        <path class="ola o2" d="M-60 140 q20-9 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V200 H-60z" fill="url(#agua)"/>
+        <g class="re-aro-frente">
+          <path d="M196 138 Q250 70 330 30" fill="none" stroke="#c98a4b" stroke-width="2.5" stroke-dasharray="5 3"/>
+          <path d="M102 136 A48 15 0 0 0 198 136" fill="none" stroke="#5c2418" stroke-width="16" stroke-opacity=".25"/>
+          <path d="M102 136 A48 15 0 0 0 198 136" fill="none" stroke="#fff" stroke-width="13"/>
+          <path d="M102 136 A48 15 0 0 0 198 136" fill="none" stroke="#e4002b" stroke-width="13" stroke-dasharray="20 22" stroke-dashoffset="11"/>
+        </g>
+      </svg>
+    </div>
+    <h3 id="reT">¡Lifesaver al rescate!</h3>
+    <p class="fmsg" id="reM"></p>
+    <span class="premio-txt" id="reP"></span>
+    <button class="big alt" id="reOk" style="margin-top:16px">¡Gracias, salvavidas!</button>
+  </div>
+</div>
 <div class="fiesta" id="fiesta" hidden>
   <div class="caja" role="dialog" aria-modal="true" aria-labelledby="fiT">
     <div class="escenario" id="fiE">
@@ -419,6 +489,10 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
     </div>
     <p class="motiva" id="inM"></p>
     <button class="big alt" id="inGo"></button>
+    <div class="ls-box" id="lsBox" hidden>
+      <button class="big ls-btn" id="lsBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#fff" stroke-width="5"/><circle cx="12" cy="12" r="8" fill="none" stroke="#e4002b" stroke-width="5" stroke-dasharray="6.28 6.28"/></svg><span id="lsTxt">Usar lifesaver</span></button>
+      <div class="ls-dias" id="lsDias" hidden></div>
+    </div>
     <button class="big ghost" id="inNo">Cerrar</button>
   </div>
 </div>
@@ -469,7 +543,7 @@ const PLAN = [
   {f:"Carrera",    ma:[5,R], ju:[4,"Suave con 3 × 1 min a 7:05/km"], sa:[3,"Trote de activación 15–20 min"], dom:[21.1,"¡Carrera! Meta: 2:30 (7:05/km)"]}
 ];
 const DIAS = [{k:"ma",off:1,tipo:"Suave"},{k:"ju",off:3,tipo:"Calidad"},{k:"sa",off:5,tipo:"Suave + fuerza"},{k:"dom",off:6,tipo:"Largo"}];
-const INICIO = new Date(2026,10,30);   // lunes de la semana 1; la primera sesión es el martes 1 dic (los meses parten en 0)
+const INICIO = new Date(2026,10,30);   // lunes de la semana 1 (los meses parten en 0); la primera sesión es el miércoles 2 dic
 const CARRERA = new Date(2027,4,16);   // domingo 16 may 2027
 const DIA = 86400000;
 
@@ -515,9 +589,38 @@ const mismoDia = (a,b) => a.getTime() === b.getTime();
 const id = (w,off) => w + "-" + off;
 const kmSemana = w => DIAS.reduce((s,d) => s + PLAN[w][d.k][0], 0);
 const semActual = Math.min(23, Math.max(0, Math.floor((hoy - INICIO) / (7*DIA))));
-const sesion = (w,d) => ({id:id(w,d.off), w, off:d.off, tipo:d.tipo, km:PLAN[w][d.k][0], desc:PLAN[w][d.k][1], f:fecha(w,d.off)});
-const TODAS = PLAN.flatMap((_,w) => DIAS.map(d => sesion(w,d)));
-const POR_ID = Object.fromEntries(TODAS.map(s => [s.id, s]));
+// Cambios de fecha: los fijos del plan (el primer trote pasó al miércoles 2 dic) + los lifesavers que use Jo
+const MOV_PLAN = {"0-1":"2026-12-02"};
+const KEY_MOV = PRUEBA ? "rumbo21k-lifesavers-prueba" : "rumbo21k-lifesavers";
+let lifesavers = [];   // [{id, a:"AAAA-MM-DD", mes:"AAAA-MM", ts}]
+try { lifesavers = JSON.parse(localStorage.getItem(KEY_MOV)) || []; } catch(e) {}
+const guardarLS = () => { try { localStorage.setItem(KEY_MOV, JSON.stringify(lifesavers)); } catch(e) {} };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const deIso = t => { const [y,m,dd] = t.split("-").map(Number); return new Date(y, m-1, dd); };
+function fechaSesion(k, w, off){
+  let t = MOV_PLAN[k]; lifesavers.forEach(l => { if (l.id === k) t = l.a; });
+  return t ? deIso(t) : fecha(w, off);
+}
+const sesion = (w,d) => ({id:id(w,d.off), w, off:d.off, tipo:d.tipo, km:PLAN[w][d.k][0], desc:PLAN[w][d.k][1], f:fechaSesion(id(w,d.off), w, d.off)});
+let TODAS = [], POR_ID = {};
+function armarSesiones(){
+  TODAS = PLAN.flatMap((_,w) => DIAS.map(d => sesion(w,d))).sort((a,b) => a.f - b.f);
+  POR_ID = Object.fromEntries(TODAS.map(s => [s.id, s]));
+}
+armarSesiones();
+const PRIMERA = TODAS[0].f;
+const delaSemana = w => TODAS.filter(s => s.w === w);
+// Lifesavers: mover (no saltar) un entrenamiento a otro día libre de su misma semana. Máximo 3 por mes.
+const LS_MES = 3;
+const mesDe = d => iso(d).slice(0,7);
+const quedanLS = () => LS_MES - lifesavers.filter(l => l.mes === mesDe(hoy)).length;
+function diasLibres(s){
+  const ocupados = new Set(TODAS.filter(x => x.id !== s.id).map(x => iso(x.f)));
+  const out = [];
+  for (let o = 0; o < 7; o++) { const d = fecha(s.w, o); if (d >= hoy && !ocupados.has(iso(d)) && iso(d) !== iso(s.f) && d < CARRERA) out.push(d); }
+  return out;
+}
+const puedeMover = s => !reg[s.id] && !/¡Carrera!/.test(s.desc) && fecha(s.w,6) >= hoy;
 const fmtKm = k => String(k).replace(".", ",");
 const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const hechas = () => TODAS.filter(s => reg[s.id]);
@@ -628,9 +731,9 @@ function vistaHoy(){
       <button class="big" data-subir="${s.id}">Subir fotos y marcar hecha</button>
     </div>`;
   } else {
-    const antes = hoy < INICIO;
+    const antes = hoy < PRIMERA;
     html = `<div class="bib rest">
-      <div class="when">${antes ? "El plan parte el martes 1 de diciembre" : "Hoy, " + fmt(hoy,{weekday:"long",day:"numeric",month:"long"})}</div>
+      <div class="when">${antes ? (PRIMERA - hoy === DIA ? "El plan parte mañana, miércoles 2 de diciembre" : "El plan parte el miércoles 2 de diciembre") : "Hoy, " + fmt(hoy,{weekday:"long",day:"numeric",month:"long"})}</div>
       <div class="km">${antes ? "Listos" : "Descanso"}</div>
       <p class="desc">${antes ? "Primera semana: 4 salidas suaves, con el largo de 8 km el domingo." : "El descanso también es entrenamiento. Camina, elonga, duerme bien."}</p>
     </div>`;
@@ -642,16 +745,16 @@ function vistaHoy(){
 
 function vistaSemana(){
   const w = semActual;
-  return `<h2>Semana ${w+1} · ${PLAN[w].f}</h2>` + DIAS.map(d => filaSesion(sesion(w,d))).join("");
+  return `<h2>Semana ${w+1} · ${PLAN[w].f}</h2>` + delaSemana(w).map(filaSesion).join("") + `<p class="note">Lifesavers este mes: ${quedanLS()} de ${LS_MES}. Toca un entrenamiento pendiente para moverlo de día.</p>`;
 }
 
 function vistaPlan(){
   return `<h2>Las 24 semanas</h2>` + PLAN.map((p,w) => {
     const n = DIAS.filter(d => reg[id(w,d.off)]).length;
     return `<details${w===semActual?" open":""}>
-      <summary><div><b>Semana ${w+1} · ${p.f}</b><span>${fmt(fecha(w,1),{day:"numeric",month:"short"})} – ${fmt(fecha(w,6),{day:"numeric",month:"short"})} · ${fmtKm(kmSemana(w))} km</span></div>
+      <summary><div><b>Semana ${w+1} · ${p.f}</b><span>${fmt(delaSemana(w)[0].f,{day:"numeric",month:"short"})} – ${fmt(fecha(w,6),{day:"numeric",month:"short"})} · ${fmtKm(kmSemana(w))} km</span></div>
       <div class="bar" aria-label="${n} de 4 hechas"><i style="width:${n*25}%"></i></div></summary>
-      ${DIAS.map(d => filaSesion(sesion(w,d))).join("")}
+      ${delaSemana(w).map(filaSesion).join("")}
     </details>`;
   }).join("");
 }
@@ -908,8 +1011,31 @@ function abrirInfo(k){
   if (reg[k]) { b.textContent = "Ver mis fotos"; b.disabled = false; }
   else if (s.f <= hoy) { b.textContent = "Subir fotos y marcar hecha"; b.disabled = false; }
   else { b.textContent = "Se desbloquea el " + fmt(s.f,{weekday:"long",day:"numeric",month:"short"}); b.disabled = true; }
+  // Lifesaver
+  const box = $("lsBox"), dias = $("lsDias");
+  dias.hidden = true; dias.innerHTML = "";
+  box.hidden = !puedeMover(s);
+  if (!box.hidden) {
+    const q = quedanLS();
+    $("lsTxt").textContent = q > 0 ? `Mover de día con un lifesaver (te quedan ${q} este mes)` : "Sin lifesavers este mes";
+    $("lsBtn").disabled = q <= 0;
+  }
   $("info").hidden = false;
 }
+$("lsBtn").addEventListener("click", () => {
+  const s = POR_ID[infoId], dias = $("lsDias"), libres = diasLibres(s);
+  dias.innerHTML = libres.length
+    ? `<p>¿A qué día lo movemos?</p><div class="chips">${libres.map(d => `<button class="chip" data-mover="${iso(d)}">${fmt(d,{weekday:"short",day:"numeric",month:"short"})}</button>`).join("")}</div>`
+    : `<p>No quedan días libres esta semana para moverlo.</p>`;
+  dias.hidden = false;
+});
+$("lsDias").addEventListener("click", e => {
+  const b = e.target.closest("[data-mover]"); if (!b) return;
+  const s = POR_ID[infoId], a = b.dataset.mover, de = s.f;
+  lifesavers.push({id:s.id, a, mes:mesDe(hoy), ts:Date.now()}); guardarLS();
+  armarSesiones(); $("info").hidden = true; pintar();
+  abrirRescate(s, de, deIso(a));
+});
 $("inNo").addEventListener("click", () => { $("info").hidden = true; });
 $("inGo").addEventListener("click", () => {
   const k = infoId; $("info").hidden = true;
@@ -944,6 +1070,16 @@ function abrirFiesta(s, c, balde, nuevos){
 }
 $("fiOk").addEventListener("click", () => { $("fiesta").hidden = true; if (fiestaFin) { fiestaFin(); fiestaFin = null; } });
 
+// ====== 7c. RESCATE: animación al usar un lifesaver ======
+function abrirRescate(s, de, a){
+  $("reM").textContent = `Movimos tu ${s.tipo.toLowerCase()} de ${fmtKm(s.km)} km del ${fmt(de,{weekday:"long",day:"numeric"})} al ${fmt(a,{weekday:"long",day:"numeric",month:"long"})}.`;
+  const q = quedanLS();
+  $("reP").textContent = q > 0 ? `Te ${q === 1 ? "queda 1 lifesaver" : `quedan ${q} lifesavers`} este mes` : "Usaste los 3 lifesavers de este mes";
+  const e = $("reE"), n = e.cloneNode(true); e.replaceWith(n);   // reinicia la animación
+  $("rescate").hidden = false; $("reOk").focus();
+}
+$("reOk").addEventListener("click", () => { $("rescate").hidden = true; decir("¡Uf! Gracias por el rescate. Nos vemos ese día."); });
+
 // ====== 8. VER y BORRAR un registro ======
 let verId = null, confirmar = false;
 function abrirVer(k){
@@ -963,7 +1099,7 @@ $("veDel").addEventListener("click", async () => {
   $("ver").hidden = true; pintar();
 });
 ["subir","ver","info"].forEach(x => $(x).addEventListener("click", e => { if (e.target.id === x) $(x).hidden = true; }));
-document.addEventListener("keydown", e => { if (e.key === "Escape") { $("subir").hidden = true; $("ver").hidden = true; $("info").hidden = true; if (!$("fiesta").hidden) $("fiOk").click(); }
+document.addEventListener("keydown", e => { if (e.key === "Escape") { $("subir").hidden = true; $("ver").hidden = true; $("info").hidden = true; if (!$("fiesta").hidden) $("fiOk").click(); if (!$("rescate").hidden) $("reOk").click(); }
   if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".row[data-info]")) { e.preventDefault(); abrirInfo(e.target.dataset.info); } });
 
 document.addEventListener("click", e => {
@@ -995,7 +1131,7 @@ function saludoDelDia(){
   const s = TODAS.find(x => mismoDia(x.f, hoy));
   pollo.classList.remove("duerme");
   if (hoy > CARRERA) return "¡Medio maratonista! Qué orgullo, Jo.";
-  if (hoy < INICIO) return "¡Hola, Jo! Partimos el martes 1 de diciembre.";
+  if (hoy < PRIMERA) return PRIMERA - hoy === DIA ? "¡Hola, Jo! Mañana partimos. ¡A dormir temprano!" : "¡Hola, Jo! Partimos el miércoles 2 de diciembre.";
   if (s && reg[s.id]) return "¡Hoy ya cumpliste! Descansa esas patas.";
   if (s) return `¡Hola, Jo! Hoy toca ${s.tipo.toLowerCase()}: ${fmtKm(s.km)} km.`;
   pollo.classList.add("duerme");
