@@ -380,6 +380,54 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
   @keyframes rbHoja{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
   @keyframes rbZzz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(8px,-14px)}}
 }
+/* ====== RELOJ (datos de Garmin vía Intervals.icu) ====== */
+.rstrip{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;border:0;border-radius:14px;background:var(--card);color:var(--ink);padding:12px 14px;text-align:left;font-size:14.5px;line-height:1.35}
+.rstrip svg{flex:0 0 30px;width:30px;height:30px}
+.rstrip b{font-weight:600}
+.rstrip span{color:var(--soft)}
+.rstrip.off{background:color-mix(in srgb,var(--azul) 10%,var(--card));outline:2px dashed color-mix(in srgb,var(--azul) 40%,transparent)}
+.rq{background:var(--card);border-radius:16px;padding:14px;margin:0 0 12px;border-left:5px solid var(--coral)}
+.rq p{margin:0 0 10px;font-size:15px;line-height:1.4}
+.rq .chips{gap:6px}
+.rq .chip{min-height:40px;font-size:14px;text-transform:none}
+.rq .big{margin-top:0;min-height:44px}
+.rlinea{display:inline-flex;align-items:center;gap:6px;margin:10px auto 0;background:rgba(255,255,255,.2);border-radius:999px;padding:4px 12px;font-weight:600;font-size:14.5px}
+.rlinea svg{width:18px;height:18px}
+.rel{background:var(--card);border-radius:16px;padding:14px;margin-top:14px}
+.rel-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.rel-top b{display:inline-flex;align-items:center;gap:6px;font-size:16px}
+.rel-top b svg{width:20px;height:20px}
+.rel-top span{color:var(--soft);font-size:13px}
+.rel-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+.rel-g div{display:grid}
+.rel-g b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:700;font-size:27px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.rel-g b small{font-size:.55em;margin-left:2px}
+.rel-g span{color:var(--soft);font-size:12.5px}
+.rel-g .top b{color:var(--coral)}
+.rel-vs{margin:12px 0 0;font-size:14px;color:var(--soft);display:flex;gap:8px;align-items:flex-start}
+.rel-vs i{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;color:#fff;background:var(--coral)}
+.rel-vs i.mas{background:var(--ambar);color:#0d1440}
+.vueltas{margin-top:12px;display:grid;gap:4px}
+.vueltas .v{display:grid;grid-template-columns:2.2em minmax(0,1fr) 3.6em;align-items:center;gap:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.vueltas .v span:first-child{color:var(--soft)}
+.vueltas .v i{display:block;height:12px;border-radius:6px;background:color-mix(in srgb,var(--azul) 55%,transparent)}
+.vueltas .v.rap i{background:var(--coral)}
+.vueltas .v b{text-align:right;font-weight:600}
+.rel-cj{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:center;margin-top:12px}
+.rel-cj svg{width:46px;height:50px;overflow:visible}
+.rel-cj p{margin:0;background:var(--bg);border-radius:14px;padding:10px 12px;font-size:14.5px;line-height:1.35;position:relative}
+.rel-cj p::before{content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:0;border-right-color:var(--bg)}
+.rel .relink{display:block;margin:10px 0 0;border:0;background:none;color:var(--azul);font-size:13.5px;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.fi-rel{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 0;font-weight:600;color:var(--azul);font-variant-numeric:tabular-nums}
+.pasos{margin:0 0 6px;padding-left:20px;font-size:15px;line-height:1.5}
+.pasos li{margin-bottom:4px}
+@media (prefers-reduced-motion:no-preference){
+  .rel-g b,.rlinea{animation:relIn 500ms var(--ease) both}
+  .rel-g div:nth-child(2) b{animation-delay:60ms}.rel-g div:nth-child(3) b{animation-delay:120ms}.rel-g div:nth-child(4) b{animation-delay:180ms}.rel-g div:nth-child(5) b{animation-delay:240ms}.rel-g div:nth-child(6) b{animation-delay:300ms}
+  .vueltas .v i{animation:barIn 700ms var(--ease) both;transform-origin:0 50%}
+  @keyframes relIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes barIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:no-preference){.panel{animation:up 200ms var(--ease-enter)}@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}}
 </style>
@@ -516,6 +564,7 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
     </div>
     <h3 id="fiT">¡Felicitaciones, Jo!</h3>
     <p class="fmsg" id="fiM"></p>
+    <span class="fi-rel" id="fiR" hidden></span>
     <span class="premio-txt" id="fiP"></span>
     <p class="extra" id="fiX" hidden></p>
     <button class="big alt" id="fiOk" style="margin-top:16px">¡Gracias, Chicken Jo!</button>
@@ -585,6 +634,7 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
       <div class="burbuja"><p class="quien">Coach Chicken Jo</p><dl class="ficha" id="inX"></dl></div>
     </div>
     <p class="motiva" id="inM"></p>
+    <div id="inR"></div>
     <button class="big alt" id="inGo"></button>
     <div class="ls-box" id="lsBox" hidden>
       <button class="big ls-btn" id="lsBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#fff" stroke-width="5"/><circle cx="12" cy="12" r="8" fill="none" stroke="#e4002b" stroke-width="5" stroke-dasharray="6.28 6.28"/></svg><span id="lsTxt">Usar lifesaver</span></button>
@@ -595,12 +645,36 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
 </div>
 
 <!-- Hoja para ver un registro -->
+<!-- Conectar el reloj (Intervals.icu) -->
+<div class="sheet" id="reloj" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="rlT">
+    <h3 id="rlT">Conecta tu Garmin</h3>
+    <p class="sub" id="rlS">La app trae tus carreras desde Intervals.icu (que ya está conectado a tu Garmin) y guarda los datos en cada entrenamiento.</p>
+    <div id="rlPasos">
+      <ol class="pasos">
+        <li>Abre <b>intervals.icu</b> y entra a <b>Settings</b> (el engranaje).</li>
+        <li>Baja hasta <b>Developer Settings</b> y copia tu <b>API Key</b>. Si no aparece, aprieta <b>Generate</b>.</li>
+        <li>Pégala aquí abajo.</li>
+      </ol>
+      <label class="field" for="rlKey">API Key</label>
+      <input type="text" id="rlKey" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Pega tu clave">
+    </div>
+    <p class="msg" id="rlMsg"></p>
+    <button class="big alt" id="rlCon">Conectar</button>
+    <button class="big alt" id="rlSync" hidden>Buscar mis carreras ahora</button>
+    <button class="big ghost" id="rlDes" hidden>Desconectar reloj</button>
+    <button class="big ghost" id="rlNo">Cerrar</button>
+    <p class="note">Tu clave queda guardada solo en este teléfono.</p>
+  </div>
+</div>
+
 <div class="sheet" id="ver" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="veT">
     <h3 id="veT"></h3>
     <p class="sub" id="veS"></p>
     <div class="duo" id="veD"></div>
     <p id="veN"></p>
+    <div id="veR"></div>
     <button class="big alt" id="veOk">Cerrar</button>
     <button class="big del" id="veDel">Borrar registro</button>
   </div>
@@ -764,7 +838,7 @@ function calcular(){
   const hs = hechas();
   const c = {n:hs.length, km:0, largoMax:0, test:0, carrera:false, full:0, maxRacha:0};
   hs.forEach(s => {
-    c.km += s.km;
+    c.km += kmDe(s);
     if (s.tipo === "Largo") c.largoMax = Math.max(c.largoMax, s.km);
     if (/Test de 10K/.test(s.desc)) c.test++;
     if (/¡Carrera!/.test(s.desc)) c.carrera = true;
@@ -811,6 +885,194 @@ function BALDE(fill){
   </svg>`;
 }
 
+// ====== 3b. RELOJ: las carreras del Garmin llegan vía Intervals.icu y se guardan con cada entrenamiento ======
+const KEY_ICU = PRUEBA ? "rumbo21k-reloj-prueba" : "rumbo21k-reloj";
+let ICU = {key:"", acts:{}, ult:0};
+try { ICU = Object.assign(ICU, JSON.parse(localStorage.getItem(KEY_ICU)) || {}); } catch(e) {}
+const guardarICU = () => { try { localStorage.setItem(KEY_ICU, JSON.stringify(ICU)); } catch(e) {} };
+const ICO_RELOJ = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="1.5" width="8" height="4" rx="1.2" fill="currentColor" opacity=".55"/><rect x="8" y="18.5" width="8" height="4" rx="1.2" fill="currentColor" opacity=".55"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 8v4.3l2.8 1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>`;
+const actDe = sid => Object.values(ICU.acts).filter(a => a.sid === sid).sort((a,b) => b.km - a.km)[0] || null;
+const mmss = seg => { seg = Math.round(seg); return Math.floor(seg/60) + ":" + String(seg % 60).padStart(2,"0"); };
+const duracion = seg => { seg = Math.round(seg); const h = Math.floor(seg/3600), m = Math.floor(seg%3600/60), s2 = seg%60; return h ? `${h}:${String(m).padStart(2,"0")}:${String(s2).padStart(2,"0")}` : `${m}:${String(s2).padStart(2,"0")}`; };
+const kmDe = s => { const a = actDe(s.id); return a ? a.km : s.km; };
+const resumenAct = a => `${fmtKm(a.km)} km a ${mmss(a.ritmo)}/km${a.fc ? ` · pulso ${a.fc}` : ""}`;
+function normAct(a){
+  const km = (a.distance || 0) / 1000, t = a.moving_time || a.elapsed_time || 0;
+  let cad = a.average_cadence; if (cad && cad < 120) cad *= 2;   // Garmin a veces la entrega por pierna
+  const n = v => v ? Math.round(v) : null;
+  return {id:String(a.id), fecha:(a.start_date_local || "").slice(0,10), hora:(a.start_date_local || "").slice(11,16), km:Math.round(km*100)/100, t,
+    ritmo: km ? t/km : 0, fc:n(a.average_heartrate), fcMax:n(a.max_heartrate), des:n(a.total_elevation_gain), cad:n(cad), cal:n(a.calories), vueltas:null, sid:null};
+}
+// Las vueltas (o pasos del entrenamiento) que registró el reloj
+async function traerVueltas(idAct){
+  const r = await fetch(`https://intervals.icu/api/v1/activity/${encodeURIComponent(idAct)}/intervals`, {headers:{Authorization:"Basic " + btoa("API_KEY:" + ICU.key)}});
+  if (!r.ok) return null;
+  const j = await r.json(), l = (j.icu_intervals || []).filter(v => v.distance > 250 && v.moving_time > 0);
+  if (l.length < 2 || l.length > 40) return null;
+  return l.map(v => ({km:Math.round(v.distance)/1000, t:v.moving_time, fc:v.average_heartrate ? Math.round(v.average_heartrate) : null}));
+}
+// A qué entrenamiento corresponde: el del mismo día (o el trote libre de ese día). Si hay duda, se le pregunta a Jo.
+function adivinar(x){
+  const otras = Object.values(ICU.acts).filter(a => a !== x);
+  if (x.fecha < iso(PRIMERA)) { const k = "libre-" + x.fecha; return otras.some(a => a.sid === k) ? null : k; }
+  const cand = TODAS.filter(s => iso(s.f) === x.fecha && !otras.some(a => a.sid === s.id));
+  return cand.length === 1 ? cand[0].id : null;
+}
+// Opciones para preguntarle a Jo: los pendientes de esa semana (o el trote libre de ese día)
+function opcionesPara(x){
+  const d = deIso(x.fecha), ops = [];
+  if (d < PRIMERA) ops.push({sid:"libre-" + x.fecha, t:`Trote libre del ${fmt(d,{weekday:"long"})}`});
+  else {
+    const w = Math.max(0, Math.min(PLAN.length-1, Math.floor((d - INICIO) / (7*DIA))));
+    delaSemana(w).filter(s => s.f <= hoy && !actDe(s.id)).forEach(s => ops.push({sid:s.id, t:`${s.tipo} · ${fmtKm(s.km)} km (${fmt(s.f,{weekday:"short"})})`}));
+  }
+  ops.push({sid:"extra", t:"Es un trote extra"});
+  return ops;
+}
+let sincronizando = false, errReloj = "";
+async function sincronizar(manual){
+  if (!ICU.key || sincronizando) return;
+  if (!manual && Date.now() - ICU.ult < 60000) return;
+  if (!navigator.onLine) { errReloj = "Sin internet: lo intento cuando vuelva."; pintarReloj(); return; }
+  sincronizando = true; errReloj = ""; pintarReloj();
+  try {
+    const desde = ICU.ult ? iso(new Date(hoy - 14*DIA)) : "2026-12-01";
+    const r = await fetch(`https://intervals.icu/api/v1/athlete/0/activities?oldest=${desde}&newest=${iso(hoy)}`, {headers:{Authorization:"Basic " + btoa("API_KEY:" + ICU.key)}});
+    if (r.status === 401 || r.status === 403) throw new Error("clave");
+    if (!r.ok) throw new Error("red");
+    const lista = (await r.json()).filter(a => /Run/i.test(a.type || "") && a.distance > 300);
+    const nuevas = [];
+    for (const a of lista) {
+      const id = String(a.id);
+      if (ICU.acts[id]) { const v = ICU.acts[id], n = normAct(a); ICU.acts[id] = Object.assign(n, {sid:v.sid, vueltas:v.vueltas}); continue; }
+      const x = normAct(a); ICU.acts[id] = x; nuevas.push(x);
+    }
+    nuevas.sort((a,b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+    for (const x of nuevas) { x.sid = adivinar(x); try { x.vueltas = await traerVueltas(x.id); } catch(e) {} }
+    ICU.ult = Date.now(); guardarICU();
+    if (nuevas.length) { pintar(); contarNuevas(nuevas); }
+  } catch(e) {
+    errReloj = e.message === "clave" ? "La clave dejó de funcionar. Vuelve a conectarla." : "No pude conectarme con Intervals.icu. Lo intento más tarde.";
+  } finally { sincronizando = false; pintarReloj(); }
+}
+// Chicken Jo cuenta lo que llegó
+function contarNuevas(nuevas){
+  const sinDia = nuevas.filter(x => !x.sid), con = nuevas.filter(x => x.sid && x.sid !== "extra");
+  hacer("salta", 600);
+  if (sinDia.length) return decir(`Encontré ${sinDia.length === 1 ? "una carrera" : sinDia.length + " carreras"} y no sé a qué entrenamiento ${sinDia.length === 1 ? "corresponde" : "corresponden"}. ¿Me ayudas en Hoy?`, 8000);
+  const x = con[con.length-1]; if (!x) return;
+  decir(reg[x.sid] ? `¡Llegó tu carrera del ${fmt(deIso(x.fecha),{weekday:"long"})}: ${resumenAct(x)}! La guardé con tus fotos.` : `¡Llegó tu carrera: ${resumenAct(x)}! Sube tus fotos para completarla.`, 8000);
+}
+// Rango de ritmo planificado ("8:15–9:00/km") en segundos
+function rangoPlan(s){
+  const m = (s.desc || "").match(/(\d{1,2}):(\d\d)\s*[–-]\s*(\d{1,2}):(\d\d)\/km/);
+  return m ? [(+m[1])*60 + (+m[2]), (+m[3])*60 + (+m[4])] : null;
+}
+// Lo que dice Chicken Jo de la carrera
+function comentario(s, a){
+  const v = a.vueltas || [], rg = s.libre ? null : rangoPlan(s), suave = /Suave|Largo/.test(s.tipo);
+  const pr = x => x.t / x.km;
+  if (!s.libre && a.km < s.km * .9) return `Hoy fueron ${fmtKm(a.km)} de ${fmtKm(s.km)} km. Lo importante es haber salido: el próximo lo completamos juntos.`;
+  if (v.length >= 3 && pr(v[v.length-1]) < pr(v[0]) - 10) return `¡Le pusiste turbo al final! Terminaste a ${mmss(pr(v[v.length-1]))}/km, más rápido que al partir. Eso es de corredora.`;
+  if (s.tipo === "Calidad" && v.length >= 2) { const r = Math.min(...v.map(pr)); return `¡Esos cambios de ritmo se notan! Tu tramo más rápido fue a ${mmss(r)}/km.`; }
+  if (rg && suave) {
+    if (a.ritmo < rg[0] - 15) return "¡Ojo, Jo! Fuiste más rápido de lo planeado. Los suaves son para conversar: guarda energía para los días de calidad.";
+    if (a.ritmo <= rg[1] + 15) return `¡Clavado en el ritmo! ${mmss(a.ritmo)}/km, justo lo que tocaba. Así se entrena.`;
+    return "Tranquila y constante. Hoy sumaste kilómetros y eso es lo que cuenta.";
+  }
+  if (s.libre) return `¡${fmtKm(a.km)} km a ${mmss(a.ritmo)}/km! ${BRASIL ? "Obrigado, Jo: así se llega con piernas al 20." : "Así se llega con piernas al 20."}`;
+  return `¡${fmtKm(a.km)} km a ${mmss(a.ritmo)}/km! Un entrenamiento más en el bolsillo.`;
+}
+const CJ_MINI = `<svg viewBox="0 0 46 50" aria-hidden="true"><path d="M19 40 v6 M27 40 v6" stroke="#f2a400" stroke-width="2.4" stroke-linecap="round"/><path d="M13 49 q0-3 4-3 h3 q2 0 2 2 v1z" fill="#001fbd"/><path d="M24 49 q0-3 4-3 h3 q2 0 2 2 v1z" fill="#ff6a00"/>
+  <path d="M36 26 q8-2 9-10 q-6 2 -10 6z" fill="#fff" stroke="#e7dcc8"/><ellipse cx="23" cy="27" rx="15" ry="14" fill="#fff" stroke="#e7dcc8"/><path d="M17 13 q1-6 6-3 q3-5 6 0 q4 0 2 4z" fill="#ff4f12"/>
+  <rect x="9" y="14" width="28" height="3.6" rx="1.8" fill="#ff6a00"/><circle cx="18" cy="23" r="2.2" fill="#0d1440"/><circle cx="28" cy="23" r="2.2" fill="#0d1440"/><path d="M21 26 h4 l-2 3.4z" fill="#ffba00"/><circle cx="14" cy="28" r="2" fill="#ff8fa3" opacity=".6"/><circle cx="32" cy="28" r="2" fill="#ff8fa3" opacity=".6"/></svg>`;
+// La tarjeta con los datos del reloj, con el estilo de la app
+function tarjetaReloj(sid){
+  const a = actDe(sid), s = POR_ID[sid]; if (!a || !s) return "";
+  const d = deIso(a.fecha), datos = [["km", fmtKm(a.km), "", true], ["tiempo", duracion(a.t)], ["ritmo", mmss(a.ritmo), "/km", true]];
+  if (a.fc) datos.push(["pulso prom.", a.fc]); if (a.fcMax) datos.push(["pulso máx.", a.fcMax]);
+  if (a.des != null) datos.push(["desnivel", a.des, " m"]); if (a.cad) datos.push(["cadencia", a.cad, " ppm"]); if (a.cal) datos.push(["calorías", a.cal]);
+  let html = `<div class="rel"><div class="rel-top"><b>${ICO_RELOJ}Tu reloj</b><span>${fmt(d,{weekday:"short",day:"numeric",month:"short"})}${a.hora ? " · " + a.hora : ""}</span></div>
+    <div class="rel-g">${datos.slice(0,6).map(([l,v,u,top]) => `<div${top ? ' class="top"' : ""}><b>${v}${u ? `<small>${u}</small>` : ""}</b><span>${l}</span></div>`).join("")}</div>`;
+  if (!s.libre) {
+    const rg = rangoPlan(s), okKm = a.km >= s.km * .95, okR = !rg || (a.ritmo >= rg[0] - 15 && a.ritmo <= rg[1] + 15);
+    html += `<p class="rel-vs"><i class="${okKm && okR ? "" : "mas"}">${okKm && okR ? "✓" : "~"}</i><span>Tocaba ${fmtKm(s.km)} km${rg ? ` a ${mmss(rg[0])}–${mmss(rg[1])}/km` : ""} · hiciste ${fmtKm(a.km)} km a ${mmss(a.ritmo)}/km</span></p>`;
+  }
+  const v = a.vueltas || [];
+  if (v.length >= 2) {
+    const ps = v.map(x => x.t / x.km), lo = Math.min(...ps), hi = Math.max(...ps);
+    html += `<div class="vueltas" aria-label="Ritmo por tramo">${v.slice(0,25).map((x,i) => { const p = ps[i], w = hi > lo ? 45 + 55*(hi - p)/(hi - lo) : 80;
+      return `<div class="v${p === lo ? " rap" : ""}"><span>${i+1}</span><i style="width:${w.toFixed(0)}%;animation-delay:${i*40}ms"></i><b>${mmss(p)}</b></div>`; }).join("")}</div>`;
+  }
+  html += `<div class="rel-cj">${CJ_MINI}<p>${comentario(s, a)}</p></div>
+    <button class="relink" data-relink="${a.id}">Cambiar a qué entrenamiento corresponde</button></div>`;
+  return html;
+}
+// Avisos en Hoy: carreras sin día asignado y carreras que esperan sus fotos (las de hoy van dentro de la tarjeta grande)
+function avisosReloj(){
+  const desde = iso(new Date(hoy - 10*DIA)), hoyI = iso(hoy);
+  const acts = Object.values(ICU.acts).filter(a => a.fecha >= desde).sort((a,b) => a.fecha.localeCompare(b.fecha));
+  let html = "";
+  acts.filter(a => !a.sid).forEach(a => {
+    html += `<div class="rq"><p><b>Encontré una carrera del ${fmt(deIso(a.fecha),{weekday:"long",day:"numeric"})}</b> · ${resumenAct(a)}. ¿A qué entrenamiento corresponde?</p>
+      <div class="chips">${opcionesPara(a).map(o => `<button class="chip" data-vincular="${a.id}|${o.sid}">${o.t}</button>`).join("")}</div></div>`;
+  });
+  acts.filter(a => a.sid && a.sid !== "extra" && !reg[a.sid] && a.fecha !== hoyI).forEach(a => {
+    const lib = a.sid.startsWith("libre-"), s = POR_ID[a.sid];
+    if (!lib && !s) return;
+    html += `<div class="rq"><p><b>Tu carrera del ${fmt(deIso(a.fecha),{weekday:"long"})} está lista</b> · ${resumenAct(a)}. Sube tus fotos para completar ${lib ? "el trote libre" : "tu " + s.tipo.toLowerCase()}.</p>
+      <button class="big alt" ${lib ? `data-libre-f="${a.fecha}"` : `data-subir="${a.sid}"`}>Subir fotos</button></div>`;
+  });
+  return html;
+}
+const lineaReloj = sid => { const a = actDe(sid); return a ? `<div class="centro"><span class="rlinea">${ICO_RELOJ}${resumenAct(a)}</span></div>` : ""; };
+function franjaReloj(){
+  if (!ICU.key) return `<button class="rstrip off" data-reloj>${ICO_RELOJ}<span><b>Conecta tu Garmin</b> y los datos de cada carrera se guardan solos en tu entrenamiento.</span></button>`;
+  const est = sincronizando ? "buscando tus carreras…" : errReloj ? errReloj : ICU.ult ? "actualizado " + hace(ICU.ult) : "";
+  return `<button class="rstrip" data-reloj>${ICO_RELOJ}<span><b>Reloj conectado</b>${est ? " · " + est : ""}</span></button>`;
+}
+function hace(ms){ const m = Math.round((Date.now() - ms) / 60000); return m < 1 ? "recién" : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m/60)} h` : `hace ${Math.round(m/1440)} días`; }
+function pintarReloj(){ document.querySelectorAll("[data-reloj]").forEach(b => { b.outerHTML = franjaReloj(); }); }
+function abrirReloj(){
+  const con = !!ICU.key;
+  $("rlT").textContent = con ? "Tu reloj" : "Conecta tu Garmin";
+  $("rlS").textContent = con ? `Conectado a Intervals.icu. ${Object.keys(ICU.acts).length} ${Object.keys(ICU.acts).length === 1 ? "carrera guardada" : "carreras guardadas"}${ICU.ult ? ", última revisión " + hace(ICU.ult) : ""}.` : "La app trae tus carreras desde Intervals.icu (que ya está conectado a tu Garmin) y guarda los datos en cada entrenamiento.";
+  $("rlPasos").hidden = con; $("rlCon").hidden = con; $("rlSync").hidden = !con; $("rlDes").hidden = !con;
+  $("rlMsg").textContent = errReloj; $("rlKey").value = "";
+  $("reloj").hidden = false;
+}
+function iniciarReloj(){   // se llama al arrancar, cuando ya existe $()
+$("rlCon").addEventListener("click", async () => {
+  const k = $("rlKey").value.trim();
+  if (k.length < 10) { $("rlMsg").textContent = "Pega la clave completa."; return; }
+  $("rlCon").disabled = true; $("rlMsg").textContent = "Probando la clave…";
+  try {
+    const r = await fetch("https://intervals.icu/api/v1/athlete/0", {headers:{Authorization:"Basic " + btoa("API_KEY:" + k)}});
+    if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "clave" : "red");
+    ICU.key = k; ICU.ult = 0; errReloj = ""; guardarICU();
+    $("reloj").hidden = true; pintar();
+    decir("¡Reloj conectado! Voy a buscar tus carreras…", 5000); hacer("salta", 600);
+    sincronizar(true);
+  } catch(e) { $("rlMsg").textContent = e.message === "clave" ? "Esa clave no funciona. Revisa que la copiaste completa." : "No pude conectarme. Revisa tu internet e intenta de nuevo."; }
+  finally { $("rlCon").disabled = false; }
+});
+$("rlSync").addEventListener("click", () => { $("reloj").hidden = true; sincronizar(true); });
+$("rlDes").addEventListener("click", () => { ICU.key = ""; errReloj = ""; guardarICU(); $("reloj").hidden = true; pintar(); });
+$("rlNo").addEventListener("click", () => { $("reloj").hidden = true; });
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-reloj]")) return abrirReloj();
+  const v = e.target.closest("[data-vincular]");
+  if (v) { const [aid, sid] = v.dataset.vincular.split("|"); if (ICU.acts[aid]) { ICU.acts[aid].sid = sid; guardarICU(); pintar();
+    if (sid !== "extra") decir(reg[sid] ? "¡Listo! Guardé los datos con tus fotos." : "¡Listo! Ahora sube tus fotos para completarlo.", 5000); } return; }
+  const rl = e.target.closest("[data-relink]");
+  if (rl) { const a = ICU.acts[rl.dataset.relink]; if (a) { a.sid = null; guardarICU(); } ["ver","info"].forEach(x => $(x).hidden = true);
+    location.hash = "hoy"; mostrar("hoy"); pintar(); window.scrollTo(0,0); return; }
+  const lf = e.target.closest("[data-libre-f]"); if (lf) abrirLibre(lf.dataset.libreF);
+});
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") sincronizar(false); });
+window.addEventListener("online", () => sincronizar(false));
+}
+
 // ====== 4. PANTALLAS ======
 function boton(s){
   if (reg[s.id]) return `<button class="act ok" data-ver="${s.id}" aria-label="Ver fotos"><img src="${urlDe(s.id,"b")}" alt=""></button>`;
@@ -828,9 +1090,10 @@ function filaSesion(s){
 
 // ====== 4a. TROTE LIBRE: hasta el sábado 19 Jo corre lo que quiera y anota km y ritmo al subir las fotos ======
 const idLibre = d => "libre-" + iso(d);
-function abrirLibre(){
-  const k = idLibre(hoy);
-  POR_ID[k] = {id:k, w:-1, libre:true, tipo:"Trote libre", km:0, desc:"Trote libre", f:new Date(hoy)};
+function abrirLibre(f){
+  const d = f ? deIso(f) : new Date(hoy), k = idLibre(d);
+  if (reg[k]) return abrirVer(k);
+  POR_ID[k] = {id:k, w:-1, libre:true, tipo:"Trote libre", km:0, desc:"Trote libre", f:d};
   abrirSubir(k);
 }
 function vistaLibre(){
@@ -842,9 +1105,11 @@ function vistaLibre(){
     : `<div class="bib rest">
         <div class="when">${cuando}</div>
         <div class="km txt">Trote libre</div>
-        <p class="desc">${BRASIL ? "Corre donde quieras, lo que quieras y a tu ritmo." : "Hasta el sábado 19, corre lo que quieras y a tu ritmo."} Después sube tus fotos y anota cuántos km hiciste y a qué ritmo.</p>
+        <p class="desc">${BRASIL ? "Corre donde quieras, lo que quieras y a tu ritmo." : "Hasta el sábado 19, corre lo que quieras y a tu ritmo."} Después sube tus fotos${ICU.key ? ": los km y el ritmo los trae tu reloj." : " y anota cuántos km hiciste y a qué ritmo."}</p>
+        ${lineaReloj(k)}
         <button class="big" id="btnLibre">Subir mi trote libre</button>
       </div>`;
+  html += franjaReloj();
   const prox = TODAS[0];
   html += `<p class="next">Primera sesión del plan: <b>${fmt(prox.f,{weekday:"long",day:"numeric",month:"short"})}</b> · ${prox.tipo}, ${fmtKm(prox.km)} km</p>`;
   return html;
@@ -852,7 +1117,7 @@ function vistaLibre(){
 document.addEventListener("click", e => { if (e.target.closest("#btnLibre")) abrirLibre(); });
 
 function vistaHoy(){
-  if (hoy < PRIMERA) return vistaLibre();
+  if (hoy < PRIMERA) return avisosReloj() + vistaLibre();
   const s = TODAS.find(x => mismoDia(x.f,hoy));
   const prox = TODAS.find(x => x.f > hoy);
   const pend = TODAS.filter(x => x.f < hoy && x.w === semActual && !reg[x.id]);
@@ -860,7 +1125,7 @@ function vistaHoy(){
   if (hoy > CARRERA) {
     html = `<div class="bib done"><div class="when">16 de mayo</div><div class="km">21,1<small> km</small></div><div class="type">¡Lo lograste!</div><p class="desc">Mira todo tu camino en Recuerdos.</p></div>`;
   } else if (s && reg[s.id]) {
-    html = `<div class="bib done"><div class="when">Hoy · Semana ${s.w+1}</div><div class="type">${s.tipo}, ${fmtKm(s.km)} km. ¡Hecha!</div>
+    html = `<div class="bib done"><div class="when">Hoy · Semana ${s.w+1}</div><div class="type">${s.tipo}, ${fmtKm(s.km)} km. ¡Hecha!</div>${lineaReloj(s.id)}
       <button class="duo" data-ver="${s.id}" style="display:block;width:100%;border:0;padding:0">${duo(s.id)}</button></div>`;
   } else if (s) {
     html = `<div class="bib">
@@ -869,6 +1134,7 @@ function vistaHoy(){
       <div class="type">${s.tipo}</div>
       <div class="centro"><span class="pts">+2 alitas</span></div>
       <p class="desc">${s.desc}</p>
+      ${lineaReloj(s.id)}
       <button class="que" data-info="${s.id}">¿De qué se trata?</button>
       <button class="big" data-subir="${s.id}">Subir fotos y marcar hecha</button>
     </div>`;
@@ -879,6 +1145,7 @@ function vistaHoy(){
       <p class="desc">El descanso también es entrenamiento. Camina, elonga, duerme bien.</p>
     </div>`;
   }
+  html = avisosReloj() + html + franjaReloj();
   if (pend.length) html += `<p class="next">Te falta subir: ${pend.map(x => `<b>${x.tipo} del ${fmt(x.f,{weekday:"long"})}</b>`).join(", ")}. Lo puedes hacer en Semana.</p>`;
   if (prox && !(s && prox === s)) html += `<p class="next">Próxima: <b>${fmt(prox.f,{weekday:"long",day:"numeric",month:"short"})}</b> · ${prox.tipo}, ${fmtKm(prox.km)} km</p>`;
   return html;
@@ -903,9 +1170,9 @@ function vistaPlan(){
 function vistaFotos(){
   const hs = hechas();
   if (!hs.length) return `<h2>Recuerdos</h2><div class="empty">Aquí se va armando el álbum del camino a los 21K. Cada sesión hecha suma una foto de lo que ves y una selfie.</div>`;
-  const km = hs.reduce((a,s) => a + s.km, 0);
+  const km = hs.reduce((a,s) => a + kmDe(s), 0);
   const semanas = PLAN.filter((_,w) => completa(w)).length;
-  const largo = Math.max(...hs.map(s => s.km));
+  const largo = Math.max(...hs.map(kmDe));
   const aFecha = TODAS.filter(s => s.f <= hoy).length;
   const cumpl = aFecha ? Math.round(100 * hechasPlan().length / aFecha) + "%" : "–";
   return `<h2>Recuerdos</h2>
@@ -916,7 +1183,7 @@ function vistaFotos(){
       <div class="stat"><span class="num">${cumpl}</span><span>del plan a la fecha</span></div>
     </div>
     <div class="gal">${hs.slice().reverse().map(s => `<button class="memo" data-ver="${s.id}"><div class="duo">${duo(s.id)}</div>
-      <p><b>${fmt(s.f,{weekday:"short",day:"numeric",month:"short"})}</b><br><span>${s.tipo} · ${fmtKm(s.km)} km</span></p></button>`).join("")}</div>`;
+      <p><b>${fmt(s.f,{weekday:"short",day:"numeric",month:"short"})}</b><br><span>${s.tipo} · ${fmtKm(kmDe(s))} km${actDe(s.id) ? ` · ${mmss(actDe(s.id).ritmo)}/km` : ""}</span></p></button>`).join("")}</div>`;
 }
 
 function vistaPuntos(){
@@ -1123,7 +1390,7 @@ function pintar(){
   document.getElementById("sSem").textContent = (hoy < PRIMERA ? 0 : semActual+1) + "/" + PLAN.length;
   const hs = hechas();
   document.getElementById("sPts").textContent = calcular().alas;
-  document.getElementById("sKm").textContent = fmtKm(Math.round(hs.reduce((a,s)=>a+s.km,0)*10)/10);
+  document.getElementById("sKm").textContent = fmtKm(Math.round(hs.reduce((a,s)=>a+kmDe(s),0)*10)/10);
   const abiertas = [...document.querySelectorAll("#v-plan details")].map(d => d.open);
   document.getElementById("v-hoy").innerHTML = vistaHoy();
   document.getElementById("v-semana").innerHTML = vistaSemana();
@@ -1166,6 +1433,8 @@ function abrirSubir(k){
   $("suT").textContent = s.libre ? "Trote libre" : `${s.tipo} · ${fmtKm(s.km)} km`;
   $("suS").textContent = `${fmt(s.f,{weekday:"long",day:"numeric",month:"long"})}. ${s.libre ? "Sube las dos fotos y anota tus km y tu ritmo." : "Sube las dos fotos para marcarla como hecha."}`;
   $("suLib").hidden = !s.libre; ["lbKm","lbMin","lbSeg"].forEach(x => { $(x).value = ""; });
+  const ar = s.libre && actDe(k);
+  if (ar) { const sg = Math.round(ar.ritmo); $("lbKm").value = fmtKm(ar.km); $("lbMin").value = Math.floor(sg/60); $("lbSeg").value = String(sg%60).padStart(2,"0"); }
   ["A","B"].forEach(x => { $("pv"+x).hidden = true; $("pv"+x).removeAttribute("src"); $("sl"+x).classList.remove("on"); $("in"+x).value = ""; });
   $("nota").value = ""; $("suM").textContent = ""; $("suOk").disabled = true;
   $("subir").hidden = false;
@@ -1280,6 +1549,7 @@ function abrirInfo(k){
     dt.textContent = t; dd.textContent = v; $("inX").append(dt, dd);
   });
   $("inM").textContent = mensaje(s);
+  $("inR").innerHTML = tarjetaReloj(k);
   const b = $("inGo");
   if (reg[k]) { b.textContent = "Ver mis fotos"; b.disabled = false; }
   else if (s.f <= hoy) { b.textContent = "Subir fotos y marcar hecha"; b.disabled = false; }
@@ -1329,7 +1599,9 @@ function felicitacion(s){
 }
 let fiestaFin = null;
 function abrirFiesta(s, c, balde, nuevos){
-  $("fiM").textContent = felicitacion(s);
+  const ar = actDe(s.id);
+  $("fiM").textContent = ar ? comentario(s, ar) : felicitacion(s);
+  $("fiR").hidden = !ar; if (ar) $("fiR").textContent = `${fmtKm(ar.km)} km · ${duracion(ar.t)} · ${mmss(ar.ritmo)}/km${ar.fc ? " · pulso " + ar.fc : ""}`;
   $("fiP").textContent = `+2 alitas · ${balde ? "¡balde lleno!" : `llevas ${c.resto} de 20 en el balde`}`;
   const x = balde ? "Llenaste un balde: canjéalo por una salida a comer en Alitas." : nuevos.length ? "Nuevo logro: " + nuevos.map(l => l.n).join(", ") : "";
   $("fiX").textContent = x; $("fiX").hidden = !x;
@@ -1363,6 +1635,7 @@ function abrirVer(k){
   $("veS").textContent = `${fmt(s.f,{weekday:"long",day:"numeric",month:"long"})} · ${s.libre ? s.desc : "Semana " + (s.w+1)}`;
   $("veD").innerHTML = duo(k);
   $("veN").textContent = r.nota ? "“" + r.nota + "”" : "";
+  $("veR").innerHTML = tarjetaReloj(k);
   $("veDel").textContent = "Borrar registro";
   $("ver").hidden = false;
 }
@@ -1373,8 +1646,8 @@ $("veDel").addEventListener("click", async () => {
   soltarUrls(verId); delete reg[verId];
   $("ver").hidden = true; pintar();
 });
-["subir","ver","info"].forEach(x => $(x).addEventListener("click", e => { if (e.target.id === x) $(x).hidden = true; }));
-document.addEventListener("keydown", e => { if (e.key === "Escape") { $("subir").hidden = true; $("ver").hidden = true; $("info").hidden = true; if (!$("fiesta").hidden) $("fiOk").click(); if (!$("rescate").hidden) $("reOk").click(); }
+["subir","ver","info","reloj"].forEach(x => $(x).addEventListener("click", e => { if (e.target.id === x) $(x).hidden = true; }));
+document.addEventListener("keydown", e => { if (e.key === "Escape") { $("reloj").hidden = true; $("subir").hidden = true; $("ver").hidden = true; $("info").hidden = true; if (!$("fiesta").hidden) $("fiOk").click(); if (!$("rescate").hidden) $("reOk").click(); }
   if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".row[data-info]")) { e.preventDefault(); abrirInfo(e.target.dataset.info); } });
 
 document.addEventListener("click", e => {
@@ -1445,6 +1718,7 @@ window.__polloCelebra = (balde, logros) => {
 };
 
 // ====== 9. ARRANQUE: cargar fotos guardadas y pintar ======
+iniciarReloj();
 avisar();
 pintar();
 mostrar(location.hash.slice(1));
@@ -1453,6 +1727,7 @@ mostrar(location.hash.slice(1));
   catch(e) { persistente = false; reg = {}; }
   avisar();
   pintar();
+  setTimeout(() => sincronizar(false), 2500);
   // La primera vez se presenta; después, el saludo del día
   let presentado = false;
   try { presentado = localStorage.getItem("rumbo21k-presentado") === "1"; } catch(e) {}
