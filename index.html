@@ -306,6 +306,80 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
   @keyframes dentro{to{opacity:1}}
 }
 @media (prefers-reduced-motion:reduce){.rescate .cara-susto{opacity:0}.rescate .cara-feliz{opacity:1}}
+/* Trote libre: tarjetas para elegir distancia antes de que parta el plan */
+.libres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.libre{position:relative;border:0;border-radius:16px;background:var(--card);color:var(--ink);padding:14px 14px 12px;text-align:left;display:grid;gap:2px;min-height:132px;align-content:start}
+.libre .num{font-size:44px;line-height:.9;color:var(--coral)}
+.libre .num small{font-size:.42em}
+.libre b{font-size:16px;margin-top:4px}
+.libre span{color:var(--soft);font-size:13.5px;line-height:1.3}
+.libre .rit{color:var(--ink);font-weight:600;font-size:14.5px;font-variant-numeric:tabular-nums}
+.libre:disabled{opacity:.45;cursor:default}
+.libre.hecho{outline:2px solid var(--coral)}
+@media (hover:hover) and (pointer:fine){.libre:not(:disabled):hover{transform:translateY(-2px)}}
+.libre{transition:transform 150ms var(--ease)}
+.libre:active:not(:disabled){transform:scale(.98)}
+.tips{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px;color:var(--soft)}
+.tips b{color:var(--ink)}
+.bchip{display:none}
+.ritmo{display:flex;align-items:center;gap:6px}
+.ritmo input{flex:0 0 76px;width:76px;text-align:center}
+.ritmo b{font-size:20px}
+.ritmo span{color:var(--soft);margin-left:4px}
+.bib .km.txt{font-size:clamp(54px,15.5vw,76px);margin:10px 0 6px}
+/* ====== MODO BRASIL (hasta el 15 de diciembre) ====== */
+:root.brasil{--coral:#00a443;--rojo:#ff2d87;--ambar:#ffdf00;--azul:light-dark(#002776,#6f95ff);--card:light-dark(#f1f8ef,#10284a);--line:light-dark(#dcebd8,#1d3c63);--slate2:light-dark(#d4e8d2,#1f3d62);--bg:light-dark(#fffdf6,#071a33);
+  --cielo1:light-dark(#4cc3ff,#0b2a5c);--cielo2:light-dark(#fff0c4,#2a6a8f);--mar1:light-dark(#18bccb,#0f6f88);--mar2:light-dark(#0a86b8,#0a4a6a);--arena:light-dark(#ffe1a1,#b99a5c);--morro1:light-dark(#2e7a52,#173f2d);--morro2:light-dark(#4b9c69,#235a3c)}
+.brasil .bib:not(.rest):not(.done){background:radial-gradient(circle at 100% 0,rgba(255,223,0,.8) 0 46px,transparent 47px),radial-gradient(circle at 0 100%,rgba(255,45,135,.7) 0 34px,transparent 35px),linear-gradient(135deg,#008a3a 0%,#00a443 50%,#13b6a6 100%)}
+.brasil .bib.rest{background:radial-gradient(circle at 100% 0,#ffdf00 0 46px,transparent 47px),radial-gradient(circle at 0 100%,#ff2d87 0 34px,transparent 35px),linear-gradient(135deg,#00953f,#00a443 55%,#15b8a8);color:#fff}
+.brasil .bib.rest .desc{opacity:.95}
+.brasil .bib .when{padding:0 34px}
+.brasil .bchip{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:#ffdf00;color:#002776;border-radius:999px;padding:3px 12px 3px 6px;font-weight:600;font-size:13.5px}
+.bchip i{width:18px;height:13px;border-radius:2px;background:#009c3b;position:relative;display:inline-block}
+.bchip i::before{content:"";position:absolute;inset:2px 3px;background:#ffdf00;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.bchip i::after{content:"";position:absolute;left:6px;top:3.5px;width:6px;height:6px;border-radius:50%;background:#002776}
+.brasil .alitas{background:#002776}
+.brasil .escenario:not(.mar){background:linear-gradient(180deg,#4cc3ff 0%,#bfeeff 52%,#18bccb 53%,#0a86b8 66%,#ffe1a1 67%,#ffd27a 100%)}
+.brasil .libre .num{color:#00a443}
+.solo-brasil{display:none}
+.brasil .solo-brasil{display:inline}
+@media (prefers-reduced-motion:no-preference){
+  .pollo.ginga{animation:ginga 1.2s ease-in-out}
+  @keyframes ginga{0%,100%{transform:none}20%{transform:translateX(-8px) rotate(-10deg)}45%{transform:translateX(8px) rotate(10deg) translateY(-4px)}70%{transform:translateX(-6px) rotate(-8deg)}85%{transform:translateX(4px) rotate(5deg)}}
+  .brasil .pollo .p-pluma{animation:plumas 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+  @keyframes plumas{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+}
+.brasil .fig{height:236px}
+.libre .reloj{position:absolute;top:10px;right:10px;background:#ffdf00;color:#002776;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600}
+.rb{transform-box:fill-box}
+@media (prefers-reduced-motion:no-preference){
+  .rb-resp{animation:rbResp 2.8s ease-in-out infinite;transform-origin:50% 100%}
+  .rb-pie{animation:rbPie 3.2s ease-in-out infinite;transform-origin:50% 0}
+  .rb-patea{animation:rbPatea .9s ease-in-out infinite;transform-origin:50% 0}
+  .rb-pelota{animation:rbPelota .9s cubic-bezier(.3,0,.7,1) infinite}
+  .rb-baila{animation:rbBaila .7s ease-in-out infinite alternate;transform-origin:50% 100%}
+  .rb-baila.b2{animation-delay:-.35s;animation-duration:.6s}
+  .rb-maraca{animation:rbMaraca .18s ease-in-out infinite alternate;transform-origin:0% 100%}
+  .rb-au{animation:rbAu 5s ease-in-out infinite;transform-origin:50% 60%}
+  .rb-sol{animation:rbSol 40s linear infinite;transform-origin:50% 50%}
+  .rb-ola{animation:rbOla 2.4s linear infinite}
+  .rb-ola.o2{animation-duration:3.4s}
+  .rb-band{animation:rbBand 2.6s ease-in-out infinite alternate;transform-origin:50% 0}
+  .rb-hoja{animation:rbHoja 3s ease-in-out infinite alternate;transform-origin:50% 100%}
+  .rb-zzz{animation:rbZzz 3s ease-out infinite}
+  @keyframes rbResp{0%,100%{transform:none}50%{transform:scale(1.05,1.08)}}
+  @keyframes rbPie{0%,70%,100%{transform:none}80%{transform:rotate(25deg)}90%{transform:rotate(-15deg)}}
+  @keyframes rbPatea{0%,100%{transform:rotate(0)}45%{transform:rotate(-40deg)}60%{transform:rotate(0)}}
+  @keyframes rbPelota{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px) rotate(180deg)}}
+  @keyframes rbBaila{from{transform:rotate(-9deg) translateY(0)}to{transform:rotate(9deg) translateY(-4px)}}
+  @keyframes rbMaraca{from{transform:rotate(-20deg)}to{transform:rotate(25deg)}}
+  @keyframes rbAu{0%,55%,100%{transform:none}70%{transform:translate(9px,-10px) rotate(180deg)}85%{transform:translate(18px,0) rotate(360deg)}92%{transform:translate(18px,0) rotate(360deg)}}
+  @keyframes rbSol{to{transform:rotate(360deg)}}
+  @keyframes rbOla{to{transform:translateX(-24px)}}
+  @keyframes rbBand{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+  @keyframes rbHoja{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+  @keyframes rbZzz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(8px,-14px)}}
+}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:no-preference){.panel{animation:up 200ms var(--ease-enter)}@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}}
 </style>
@@ -316,11 +390,12 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
     <div>
       <h1><span class="ln"><span>Rumbo a</span></span><span class="ln"><span>los 21K</span></span></h1>
       <p class="sub">Maratón de Santiago · 16 de mayo · meta 2:30</p>
+      <span class="bchip"><i aria-hidden="true"></i>Modo Brasil · hasta el 15 dic</span>
     </div>
     <div class="count"><span class="num" id="dias">0</span><small>días</small></div>
   </header>
 
-  <div class="fig"><svg id="cerros" role="img" aria-label="Skyline de Santiago con la cordillera: la torre tiene 24 pisos, uno por semana, que se encienden al completarlas"></svg>
+  <div class="fig"><svg id="cerros" role="img" aria-label="Skyline de Santiago con la cordillera: la torre tiene un piso por semana, que se encienden al completarlas"></svg>
   <button class="pollo" id="pollo" aria-label="Chicken Jo, tócalo para que te diga algo">
     <svg viewBox="0 0 80 92" aria-hidden="true">
       <ellipse cx="40" cy="89" rx="20" ry="3" fill="#000" opacity=".15"/>
@@ -329,6 +404,13 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
       <g class="p-pata d"><path d="M46 62 L48 78" stroke="#f2a400" stroke-width="3.5" stroke-linecap="round"/>
         <path d="M37 80 q1-7 9-7 h7 q5 0 6 5 v3 q0 3-3 3 h-17 q-3 0-2-4z" fill="#ff6a00"/><path d="M36 84 h24" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M45 76 l3 3 M49 75 l3 3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>
       <g class="p-cuerpo">
+        <g class="solo-brasil"><g class="p-pluma">
+          <path d="M40 16 C30 4 22 -10 26 -16 C32 -12 38 0 40 16Z" fill="#ff2d87"/>
+          <path d="M40 16 C48 4 58 -10 54 -16 C48 -12 42 0 40 16Z" fill="#13b6a6"/>
+          <path d="M40 16 C38 2 36 -14 40 -20 C44 -14 42 2 40 16Z" fill="#ffdf00"/>
+          <path d="M38 16 C26 10 16 0 16 -6 C24 -4 32 6 38 16Z" fill="#00a443"/>
+          <path d="M42 16 C54 10 64 0 64 -6 C56 -4 48 6 42 16Z" fill="#ff7a00"/>
+        </g></g>
         <path d="M13 40 q-9-3-8-12 q6 4 12 3" fill="#fff" stroke="#e7dcc8" stroke-width="1.5"/>
         <ellipse cx="40" cy="44" rx="25" ry="23" fill="#fff" stroke="#e7dcc8" stroke-width="1.5"/>
         <path d="M31 9 q2-8 8-5 q3-7 9-2 q6-3 6 5 q-2 5-8 6 h-12 q-5-1-3-4z" fill="#ff4f12" transform="translate(0 7)"/>
@@ -336,6 +418,7 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
         <g class="p-ojo"><circle cx="32" cy="35" r="3.6" fill="#0d1440"/><circle cx="33.2" cy="33.8" r="1.1" fill="#fff"/></g>
         <g class="p-ojo"><circle cx="49" cy="35" r="3.6" fill="#0d1440"/><circle cx="50.2" cy="33.8" r="1.1" fill="#fff"/></g>
         <g class="p-dormido"><path d="M28 35 q4 3 8 0 M45 35 q4 3 8 0" stroke="#0d1440" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+        <g class="solo-brasil"><path d="M25 31 h15 l-1 6 q-1 3-6 3 q-6 0-7-3z M42 31 h15 l-1 6 q-1 3-6 3 q-6 0-7-3z" fill="#0d1440"/><path d="M40 32 h2" stroke="#0d1440" stroke-width="2"/><path d="M28 33 l4 -1.5 M45 33 l4 -1.5" stroke="#13b6a6" stroke-width="1.6" stroke-linecap="round"/></g>
         <circle cx="26" cy="42" r="3.5" fill="#ff9c9c" opacity=".55"/><circle cx="55" cy="42" r="3.5" fill="#ff9c9c" opacity=".55"/>
         <path d="M36 40 l5-1 l5 1 l-5 6z" fill="#ffba00" stroke="#f2a400" stroke-width="1" stroke-linejoin="round"/>
         <path d="M41 46 q-3 5 0 8 q3-3 0-8z" fill="#ff4f12"/>
@@ -359,7 +442,7 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
   <section id="v-fotos" hidden></section>
   <section id="v-puntos" hidden></section>
 
-  <p class="note">Plan de 24 semanas, 4 días por semana, meta 2:30 (7:05/km). Cada piso de la torre es una semana. Suave = poder conversar. Los test de 10K de febrero y abril sirven para ajustar los ritmos. Para marcar una sesión como hecha se suben 2 fotos: lo que ves y una selfie. Todo queda guardado en este teléfono.</p>
+  <p class="note">Plan de 22 semanas desde el domingo 20 de diciembre, 4 días por semana, meta 2:30 (7:05/km). Antes, trotes libres. Cada piso de la torre es una semana. Suave = poder conversar. Los test de 10K de febrero y abril sirven para ajustar los ritmos. Para marcar una sesión como hecha se suben 2 fotos: lo que ves y una selfie. Todo queda guardado en este teléfono.</p>
 </main>
 
 <div class="toast" id="toast" role="status" hidden></div>
@@ -411,10 +494,18 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
         <g class="cuerpo-cj">
           <path class="ala l" d="M26 66 q-22-6 -24-26 q14 4 30 16z" fill="#fff" stroke="#e7dcc8" stroke-width="2"/>
           <path class="ala r" d="M94 66 q22-6 24-26 q-14 4 -30 16z" fill="#fff" stroke="#e7dcc8" stroke-width="2"/>
+          <g class="solo-brasil">
+            <path d="M60 34 C46 18 36 0 42 -8 C50 -2 58 14 60 34Z" fill="#ff2d87"/>
+            <path d="M60 34 C74 18 84 0 78 -8 C70 -2 62 14 60 34Z" fill="#13b6a6"/>
+            <path d="M60 34 C57 14 55 -6 60 -14 C65 -6 63 14 60 34Z" fill="#ffdf00"/>
+            <path d="M57 34 C40 26 28 14 28 6 C38 8 50 20 57 34Z" fill="#00a443"/>
+            <path d="M63 34 C80 26 92 14 92 6 C82 8 70 20 63 34Z" fill="#ff7a00"/>
+          </g>
           <ellipse cx="60" cy="64" rx="36" ry="33" fill="#fff" stroke="#e7dcc8" stroke-width="2"/>
           <path d="M45 22 q3-11 12-7 q4-10 13-3 q9-4 9 7 q-3 7-12 9 h-17 q-7-1-5-6z" fill="#ff4f12" transform="translate(0 9)"/>
           <rect x="26" y="36" width="68" height="10" rx="5" fill="#ff6a00"/><rect x="26" y="36" width="68" height="3.5" rx="1.7" fill="#ffba00"/>
           <path d="M43 55 q4-6 9 0 M68 55 q4-6 9 0" stroke="#0d1440" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <g class="solo-brasil"><path d="M38 49 h21 l-1.5 8 q-1.5 4 -9 4 q-8 0 -9.5-4z M61 49 h21 l-1.5 8 q-1.5 4 -9 4 q-8 0 -9.5-4z" fill="#0d1440"/><path d="M42 52 l6 -2 M65 52 l6 -2" stroke="#13b6a6" stroke-width="2" stroke-linecap="round"/></g>
           <circle cx="38" cy="63" r="5" fill="#ff9c9c" opacity=".6"/><circle cx="82" cy="63" r="5" fill="#ff9c9c" opacity=".6"/>
           <path d="M52 60 q8 14 16 0z" fill="#ffba00" stroke="#f2a400" stroke-width="1.4" stroke-linejoin="round"/>
           <path d="M60 70 q-4 7 0 11 q4-4 0-11z" fill="#ff4f12"/>
@@ -446,6 +537,12 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
     <div class="slots">
       <label class="slot" id="slA"><input class="vh" id="inA" type="file" accept="image/*" capture="environment"><img id="pvA" alt="" hidden><span><b>Lo que ves</b>Cámara trasera</span></label>
       <label class="slot" id="slB"><input class="vh" id="inB" type="file" accept="image/*" capture="user"><img id="pvB" alt="" hidden><span><b>Selfie</b>Cámara frontal</span></label>
+    </div>
+    <div id="suLib" hidden>
+      <label class="field" for="lbKm">¿Cuántos km hiciste?</label>
+      <input type="text" id="lbKm" inputmode="decimal" maxlength="5" placeholder="Ej: 5,2" autocomplete="off">
+      <label class="field" for="lbMin">¿A qué ritmo? (promedio del reloj)</label>
+      <div class="ritmo"><input type="text" id="lbMin" inputmode="numeric" maxlength="2" placeholder="7" aria-label="Minutos por km" autocomplete="off"><b>:</b><input type="text" id="lbSeg" inputmode="numeric" maxlength="2" placeholder="30" aria-label="Segundos por km" autocomplete="off"><span>min/km</span></div>
     </div>
     <label class="field" for="nota">Nota (opcional)</label>
     <input type="text" id="nota" maxlength="140" placeholder="¿Cómo te sentiste?">
@@ -516,7 +613,7 @@ const S = "Trote suave a 8:15–9:00/km";
 const L = "Largo suave a 8:15–9:00/km";
 const F = "Suave corto + 15 min de fuerza";
 const R = "Suave + 4 rectas de 20 s, rápidas y relajadas";
-const PLAN = [
+const PLAN_24 = [
   {f:"Base",       ma:[4,S], ju:[5,R], sa:[3,F], dom:[8,L]},
   {f:"Base",       ma:[5,S], ju:[5,R], sa:[3,F], dom:[8,L]},
   {f:"Base",       ma:[5,S], ju:[5,"Fartlek: 6 × 1 min a ~6:30 / 1 min suave"], sa:[4,F], dom:[9,L]},
@@ -542,8 +639,11 @@ const PLAN = [
   {f:"Afinamiento", ma:[6,S], ju:[7,"4 × 1 km a 7:05/km"], sa:[4,"Suave corto"], dom:[10,L]},
   {f:"Carrera",    ma:[5,R], ju:[4,"Suave con 3 × 1 min a 7:05/km"], sa:[3,"Trote de activación 15–20 min"], dom:[21.1,"¡Carrera! Meta: 2:30 (7:05/km)"]}
 ];
+// Parte el domingo 20 de diciembre: una semana de arranque (solo el domingo) y 21 semanas del plan original.
+// Las 2 semanas de base iniciales las reemplazan los trotes libres; se saca también la primera descarga.
+const PLAN = [{f:"Arranque", dom:[7,"Primer largo del plan, suave a 8:15–9:00/km"]}, PLAN_24[2], ...PLAN_24.slice(4)];
 const DIAS = [{k:"ma",off:1,tipo:"Suave"},{k:"ju",off:3,tipo:"Calidad"},{k:"sa",off:5,tipo:"Suave + fuerza"},{k:"dom",off:6,tipo:"Largo"}];
-const INICIO = new Date(2026,10,30);   // lunes de la semana 1 (los meses parten en 0); la primera sesión es el miércoles 2 dic
+const INICIO = new Date(2026,11,14);   // lunes de la semana 1 (los meses parten en 0); la primera sesión es el domingo 20 dic
 const CARRERA = new Date(2027,4,16);   // domingo 16 may 2027
 const DIA = 86400000;
 
@@ -583,15 +683,20 @@ const soltarUrls = k => ["a","b"].forEach(c => { if (urls[k+c]) { URL.revokeObje
 
 // ====== 3. AYUDANTES ======
 const hoy = PRUEBA ? new Date(2026,11,3) : new Date(); hoy.setHours(0,0,0,0);
+// Modo Brasil: Jo está de viaje hasta el martes 15 de diciembre (incluido)
+const BRASIL = hoy <= new Date(2026,11,15);
+document.documentElement.classList.toggle("brasil", BRASIL);
 const fecha = (w,off) => new Date(INICIO.getFullYear(), INICIO.getMonth(), INICIO.getDate() + w*7 + off);
 const fmt = (d,o) => d.toLocaleDateString("es-CL", o);
 const mismoDia = (a,b) => a.getTime() === b.getTime();
-const id = (w,off) => w + "-" + off;
-const kmSemana = w => DIAS.reduce((s,d) => s + PLAN[w][d.k][0], 0);
-const semActual = Math.min(23, Math.max(0, Math.floor((hoy - INICIO) / (7*DIA))));
-// Cambios de fecha: los fijos del plan (el primer trote pasó al miércoles 2 dic) + los lifesavers que use Jo
-const MOV_PLAN = {"0-1":"2026-12-02"};
-const KEY_MOV = PRUEBA ? "rumbo21k-lifesavers-prueba" : "rumbo21k-lifesavers";
+const id = (w,off) => "v2-" + w + "-" + off;   // "v2": ids del plan que parte el 20 dic
+const diasDe = w => DIAS.filter(d => PLAN[w][d.k]);
+const kmSemana = w => diasDe(w).reduce((s,d) => s + PLAN[w][d.k][0], 0);
+const completa = w => diasDe(w).every(d => reg[id(w,d.off)]);
+const semActual = Math.min(PLAN.length-1, Math.max(0, Math.floor((hoy - INICIO) / (7*DIA))));
+// Cambios de fecha: los lifesavers que use Jo
+const MOV_PLAN = {};
+const KEY_MOV = PRUEBA ? "rumbo21k-lifesavers2-prueba" : "rumbo21k-lifesavers2";
 let lifesavers = [];   // [{id, a:"AAAA-MM-DD", mes:"AAAA-MM", ts}]
 try { lifesavers = JSON.parse(localStorage.getItem(KEY_MOV)) || []; } catch(e) {}
 const guardarLS = () => { try { localStorage.setItem(KEY_MOV, JSON.stringify(lifesavers)); } catch(e) {} };
@@ -602,10 +707,19 @@ function fechaSesion(k, w, off){
   return t ? deIso(t) : fecha(w, off);
 }
 const sesion = (w,d) => ({id:id(w,d.off), w, off:d.off, tipo:d.tipo, km:PLAN[w][d.k][0], desc:PLAN[w][d.k][1], f:fechaSesion(id(w,d.off), w, d.off)});
-let TODAS = [], POR_ID = {};
+let TODAS = [], POR_ID = {}, LIBRES = [];
+// Trotes de antes del 20 dic que ya no son parte del plan (por si Jo alcanzó a subir alguno del plan antiguo)
+const VIEJO = {"0-1":4,"0-3":5,"0-5":3,"0-6":8,"1-1":5,"1-3":5,"1-5":3,"1-6":8};
+function libreDe(k, r){
+  if (r.libre) return {id:k, w:-1, libre:true, tipo:"Trote libre", km:r.km, desc:r.titulo || "Trote libre", f:deIso(r.fecha)};
+  if (VIEJO[k]) { const f = new Date(r.ts); f.setHours(0,0,0,0); return {id:k, w:-1, libre:true, tipo:"Trote", km:VIEJO[k], desc:"Trote antes del plan", f}; }
+  return null;
+}
 function armarSesiones(){
-  TODAS = PLAN.flatMap((_,w) => DIAS.map(d => sesion(w,d))).sort((a,b) => a.f - b.f);
+  TODAS = PLAN.flatMap((_,w) => diasDe(w).map(d => sesion(w,d))).sort((a,b) => a.f - b.f);
   POR_ID = Object.fromEntries(TODAS.map(s => [s.id, s]));
+  LIBRES = Object.keys(reg).filter(k => !POR_ID[k]).map(k => libreDe(k, reg[k])).filter(Boolean);
+  LIBRES.forEach(s => { POR_ID[s.id] = s; });
 }
 armarSesiones();
 const PRIMERA = TODAS[0].f;
@@ -620,10 +734,12 @@ function diasLibres(s){
   for (let o = 0; o < 7; o++) { const d = fecha(s.w, o); if (d >= hoy && !ocupados.has(iso(d)) && iso(d) !== iso(s.f) && d < CARRERA) out.push(d); }
   return out;
 }
-const puedeMover = s => !reg[s.id] && !/¡Carrera!/.test(s.desc) && fecha(s.w,6) >= hoy;
+const puedeMover = s => s.w > 0 && !reg[s.id] && !/¡Carrera!/.test(s.desc) && fecha(s.w,6) >= hoy;
 const fmtKm = k => String(k).replace(".", ",");
 const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const hechas = () => TODAS.filter(s => reg[s.id]);
+const hechasPlan = () => TODAS.filter(s => reg[s.id]);
+const hechas = () => [...hechasPlan(), ...LIBRES].sort((a,b) => a.f - b.f || (reg[a.id].ts - reg[b.id].ts));
+const TOTAL = TODAS.length;
 const ICO_CAM = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>`;
 const ICO_LOCK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
 const duo = k => `<img src="${urlDe(k,"a")}" alt="Lo que veía"><img class="mini" src="${urlDe(k,"b")}" alt="Selfie">`;
@@ -633,13 +749,13 @@ const duo = k => `<img src="${urlDe(k,"a")}" alt="Lo que veía"><img class="mini
 const ALAS = 2, POR_BALDE = 20;
 const LOGROS = [
   {id:"primer", n:"Primer paso",       d:"Completa tu primera sesión",      ok:c => c.n >= 1},
-  {id:"semana", n:"Semana perfecta",   d:"Las 4 sesiones de una semana",    ok:c => c.full >= 1},
+  {id:"semana", n:"Semana perfecta",   d:"Todas las sesiones de una semana", ok:c => c.full >= 1},
   {id:"dos",    n:"Dos dígitos",       d:"Un largo de 10 km o más",         ok:c => c.largoMax >= 10},
   {id:"km50",   n:"50 km",             d:"Suma 50 km corridos",             ok:c => c.km >= 50},
   {id:"km100",  n:"100 km",            d:"Suma 100 km corridos",            ok:c => c.km >= 100},
   {id:"racha4", n:"Imparable",         d:"4 semanas completas seguidas",    ok:c => c.maxRacha >= 4},
   {id:"test",   n:"A prueba",          d:"Completa un test de 10K",         ok:c => c.test >= 1},
-  {id:"mitad",  n:"Mitad del camino",  d:"Completa 48 sesiones",            ok:c => c.n >= 48},
+  {id:"mitad",  n:"Mitad del camino",  d:`Completa ${Math.ceil(TOTAL/2)} sesiones`, ok:c => c.n >= Math.ceil(TOTAL/2)},
   {id:"km250",  n:"250 km",            d:"Suma 250 km corridos",            ok:c => c.km >= 250},
   {id:"fondo",  n:"Fondo de acero",    d:"Completa el largo de 19 km",      ok:c => c.largoMax >= 19},
   {id:"meta",   n:"Medio maratonista", d:"Termina los 21K el 16 de mayo",   ok:c => c.carrera}
@@ -654,7 +770,7 @@ function calcular(){
     if (/¡Carrera!/.test(s.desc)) c.carrera = true;
   });
   let run = 0;
-  PLAN.forEach((_,w) => { if (DIAS.every(d => reg[id(w,d.off)])) { c.full++; run++; c.maxRacha = Math.max(c.maxRacha, run); } else run = 0; });
+  PLAN.forEach((_,w) => { if (w > 0 && completa(w)) { c.full++; run++; c.maxRacha = Math.max(c.maxRacha, run); } else run = 0; });
   c.logros = LOGROS.filter(l => l.ok(c));
   c.alas = c.n * ALAS;
   c.baldes = Math.floor(c.alas / POR_BALDE);
@@ -710,7 +826,33 @@ function filaSesion(s){
   </div>`;
 }
 
+// ====== 4a. TROTE LIBRE: hasta el sábado 19 Jo corre lo que quiera y anota km y ritmo al subir las fotos ======
+const idLibre = d => "libre-" + iso(d);
+function abrirLibre(){
+  const k = idLibre(hoy);
+  POR_ID[k] = {id:k, w:-1, libre:true, tipo:"Trote libre", km:0, desc:"Trote libre", f:new Date(hoy)};
+  abrirSubir(k);
+}
+function vistaLibre(){
+  const k = idLibre(hoy), hecho = reg[k], faltan = Math.round((PRIMERA - hoy)/DIA);
+  const cuando = faltan === 1 ? "El plan parte mañana, domingo 20 de diciembre" : `Faltan ${faltan} días: el plan parte el domingo 20 de diciembre`;
+  let html = hecho
+    ? `<div class="bib done"><div class="when">Hoy · Trote libre</div><div class="type">${fmtKm(hecho.km)} km${hecho.ritmo ? ` a ${hecho.ritmo}/km` : ""}. ¡Hecho!</div>
+        <button class="duo" data-ver="${k}" style="display:block;width:100%;border:0;padding:0">${duo(k)}</button></div>`
+    : `<div class="bib rest">
+        <div class="when">${cuando}</div>
+        <div class="km txt">Trote libre</div>
+        <p class="desc">${BRASIL ? "Corre donde quieras, lo que quieras y a tu ritmo." : "Hasta el sábado 19, corre lo que quieras y a tu ritmo."} Después sube tus fotos y anota cuántos km hiciste y a qué ritmo.</p>
+        <button class="big" id="btnLibre">Subir mi trote libre</button>
+      </div>`;
+  const prox = TODAS[0];
+  html += `<p class="next">Primera sesión del plan: <b>${fmt(prox.f,{weekday:"long",day:"numeric",month:"short"})}</b> · ${prox.tipo}, ${fmtKm(prox.km)} km</p>`;
+  return html;
+}
+document.addEventListener("click", e => { if (e.target.closest("#btnLibre")) abrirLibre(); });
+
 function vistaHoy(){
+  if (hoy < PRIMERA) return vistaLibre();
   const s = TODAS.find(x => mismoDia(x.f,hoy));
   const prox = TODAS.find(x => x.f > hoy);
   const pend = TODAS.filter(x => x.f < hoy && x.w === semActual && !reg[x.id]);
@@ -731,11 +873,10 @@ function vistaHoy(){
       <button class="big" data-subir="${s.id}">Subir fotos y marcar hecha</button>
     </div>`;
   } else {
-    const antes = hoy < PRIMERA;
     html = `<div class="bib rest">
-      <div class="when">${antes ? (PRIMERA - hoy === DIA ? "El plan parte mañana, miércoles 2 de diciembre" : "El plan parte el miércoles 2 de diciembre") : "Hoy, " + fmt(hoy,{weekday:"long",day:"numeric",month:"long"})}</div>
-      <div class="km">${antes ? "Listos" : "Descanso"}</div>
-      <p class="desc">${antes ? "Primera semana: 4 salidas suaves, con el largo de 8 km el domingo." : "El descanso también es entrenamiento. Camina, elonga, duerme bien."}</p>
+      <div class="when">Hoy, ${fmt(hoy,{weekday:"long",day:"numeric",month:"long"})}</div>
+      <div class="km">Descanso</div>
+      <p class="desc">El descanso también es entrenamiento. Camina, elonga, duerme bien.</p>
     </div>`;
   }
   if (pend.length) html += `<p class="next">Te falta subir: ${pend.map(x => `<b>${x.tipo} del ${fmt(x.f,{weekday:"long"})}</b>`).join(", ")}. Lo puedes hacer en Semana.</p>`;
@@ -749,11 +890,11 @@ function vistaSemana(){
 }
 
 function vistaPlan(){
-  return `<h2>Las 24 semanas</h2>` + PLAN.map((p,w) => {
-    const n = DIAS.filter(d => reg[id(w,d.off)]).length;
+  return `<h2>Las ${PLAN.length} semanas</h2>` + PLAN.map((p,w) => {
+    const n = diasDe(w).filter(d => reg[id(w,d.off)]).length, t = diasDe(w).length;
     return `<details${w===semActual?" open":""}>
       <summary><div><b>Semana ${w+1} · ${p.f}</b><span>${fmt(delaSemana(w)[0].f,{day:"numeric",month:"short"})} – ${fmt(fecha(w,6),{day:"numeric",month:"short"})} · ${fmtKm(kmSemana(w))} km</span></div>
-      <div class="bar" aria-label="${n} de 4 hechas"><i style="width:${n*25}%"></i></div></summary>
+      <div class="bar" aria-label="${n} de ${t} hechas"><i style="width:${100*n/t}%"></i></div></summary>
       ${delaSemana(w).map(filaSesion).join("")}
     </details>`;
   }).join("");
@@ -763,15 +904,16 @@ function vistaFotos(){
   const hs = hechas();
   if (!hs.length) return `<h2>Recuerdos</h2><div class="empty">Aquí se va armando el álbum del camino a los 21K. Cada sesión hecha suma una foto de lo que ves y una selfie.</div>`;
   const km = hs.reduce((a,s) => a + s.km, 0);
-  const semanas = PLAN.filter((_,w) => DIAS.every(d => reg[id(w,d.off)])).length;
+  const semanas = PLAN.filter((_,w) => completa(w)).length;
   const largo = Math.max(...hs.map(s => s.km));
-  const cumpl = Math.round(100 * hs.length / Math.max(1, TODAS.filter(s => s.f <= hoy).length));
+  const aFecha = TODAS.filter(s => s.f <= hoy).length;
+  const cumpl = aFecha ? Math.round(100 * hechasPlan().length / aFecha) + "%" : "–";
   return `<h2>Recuerdos</h2>
     <div class="sum">
       <div class="stat"><span class="num">${fmtKm(Math.round(km*10)/10)} km</span><span>corridos en ${hs.length} ${hs.length===1?"sesión":"sesiones"}</span></div>
       <div class="stat"><span class="num">${fmtKm(largo)} km</span><span>la salida más larga</span></div>
       <div class="stat"><span class="num">${semanas}</span><span>semanas completas</span></div>
-      <div class="stat"><span class="num">${cumpl}%</span><span>de las sesiones a la fecha</span></div>
+      <div class="stat"><span class="num">${cumpl}</span><span>del plan a la fecha</span></div>
     </div>
     <div class="gal">${hs.slice().reverse().map(s => `<button class="memo" data-ver="${s.id}"><div class="duo">${duo(s.id)}</div>
       <p><b>${fmt(s.f,{weekday:"short",day:"numeric",month:"short"})}</b><br><span>${s.tipo} · ${fmtKm(s.km)} km</span></p></button>`).join("")}</div>`;
@@ -794,7 +936,7 @@ function vistaPuntos(){
   html += `<h2>Logros · ${c.logros.length} de ${LOGROS.length}</h2>
     <div class="logros">${LOGROS.map(l => { const ok = c.logros.includes(l);
       return `<div class="logro${ok ? "" : " off"}">${MEDALLA(ok ? "var(--coral)" : "var(--slate)", ok ? "var(--azul)" : "var(--slate2)")}<div><b>${l.n}</b><span>${l.d}</span></div></div>`; }).join("")}</div>
-    <p class="note">Cada entrenamiento hecho suma 2 alitas. Cada 20 alitas llenas un balde y lo canjeas por una salida a comer. El plan completo son 192 alitas: 9 baldes.</p>`;
+    <p class="note">Cada entrenamiento hecho suma 2 alitas. Cada 20 alitas llenas un balde y lo canjeas por una salida a comer. El plan completo son ${TOTAL*ALAS} alitas (${Math.floor(TOTAL*ALAS/POR_BALDE)} baldes), y cada trote libre suma 2 más.</p>`;
   return html;
 }
 let canjeConfirma = null;
@@ -813,6 +955,7 @@ function dibujar(){
   const W = svg.clientWidth, H = svg.clientHeight;
   if (!W) return;
   const suelo = H - 6;
+  if (BRASIL) { svg.innerHTML = rio(W, H, suelo); return; }
   let out = `<defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--cielo1)"/><stop offset="1" stop-color="var(--cielo2)"/></linearGradient></defs>`;
   out += `<rect width="${W}" height="${H}" fill="url(#cielo)"/>`;
   // Cordillera de fondo con nieve
@@ -837,31 +980,147 @@ function dibujar(){
     out += `<rect x="${x.toFixed(1)}" y="${(suelo-alto).toFixed(1)}" width="${w.toFixed(1)}" height="${alto.toFixed(1)}" fill="var(--edif)" opacity="${(.82 + rnd()*.18).toFixed(2)}"/>`;
     x += w + 2;
   }
-  // La torre: 24 pisos, de abajo (semana 1) hacia arriba (semana 24)
-  const top = 14, alto = suelo - top, piso = alto / 24, ancho = y => tw*(.55 + .45*(y - top)/alto);
-  for (let w = 0; w < 24; w++) {
+  // La torre: un piso por semana, de abajo (semana 1) hacia arriba (la de la carrera)
+  const NP = PLAN.length, top = 14, alto = suelo - top, piso = alto / NP, ancho = y => tw*(.55 + .45*(y - top)/alto);
+  for (let w = 0; w < NP; w++) {
     const y1 = suelo - w*piso, y0 = y1 - piso + 1, a1 = ancho(y1)/2, a0 = ancho(y0)/2;
-    const n = DIAS.filter(d => reg[id(w,d.off)]).length;
-    const col = n === 4 ? "var(--coral)" : (w === semActual && hoy >= INICIO ? "var(--ambar)" : (n ? "#ff9c00" : "var(--vidrio)"));
+    const n = diasDe(w).filter(d => reg[id(w,d.off)]).length;
+    const col = completa(w) ? "var(--coral)" : (w === semActual && hoy >= PRIMERA ? "var(--ambar)" : (n ? "#ff9c00" : "var(--vidrio)"));
     out += `<polygon points="${tx-a1},${y1} ${tx-a0},${y0} ${tx+a0},${y0} ${tx+a1},${y1}" fill="${col}"/>`;
   }
   out += `<path d="M${tx-ancho(top)/2} ${top} l-3 -9 M${tx+ancho(top)/2} ${top} l3 -9" stroke="var(--edif)" stroke-width="2"/>`;
   out += `<line x1="${tx+ancho(suelo)/2-2}" y1="${suelo}" x2="${tx+ancho(top)/2}" y2="${top}" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>`;
   out += `<rect x="0" y="${suelo}" width="${W}" height="${H-suelo}" fill="var(--bg)"/>`;
   // Etiqueta de la semana actual
-  if (hoy >= INICIO && hoy <= CARRERA) {
+  if (hoy >= PRIMERA && hoy <= CARRERA) {
     const ym = Math.min(suelo - 12, suelo - semActual*piso - piso/2), xe = tx + ancho(ym)/2;
     out += `<line x1="${xe+3}" y1="${ym}" x2="${xe+19}" y2="${ym}" stroke="var(--bg)" stroke-width="2"/><rect x="${xe+19}" y="${ym-10}" width="74" height="20" rx="10" fill="var(--bg)"/><text x="${xe+56}" y="${ym+4.5}" font-size="13" font-weight="600" text-anchor="middle" fill="var(--ink)">Semana ${semActual+1}</text>`;
   }
   svg.innerHTML = out;
+}
+// Un pollito como Chicken Jo (cuadro de 32x34, pies en y=34). x,y: esquina; s: escala
+function pollito(x, y, s, o = {}){
+  const atras = o.plumas ? `<path d="M16 9 C11 3 8 -4 10 -7 C13 -5 15 1 16 9Z" fill="#ff2d87"/><path d="M16 9 C21 3 24 -4 22 -7 C19 -5 17 1 16 9Z" fill="#13b6a6"/><path d="M16 9 C15 2 14 -6 16 -9 C18 -6 17 2 16 9Z" fill="#ffdf00"/>` : "";
+  const pies = o.sinPies ? "" : `<path d="M12.5 26 v5" stroke="#f2a400" stroke-width="2" stroke-linecap="round"/><path d="M8 34 q0-3 4-3 h2 q2 0 2 2 v1z" fill="#001fbd"/>
+    <g class="rb${o.patea ? " rb-patea" : ""}"><path d="M19.5 26 v5" stroke="#f2a400" stroke-width="2" stroke-linecap="round"/><path d="M16.5 34 q0-3 4-3 h2 q2 0 2 2 v1z" fill="#ff6a00"/></g>`;
+  const lentes = o.lentes ? `<path d="M8.5 13 h6 l-.6 2.8 q-2.4 1.6 -4.8 0z M17.5 13 h6 l-.6 2.8 q-2.4 1.6 -4.8 0z" fill="#0d1440"/><path d="M14.5 13.6 h3" stroke="#0d1440"/>` : "";
+  const alas = o.brazos ? `<path d="M5 17 q-6 -3 -6 -9 q4 2 7 5z M27 17 q6 -3 6 -9 q-4 2 -7 5z" fill="#fff" stroke="#e7dcc8"/>`
+    : `<path d="M26 18 q5 1 5 6 q-4 0 -6 -3z" fill="#fff" stroke="#e7dcc8"/>`;
+  const maracas = o.maracas ? `<g class="rb rb-maraca"><path d="M29 22 l4 -9" stroke="#7a4a1c" stroke-width="1.3"/><ellipse cx="33.5" cy="11.5" rx="2.6" ry="3.4" fill="#ff2d87"/></g>
+    <g class="rb rb-maraca"><path d="M3 22 l-4 -9" stroke="#7a4a1c" stroke-width="1.3"/><ellipse cx="-1.5" cy="11.5" rx="2.6" ry="3.4" fill="#ffdf00"/></g>` : "";
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s})">${o.sinPies ? "" : `<ellipse cx="16" cy="34" rx="10" ry="1.6" fill="#000" opacity=".15"/>`}${pies}${atras}
+    <ellipse cx="16" cy="18" rx="12" ry="11" fill="#fff" stroke="#e7dcc8"/>
+    <path d="M11.5 8.5 q1-4.5 4.5-2.5 q2.5-3.5 5 0 q3 .5 1.5 3.5z" fill="#ff4f12"/>
+    <rect x="5" y="9.5" width="22" height="3" rx="1.5" fill="${o.cinta || "#00a443"}"/>
+    <circle cx="11.5" cy="15" r="1.6" fill="#0d1440"/><circle cx="20.5" cy="15" r="1.6" fill="#0d1440"/>${lentes}
+    <path d="M14.3 17.5 h3.4 l-1.7 2.8z" fill="#ffba00"/>${alas}${maracas}</g>`;
+}
+// Algo que cruza el dibujo de un lado a otro (o queda quieto si se pidió menos movimiento)
+function viaja(g, desde, hasta, seg){
+  if (quieto) return `<g transform="translate(${((desde+hasta)/2).toFixed(0)} 0)">${g}</g>`;
+  return `<g>${g}<animateTransform attributeName="transform" type="translate" from="${desde} 0" to="${hasta} 0" dur="${seg}s" repeatCount="indefinite"/></g>`;
+}
+// Modo Brasil: playa de Río con morros, mar, palmeras, quitasol, caipirinha y banderines de carnaval
+function rio(W, H, suelo){
+  const f = n => n.toFixed(1);
+  let sd = 11; const rnd = () => (sd = sd*16807 % 2147483647) / 2147483647;
+  let o = `<defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--cielo1)"/><stop offset="1" stop-color="var(--cielo2)"/></linearGradient>
+    <linearGradient id="marbr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--mar1)"/><stop offset="1" stop-color="var(--mar2)"/></linearGradient></defs>`;
+  o += `<rect width="${W}" height="${H}" fill="url(#cielo)"/>`;
+  // Sol
+  { const sx = W*.86, sy = H*.2, r = H*.11; let ray = "";
+    for (let i = 0; i < 12; i++) { const a = i*Math.PI/6; ray += `<path d="M${f(sx+Math.cos(a)*r*1.25)} ${f(sy+Math.sin(a)*r*1.25)} L${f(sx+Math.cos(a+.13)*r*1.7)} ${f(sy+Math.sin(a+.13)*r*1.7)} L${f(sx+Math.cos(a-.13)*r*1.7)} ${f(sy+Math.sin(a-.13)*r*1.7)}Z" fill="#ffdf00" opacity=".55"/>`; }
+    o += `<g class="rb rb-sol">${ray}</g><circle cx="${f(sx)}" cy="${f(sy)}" r="${f(r)}" fill="#ffdf00" opacity=".95"/>`; }
+  // Morros: el grande (tipo Pan de Azúcar) y el chico, con el teleférico entre las cumbres
+  const mar = H*.6;
+  const g1 = W*.74, c1 = H*.2, g0 = W*.55, c0 = H*.42;
+  o += `<path d="M${f(W*.47)} ${f(mar)} C${f(W*.5)} ${f(c0)} ${f(W*.6)} ${f(c0-H*.06)} ${f(W*.64)} ${f(mar)}Z" fill="var(--morro2)"/>`;
+  o += `<path d="M${f(W*.62)} ${f(mar)} C${f(W*.64)} ${f(H*.34)} ${f(W*.66)} ${f(c1)} ${f(g1)} ${f(c1)} C${f(W*.8)} ${f(c1)} ${f(W*.82)} ${f(H*.36)} ${f(W*.86)} ${f(mar)}Z" fill="var(--morro1)"/>`;
+  o += `<path d="M${f(W*.86)} ${f(mar)} C${f(W*.9)} ${f(H*.48)} ${f(W*.96)} ${f(H*.46)} ${f(W+4)} ${f(H*.5)} V${f(mar)}Z" fill="var(--morro2)"/>`;
+  const tx0 = g0, ty0 = c0 - H*.03, tx1 = g1, ty1 = c1 + 2;
+  o += `<path d="M${f(tx0)} ${f(ty0)} Q${f((tx0+tx1)/2)} ${f((ty0+ty1)/2 + H*.04)} ${f(tx1)} ${f(ty1)}" stroke="#0d1440" stroke-opacity=".5" stroke-width="1" fill="none"/>`;
+  const cx = tx0 + (tx1-tx0)*.42, cy = (ty0 + (ty0+ty1)/2 + H*.04)/2 - 1;
+  o += `<line x1="${f(cx)}" y1="${f(cy-4)}" x2="${f(cx)}" y2="${f(cy+1)}" stroke="#0d1440" stroke-opacity=".6"/><rect x="${f(cx-5)}" y="${f(cy+1)}" width="10" height="7" rx="2" fill="#ff2d87"/>`;
+  // Mar con olas y la arena
+  const arena = H*.74;
+  o += `<rect x="0" y="${f(mar)}" width="${W}" height="${f(arena-mar+2)}" fill="url(#marbr)"/>`;
+  for (let i = 0; i < 3; i++) { const y = mar + 7 + i*8; let d = `M-10 ${f(y)}`; for (let x = -10; x < W+48; x += 24) d += ` q6 -3 12 0 t12 0`; o += `<path class="rb-ola${i%2 ? " o2" : ""}" d="${d}" stroke="#fff" stroke-opacity="${.5 - i*.12}" stroke-width="1.4" fill="none"/>`; }
+  // Un pollo surfeando que cruza el mar
+  o += viaja(`<g transform="translate(0 ${f(mar + (arena-mar)*.42)})"><g class="rb rb-baila b2">
+      <path d="M-20 4 q20 7 40 0 q-20 -4 -40 0z" fill="#ffdf00" stroke="#002776" stroke-width="1"/>${pollito(-12, -19, .7, {lentes:true, brazos:true, sinPies:true})}</g>
+      <path d="M-34 8 q8 -5 16 0" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/></g>`, -50, W + 50, 19);
+  o += `<path d="M0 ${f(arena)} Q${f(W*.25)} ${f(arena-5)} ${f(W*.5)} ${f(arena)} T${W} ${f(arena)} V${suelo} H0Z" fill="#fff" opacity=".7"/>`;
+  o += `<path d="M0 ${f(arena+3)} Q${f(W*.25)} ${f(arena-2)} ${f(W*.5)} ${f(arena+3)} T${W} ${f(arena+3)} V${suelo} H0Z" fill="var(--arena)"/>`;
+  // Vereda de ondas (como la de Copacabana)
+  const vy = suelo - 9;
+  o += `<rect x="0" y="${f(vy)}" width="${W}" height="9" fill="#fff"/>`;
+  let ond = `M-12 ${f(vy+4.5)}`; for (let x = -12; x < W+24; x += 24) ond += ` q6 -6 12 0 t12 0`;
+  o += `<path d="${ond}" stroke="#1a1a1a" stroke-width="3" fill="none"/>`;
+  // Quitasol a rayas verde y amarillo, con la caipirinha al lado
+  const qx = W*.42, qy = arena + (vy-arena)*.15;
+  o += `<line x1="${f(qx)}" y1="${f(qy)}" x2="${f(qx+3)}" y2="${f(vy)}" stroke="#7a4a1c" stroke-width="2"/>`;
+  const qr = Math.min(34, W*.07);
+  for (let i = 0; i < 6; i++) { const a0 = Math.PI + i*Math.PI/6, a1 = a0 + Math.PI/6;
+    o += `<path d="M${f(qx)} ${f(qy)} L${f(qx+qr*Math.cos(a0))} ${f(qy+qr*.55*Math.sin(a0))} L${f(qx+qr*Math.cos(a1))} ${f(qy+qr*.55*Math.sin(a1))}Z" fill="${i%2 ? "#ffdf00" : "#00a443"}"/>`; }
+  const kx = qx + qr*.9, ky = vy - 2;
+  o += `<g transform="translate(${f(kx)} ${f(ky)})"><path d="M-7 -19 L7 -19 L5 0 L-5 0Z" fill="#fff" fill-opacity=".75" stroke="#0d1440" stroke-opacity=".5" stroke-width="1"/>
+    <path d="M-6.3 -13 L6.3 -13 L5 0 L-5 0Z" fill="#c8f08f" fill-opacity=".9"/><circle cx="-2" cy="-6" r="2.6" fill="#3aa335"/><circle cx="2.5" cy="-9" r="2.2" fill="#3aa335"/>
+    <rect x="-3" y="-15" width="4" height="4" fill="#fff" opacity=".85" transform="rotate(20)"/>
+    <path d="M2 -19 L7 -28" stroke="#ff2d87" stroke-width="1.8" stroke-linecap="round"/><path d="M-9 -19 a6 6 0 0 1 9 -4" fill="#7cc242" stroke="#3a7d1e" stroke-width="1"/></g>`;
+  // Pollos en la arena: uno tomando sol, uno con la pelota, dos de carnaval y uno haciendo capoeira
+  const piso = vy - 1;
+  const S = Math.min(.95, Math.max(.75, W/430));   // tamaño de los pollitos
+  const pp = (cx, o, extra = "") => pollito(cx - 16*S, piso - 34*S, S, o);
+  // Silla de playa con un pollo tomando sol (respira, mueve una pata y ronca)
+  { const cx = W*.345, cy = piso;
+    o += `<path d="M${f(cx-14)} ${f(cy)} L${f(cx+6)} ${f(cy-22)} M${f(cx+12)} ${f(cy)} L${f(cx-4)} ${f(cy-11)}" stroke="#7a4a1c" stroke-width="1.8" stroke-linecap="round"/>`;
+    o += `<path d="M${f(cx-16)} ${f(cy-6)} L${f(cx+4)} ${f(cy-26)} L${f(cx+9)} ${f(cy-21)} L${f(cx-10)} ${f(cy-2)}Z" fill="#13b6a6"/><path d="M${f(cx-13)} ${f(cy-9)} L${f(cx+6)} ${f(cy-28)}" stroke="#fff" stroke-width="2.4" opacity=".8"/>`;
+    o += `<g transform="translate(${f(cx-2)} ${f(cy-18)}) rotate(-38)"><g class="rb rb-resp">${pollito(-16*S*.85, -20*S*.85, S*.85, {lentes:true, sinPies:true, brazos:true})}</g></g>`;
+    o += `<g transform="translate(${f(cx+3)} ${f(cy-10)})"><g class="rb rb-pie"><path d="M0 0 l9 6" stroke="#f2a400" stroke-width="2" stroke-linecap="round"/><path d="M8 3 q5 0 5 4 l-1 2 h-5z" fill="#ff6a00"/></g></g>`;
+    o += `<text class="rb-zzz" x="${f(cx-18)}" y="${f(cy-34)}" font-size="10" font-weight="700" fill="#002776" opacity="0">z</text>`; }
+  // Fútbol: dominando la pelota
+  const fx = W*.555;
+  o += pp(fx, {patea:true, cinta:"#ffdf00"});
+  o += `<g transform="translate(${f(fx + 11*S)} ${f(piso - 6)})"><g class="rb rb-pelota"><circle r="${f(4.2*S)}" fill="#fff" stroke="#0d1440" stroke-width=".9"/><path d="M-1.8 -1.2 l1.8 -1.4 l1.8 1.4 l-.7 1.9 h-2.2z" fill="#0d1440"/></g></g>`;
+  // Carnaval: dos bailando con plumas y maracas
+  o += `<g class="rb rb-baila">${pp(W*.665, {plumas:true, maracas:true})}</g>`;
+  o += `<g class="rb rb-baila b2">${pp(W*.755, {plumas:true, lentes:true, brazos:true, cinta:"#ff2d87"})}</g>`;
+  // Capoeira: hace una "estrella" (aú) cada tanto
+  o += `<g class="rb rb-au">${pp(W*.835, {cinta:"#ffdf00"})}</g>`;
+  // Palmeras
+  const palma = (x, h, s) => { const top = [x + 10*s, vy - h];
+    let p = `<path d="M${f(x)} ${f(vy)} Q${f(x+2*s)} ${f(vy-h*.5)} ${f(top[0])} ${f(top[1])}" stroke="#8a5a2b" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    p += `<g class="rb rb-hoja">`;
+    [[-1,-.2],[-1,.35],[1,-.25],[1,.4],[.15,-1]].forEach(([dx,dy]) => {
+      const ex = top[0] + dx*h*.38, ey = top[1] + dy*h*.22 + h*.06;
+      p += `<path d="M${f(top[0])} ${f(top[1])} Q${f((top[0]+ex)/2)} ${f(Math.min(top[1],ey) - h*.12)} ${f(ex)} ${f(ey)} Q${f((top[0]+ex)/2)} ${f(Math.min(top[1],ey) - h*.03)} ${f(top[0])} ${f(top[1])}Z" fill="#1f8a4c"/>`; });
+    p += `</g>`;
+    return p + `<circle cx="${f(top[0]-2)}" cy="${f(top[1]+3)}" r="2.6" fill="#7a4a1c"/><circle cx="${f(top[0]+2.5)}" cy="${f(top[1]+4)}" r="2.6" fill="#7a4a1c"/>`; };
+  o += palma(W*.24, H*.5, 1) + palma(W*.93, H*.42, -1);
+  // Banderines de carnaval colgando arriba
+  const cols = ["#00a443","#ffdf00","#ff2d87","#13b6a6","#ff7a00","#002776"];
+  const by = x => 8 + 14*Math.sin(Math.PI * x / W);
+  o += viaja(`<g transform="translate(0 ${f(H*.3)})"><path d="M0 0 h18 l4 -3 h4 l-2 5 h-24z" fill="#fff" stroke="#0d1440" stroke-width=".8"/><path d="M8 -1 l4 -6 h3 l-2 6z" fill="#ff2d87"/><circle cx="1" cy="1" r="1.6" fill="#0d1440"/>
+      <path d="M26 1 L34 1" stroke="#0d1440" stroke-width=".6"/><path d="M34 -5 h62 l-3 6 l3 6 h-62z" fill="#fff" stroke="#ff2d87" stroke-width="1"/>
+      <text x="64" y="4.2" font-size="8.5" font-weight="700" text-anchor="middle" fill="#00a443" font-family="Familjen Grotesk,sans-serif">¡VAMOS, JO!</text></g>`, W + 20, -120, 26);
+  o += `<g class="rb rb-band"><path d="M0 8 Q${W/2} 36 ${W} 8" stroke="#0d1440" stroke-opacity=".35" fill="none"/>`;
+  for (let x = 6, i = 0; x < W-6; x += 20, i++) { const y = by(x) - 1, y2 = by(x+12) - 1;
+    o += `<path d="M${f(x)} ${f(y)} L${f(x+12)} ${f(y2)} L${f(x+6)} ${f((y+y2)/2 + 12)}Z" fill="${cols[i % cols.length]}"/>`; }
+  o += `</g>`;
+  // Papel picado (confeti) en el cielo
+  for (let i = 0; i < 22; i++) { const x = rnd()*W, y = 26 + rnd()*H*.3;
+    o += `<rect x="${f(x)}" y="${f(y)}" width="4" height="6" rx="1" fill="${cols[i % cols.length]}" transform="rotate(${Math.round(rnd()*90)} ${f(x)} ${f(y)})" opacity=".85"/>`; }
+  o += `<rect x="0" y="${suelo}" width="${W}" height="${H-suelo}" fill="var(--bg)"/>`;
+  return o;
 }
 const ro = new ResizeObserver(dibujar); ro.observe(svg);
 
 // ====== 6. PINTAR y navegación ======
 const VISTAS = ["hoy","semana","plan","fotos","puntos"];
 function pintar(){
+  armarSesiones();
   document.getElementById("dias").textContent = Math.max(0, Math.round((CARRERA - hoy)/DIA));
-  document.getElementById("sSem").textContent = (hoy < INICIO ? 0 : semActual+1) + "/24";
+  document.getElementById("sSem").textContent = (hoy < PRIMERA ? 0 : semActual+1) + "/" + PLAN.length;
   const hs = hechas();
   document.getElementById("sPts").textContent = calcular().alas;
   document.getElementById("sKm").textContent = fmtKm(Math.round(hs.reduce((a,s)=>a+s.km,0)*10)/10);
@@ -904,8 +1163,9 @@ function comprimir(file){            // achica la foto a 1280 px para que no pes
 }
 function abrirSubir(k){
   const s = POR_ID[k]; actual = k; fotoA = fotoB = null;
-  $("suT").textContent = `${s.tipo} · ${fmtKm(s.km)} km`;
-  $("suS").textContent = `${fmt(s.f,{weekday:"long",day:"numeric",month:"long"})}. Sube las dos fotos para marcarla como hecha.`;
+  $("suT").textContent = s.libre ? "Trote libre" : `${s.tipo} · ${fmtKm(s.km)} km`;
+  $("suS").textContent = `${fmt(s.f,{weekday:"long",day:"numeric",month:"long"})}. ${s.libre ? "Sube las dos fotos y anota tus km y tu ritmo." : "Sube las dos fotos para marcarla como hecha."}`;
+  $("suLib").hidden = !s.libre; ["lbKm","lbMin","lbSeg"].forEach(x => { $(x).value = ""; });
   ["A","B"].forEach(x => { $("pv"+x).hidden = true; $("pv"+x).removeAttribute("src"); $("sl"+x).classList.remove("on"); $("in"+x).value = ""; });
   $("nota").value = ""; $("suM").textContent = ""; $("suOk").disabled = true;
   $("subir").hidden = false;
@@ -921,14 +1181,27 @@ async function elegir(x, file){
     pv.src = URL.createObjectURL(b); pv.hidden = false;
     $("sl"+x).classList.add("on");
   } catch(e) { $("suM").textContent = "No pude leer esa foto. Prueba con otra."; }
-  $("suOk").disabled = !(fotoA && fotoB);
+  revisarListo();
 }
+// Km y ritmo del trote libre: km entre 0,5 y 42; ritmo entre 3:00 y 15:59 min/km
+function datosLibre(){
+  const km = parseFloat($("lbKm").value.replace(",", ".")), mi = parseInt($("lbMin").value, 10), se = parseInt($("lbSeg").value || "0", 10);
+  if (!(km >= .5 && km <= 42) || !(mi >= 3 && mi <= 15) || !(se >= 0 && se <= 59)) return null;
+  return {km: Math.round(km*100)/100, ritmo: `${mi}:${String(se).padStart(2,"0")}`};
+}
+function revisarListo(){
+  const libre = POR_ID[actual] && POR_ID[actual].libre;
+  $("suOk").disabled = !(fotoA && fotoB && (!libre || datosLibre()));
+}
+["lbKm","lbMin","lbSeg"].forEach(x => $(x).addEventListener("input", revisarListo));
 $("inA").addEventListener("change", e => elegir("A", e.target.files[0]));
 $("inB").addEventListener("change", e => elegir("B", e.target.files[0]));
 $("suNo").addEventListener("click", () => { $("subir").hidden = true; });
 $("suOk").addEventListener("click", async () => {
   if (!(fotoA && fotoB)) return;
   const r = {a:fotoA, b:fotoB, nota:$("nota").value.trim(), ts:Date.now()};
+  const sl = POR_ID[actual];
+  if (sl.libre) { const d = datosLibre(); if (!d) return; Object.assign(r, {libre:true, km:d.km, ritmo:d.ritmo, titulo:`Trote libre a ${d.ritmo}/km`, fecha:iso(sl.f)}); }
   const antes = calcular();
   $("suOk").disabled = true;
   try { if (persistente) await BD.poner(actual, r); }
@@ -987,9 +1260,9 @@ const MENSAJES = [
 ];
 function mensaje(s){
   const i = s.w*4 + DIAS.findIndex(d => d.off === s.off);
-  if (i === 0) return "Jo, hoy empieza todo. Primer trote, primer piso de la torre. ¡Vamos!";
-  if (/¡Carrera!/.test(s.desc)) return "Jo, llegó el día. Disfruta cada km: te lo ganaste en 24 semanas. Te espero en la meta.";
-  if (s.w === 23) return "Jo, semana de carrera: menos es más. Guarda la energía para el domingo.";
+  if (s.id === TODAS[0].id) return "Jo, hoy empieza todo. Primer trote, primer piso de la torre. ¡Vamos!";
+  if (/¡Carrera!/.test(s.desc)) return "Jo, llegó el día. Disfruta cada km: te lo ganaste en ${PLAN.length} semanas. Te espero en la meta.";
+  if (s.w === PLAN.length-1) return "Jo, semana de carrera: menos es más. Guarda la energía para el domingo.";
   if (/Test de 10K/.test(s.desc)) return "Jo, hoy toca medir. Sin presión: corre tu carrera y que el reloj cuente la historia.";
   if (/más largo del plan/.test(s.desc)) return "Jo, el largo más largo del plan. Después de hoy, los 21 km son tuyos.";
   if (/Descarga/.test(PLAN[s.w].f) && s.off === 1) return "Jo, semana de descarga. Descansar también es entrenar.";
@@ -1045,6 +1318,8 @@ $("inGo").addEventListener("click", () => {
 // ====== 7b. FIESTA: Chicken Jo felicita y entrega las 2 alitas ======
 function felicitacion(s){
   const d = s.desc;
+  if (s.libre) { const rt = reg[s.id] && reg[s.id].ritmo ? ` a ${reg[s.id].ritmo}/km` : "";
+    return BRASIL ? `¡${fmtKm(s.km)} km libres${rt}! Obrigado, Jo: llegas al 20 con piernas.` : `¡${fmtKm(s.km)} km libres${rt}! Así se llega al 20 con piernas.`; }
   if (/¡Carrera!/.test(d)) return "¡Medio maratonista! 21,1 km por Santiago. Lo lograste.";
   if (/Test de 10K/.test(d)) return "¡Test listo! Con este tiempo ajustamos los ritmos que vienen.";
   if (s.tipo === "Largo") return `¡${fmtKm(s.km)} km en las piernas! Cada largo te acerca a los 21.`;
@@ -1061,7 +1336,7 @@ function abrirFiesta(s, c, balde, nuevos){
   // Las dos alitas que entrega (se vuelven a crear para que la animación corra cada vez)
   document.querySelectorAll("#fiE .regalo").forEach(r => { const n = r.cloneNode(false); n.innerHTML = ALITA(true); r.replaceWith(n); });
   document.querySelectorAll("#fiE .confeti").forEach(c => c.remove());
-  const cols = ["#ff4f12","#ffba00","#001fbd","#ffffff","#ff9c00"];
+  const cols = BRASIL ? ["#00a443","#ffdf00","#002776","#ff2d87","#13b6a6"] : ["#ff4f12","#ffba00","#001fbd","#ffffff","#ff9c00"];
   for (let i = 0; i < 16; i++) { const c = document.createElement("span"); c.className = "confeti";
     c.style.left = (4 + Math.random()*92) + "%"; c.style.background = cols[i % cols.length]; c.style.animationDelay = (Math.random()*0.6) + "s"; $("fiE").append(c); }
   fiestaFin = () => window.__polloCelebra && window.__polloCelebra(balde, nuevos);
@@ -1085,7 +1360,7 @@ let verId = null, confirmar = false;
 function abrirVer(k){
   const s = POR_ID[k], r = reg[k]; verId = k; confirmar = false;
   $("veT").textContent = `${s.tipo} · ${fmtKm(s.km)} km`;
-  $("veS").textContent = `${fmt(s.f,{weekday:"long",day:"numeric",month:"long"})} · Semana ${s.w+1}`;
+  $("veS").textContent = `${fmt(s.f,{weekday:"long",day:"numeric",month:"long"})} · ${s.libre ? s.desc : "Semana " + (s.w+1)}`;
   $("veD").innerHTML = duo(k);
   $("veN").textContent = r.nota ? "“" + r.nota + "”" : "";
   $("veDel").textContent = "Borrar registro";
@@ -1114,7 +1389,7 @@ window.addEventListener("hashchange", () => mostrar(location.hash.slice(1)));
 function avisar(){
   const m = $("aviso");
   m.hidden = persistente && !PRUEBA;
-  m.textContent = PRUEBA ? "Modo prueba: simulando el jueves 3 de diciembre. Lo que subas aquí no se mezcla con el plan real." : "Este navegador no deja guardar fotos: lo que subas se perderá al cerrar la app.";
+  m.textContent = PRUEBA ? "Modo prueba: simulando el " + fmt(hoy,{weekday:"long",day:"numeric",month:"long"}) + ". Lo que subas aquí no se mezcla con el plan real." : "Este navegador no deja guardar fotos: lo que subas se perderá al cerrar la app.";
 }
 
 // ====== 8b. CHICKEN JO: se presenta, saluda, duerme, corre y celebra ======
@@ -1131,17 +1406,23 @@ function saludoDelDia(){
   const s = TODAS.find(x => mismoDia(x.f, hoy));
   pollo.classList.remove("duerme");
   if (hoy > CARRERA) return "¡Medio maratonista! Qué orgullo, Jo.";
-  if (hoy < PRIMERA) return PRIMERA - hoy === DIA ? "¡Hola, Jo! Mañana partimos. ¡A dormir temprano!" : "¡Hola, Jo! Partimos el miércoles 2 de diciembre.";
+  if (hoy < PRIMERA) {
+    if (reg[idLibre(hoy)]) return BRASIL ? "Muito bem, Jo! Trote libre listo. ¿Una caipirinha de jugo?" : "¡Trote libre listo! Descansa esas patas.";
+    if (PRIMERA - hoy === DIA) return "¡Hola, Jo! Mañana parte el plan. ¡A dormir temprano!";
+    return BRASIL ? "Bom dia, Jo! Tudo bem? Hoy hay trote libre en la praia." : "¡Hola, Jo! Hoy hay trote libre. El plan parte el domingo 20.";
+  }
   if (s && reg[s.id]) return "¡Hoy ya cumpliste! Descansa esas patas.";
   if (s) return `¡Hola, Jo! Hoy toca ${s.tipo.toLowerCase()}: ${fmtKm(s.km)} km.`;
   pollo.classList.add("duerme");
   return "Zzz… hoy es día de descanso.";
 }
 const FRASES = [`¡Soy ${NOMBRE}, tu compañero de entrenamiento!`,"¡Vamos, Jo!","¿Salimos a trotar?","Cocoricó… digo, ¡a correr!","Mis zapatillas están listas.","Cada salida enciende un piso de la torre.","Hidrátate, Jo.","¡A mover las patas!","Suave hoy, fuerte en mayo.","¿Ya viste tu balde de alitas?","Yo corro contigo, Jo.",`Jo y ${NOMBRE}: el mejor equipo del 21K.`];
+const FRASES_BR = ["Bom dia, Jo!","Tudo bem, Jo?","¡Vamos correr na praia!","Ginga, ginga… ¡capoeira de pollo!","Primero el trote, después la caipirinha.","Protector solar y a trotar, Jo.","Samba en las patas, Jo.","¡Que calor! Hidrátate, Jo.","Saudade de Santiago… nos vemos el 20.","¡Carnaval de alitas, Jo!"];
+if (BRASIL) FRASES.splice(0, FRASES.length, `¡Soy ${NOMBRE} y estoy de vacaciones en Brasil!`, ...FRASES_BR);
 let iFrase = Math.floor(Math.random()*FRASES.length);
 pollo.addEventListener("click", () => {
   if (pollo.classList.contains("duerme")) { pollo.classList.remove("duerme"); hacer("salta", 600); decir("¡Uy! Me despertaste. Igual hoy es descanso."); setTimeout(() => pollo.classList.add("duerme"), 6000); return; }
-  const acciones = [["saluda",900],["salta",600]];
+  const acciones = BRASIL ? [["ginga",1200],["saluda",900],["ginga",1200]] : [["saluda",900],["salta",600]];
   const [c, ms] = acciones[Math.floor(Math.random()*acciones.length)];
   hacer(c, ms); decir(FRASES[iFrase++ % FRASES.length]);
 });
@@ -1178,7 +1459,7 @@ mostrar(location.hash.slice(1));
   setTimeout(() => {
     if (!presentado) {
       pollo.classList.remove("duerme"); hacer("salta", 600); hacer("saluda", 900);
-      decir(`¡Hola, Jo! Soy ${NOMBRE} y voy a correr contigo hasta el 16 de mayo.`, 8000);
+      decir(BRASIL ? `Olá, Jo! Soy ${NOMBRE}: me vine a Brasil contigo y voy a correr a tu lado hasta el 16 de mayo.` : `¡Hola, Jo! Soy ${NOMBRE} y voy a correr contigo hasta el 16 de mayo.`, 8000);
       try { localStorage.setItem("rumbo21k-presentado", "1"); } catch(e) {}
       setTimeout(() => { decir(saludoDelDia(), 7000); }, 8500);
     } else {
