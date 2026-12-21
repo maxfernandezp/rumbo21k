@@ -490,7 +490,7 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
   <section id="v-fotos" hidden></section>
   <section id="v-puntos" hidden></section>
 
-  <p class="note">Plan de 22 semanas desde el domingo 20 de diciembre, 4 días por semana, meta 2:30 (7:05/km). Antes, trotes libres. Cada piso de la torre es una semana. Suave = poder conversar. Los test de 10K de febrero y abril sirven para ajustar los ritmos. Para marcar una sesión como hecha se suben 2 fotos: lo que ves y una selfie. Todo queda guardado en este teléfono.</p>
+  <p class="note">Plan de 21 semanas desde el miércoles 23 de diciembre, 4 días por semana, meta 2:30 (7:05/km). Antes, trotes libres. Cada piso de la torre es una semana. Suave = poder conversar. Los test de 10K de febrero y abril sirven para ajustar los ritmos. Para marcar una sesión como hecha se suben 2 fotos: lo que ves y una selfie. Todo queda guardado en este teléfono.</p>
 </main>
 
 <div class="toast" id="toast" role="status" hidden></div>
@@ -713,11 +713,14 @@ const PLAN_24 = [
   {f:"Afinamiento", ma:[6,S], ju:[7,"4 × 1 km a 7:05/km"], sa:[4,"Suave corto"], dom:[10,L]},
   {f:"Carrera",    ma:[5,R], ju:[4,"Suave con 3 × 1 min a 7:05/km"], sa:[3,"Trote de activación 15–20 min"], dom:[21.1,"¡Carrera! Meta: 2:30 (7:05/km)"]}
 ];
-// Parte el domingo 20 de diciembre: una semana de arranque (solo el domingo) y 21 semanas del plan original.
-// Las 2 semanas de base iniciales las reemplazan los trotes libres; se saca también la primera descarga.
-const PLAN = [{f:"Arranque", dom:[7,"Primer largo del plan, suave a 8:15–9:00/km"]}, PLAN_24[2], ...PLAN_24.slice(4)];
+// Parte el miércoles 23 de diciembre: una semana de arranque (mié 23, sáb 26 y dom 27, livianos por Navidad)
+// y 20 semanas del plan original (se sacan las semanas 1, 2, 4 y 7 de base), así los test de 10K siguen el 21 feb y el 18 abr.
+const PLAN = [
+  {f:"Arranque", ma:[4,"Primer trote del plan, suave a 8:15–9:00/km"], sa:[4,F], dom:[6,"Primer largo, suave a 8:15–9:00/km"]},
+  PLAN_24[2], PLAN_24[4], PLAN_24[5], ...PLAN_24.slice(7)
+];
 const DIAS = [{k:"ma",off:1,tipo:"Suave"},{k:"ju",off:3,tipo:"Calidad"},{k:"sa",off:5,tipo:"Suave + fuerza"},{k:"dom",off:6,tipo:"Largo"}];
-const INICIO = new Date(2026,11,14);   // lunes de la semana 1 (los meses parten en 0); la primera sesión es el domingo 20 dic
+const INICIO = new Date(2026,11,21);   // lunes de la semana 1 (los meses parten en 0); la primera sesión es el miércoles 23 dic
 const CARRERA = new Date(2027,4,16);   // domingo 16 may 2027
 const DIA = 86400000;
 
@@ -763,13 +766,13 @@ document.documentElement.classList.toggle("brasil", BRASIL);
 const fecha = (w,off) => new Date(INICIO.getFullYear(), INICIO.getMonth(), INICIO.getDate() + w*7 + off);
 const fmt = (d,o) => d.toLocaleDateString("es-CL", o);
 const mismoDia = (a,b) => a.getTime() === b.getTime();
-const id = (w,off) => "v2-" + w + "-" + off;   // "v2": ids del plan que parte el 20 dic
+const id = (w,off) => "v3-" + w + "-" + off;   // "v3": ids del plan que parte el 23 dic
 const diasDe = w => DIAS.filter(d => PLAN[w][d.k]);
 const kmSemana = w => diasDe(w).reduce((s,d) => s + PLAN[w][d.k][0], 0);
 const completa = w => diasDe(w).every(d => reg[id(w,d.off)]);
 const semActual = Math.min(PLAN.length-1, Math.max(0, Math.floor((hoy - INICIO) / (7*DIA))));
 // Cambios de fecha: los lifesavers que use Jo
-const MOV_PLAN = {};
+const MOV_PLAN = {"v3-0-1":"2026-12-23"};   // el primer trote de la semana de arranque pasa del martes al miércoles 23
 const KEY_MOV = PRUEBA ? "rumbo21k-lifesavers2-prueba" : "rumbo21k-lifesavers2";
 let lifesavers = [];   // [{id, a:"AAAA-MM-DD", mes:"AAAA-MM", ts}]
 try { lifesavers = JSON.parse(localStorage.getItem(KEY_MOV)) || []; } catch(e) {}
@@ -782,11 +785,11 @@ function fechaSesion(k, w, off){
 }
 const sesion = (w,d) => ({id:id(w,d.off), w, off:d.off, tipo:d.tipo, km:PLAN[w][d.k][0], desc:PLAN[w][d.k][1], f:fechaSesion(id(w,d.off), w, d.off)});
 let TODAS = [], POR_ID = {}, LIBRES = [];
-// Trotes de antes del 20 dic que ya no son parte del plan (por si Jo alcanzó a subir alguno del plan antiguo)
-const VIEJO = {"0-1":4,"0-3":5,"0-5":3,"0-6":8,"1-1":5,"1-3":5,"1-5":3,"1-6":8};
+// Trotes de planes anteriores que ya no son parte del plan (por si Jo alcanzó a subir alguno)
+const VIEJO = {"0-1":4,"0-3":5,"0-5":3,"0-6":8,"1-1":5,"1-3":5,"1-5":3,"1-6":8,"v2-0-6":7,"v2-1-1":5,"v2-1-3":5};
 function libreDe(k, r){
   if (r.libre) return {id:k, w:-1, libre:true, tipo:"Trote libre", km:r.km, desc:r.titulo || "Trote libre", f:deIso(r.fecha)};
-  if (VIEJO[k]) { const f = new Date(r.ts); f.setHours(0,0,0,0); return {id:k, w:-1, libre:true, tipo:"Trote", km:VIEJO[k], desc:"Trote antes del plan", f}; }
+  if (VIEJO[k] || /^v\d-/.test(k)) { const f = new Date(r.ts); f.setHours(0,0,0,0); return {id:k, w:-1, libre:true, tipo:"Trote", km:VIEJO[k] || r.km || 0, desc:"Trote antes del plan", f}; }
   return null;
 }
 function armarSesiones(){
@@ -929,6 +932,40 @@ function opcionesPara(x){
   ops.push({sid:"extra", t:"Es un trote extra"});
   return ops;
 }
+// El plan del reloj: los mismos entrenamientos de la app, con pasos y ritmos para el Garmin. La app los sube sola
+// a Intervals.icu (que los manda al reloj) la primera vez que corre esta versión, y de nuevo si Jo usa un lifesaver.
+const PLAN_VER = "v3-2026-12-21";
+const PLAN_RELOJ = [{"start_date_local":"2026-12-23T00:00:00","name":"Suave · 4 km","description":"- 4km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 1 (Arranque)\nPrimer trote del plan, suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s01-ma"},{"start_date_local":"2026-12-26T00:00:00","name":"Suave + fuerza · 4 km","description":"- 4km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 1 (Arranque)\nTrote suave y después 20 min de fuerza (sentadillas, estocadas, puente de glúteo, plancha).","external_id":"rumbo21k-v3-s01-sa"},{"start_date_local":"2026-12-27T00:00:00","name":"Largo · 6 km","description":"- 6km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 1 (Arranque)\nPrimer largo del plan, suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s01-dom"},{"start_date_local":"2026-12-29T00:00:00","name":"Suave · 5 km","description":"- 5km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 2 (Base)\nTrote suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s02-ma"},{"start_date_local":"2026-12-31T00:00:00","name":"Calidad · 5 km","description":"Calentamiento\n- 10m 9:00-8:15/km Pace\n\n6x\n- 1m 6:40-6:20/km Pace\n- 1m 9:30-8:30/km Pace\n\nVuelta a la calma\n- 10m 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 2 (Base)\nFartlek: 6 × 1 min a ~6:30 / 1 min suave.","external_id":"rumbo21k-v3-s02-ju"},{"start_date_local":"2027-01-02T00:00:00","name":"Suave + fuerza · 4 km","description":"- 4km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 2 (Base)\nSuave corto + 15 min de fuerza.\nDespués: 15 min de fuerza (sentadillas, zancadas, puente de glúteo, plancha, talones).","external_id":"rumbo21k-v3-s02-sa"},{"start_date_local":"2027-01-03T00:00:00","name":"Largo · 9 km","description":"- 9km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 2 (Base)\nLargo suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s02-dom"},{"start_date_local":"2027-01-05T00:00:00","name":"Suave · 5 km","description":"- 5km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 3 (Base)\nTrote suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s03-ma"},{"start_date_local":"2027-01-07T00:00:00","name":"Calidad · 6 km","description":"Calentamiento\n- 10m 9:00-8:15/km Pace\n\n8x\n- 1m 6:40-6:20/km Pace\n- 1m 9:30-8:30/km Pace\n\nVuelta a la calma\n- 10m 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 3 (Base)\nFartlek: 8 × 1 min a ~6:30 / 1 min suave.","external_id":"rumbo21k-v3-s03-ju"},{"start_date_local":"2027-01-09T00:00:00","name":"Suave + fuerza · 4 km","description":"- 4km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 3 (Base)\nSuave corto + 15 min de fuerza.\nDespués: 15 min de fuerza (sentadillas, zancadas, puente de glúteo, plancha, talones).","external_id":"rumbo21k-v3-s03-sa"},{"start_date_local":"2027-01-10T00:00:00","name":"Largo · 10 km","description":"- 10km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 3 (Base)\nLargo suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s03-dom"},{"start_date_local":"2027-01-12T00:00:00","name":"Suave · 5 km","description":"- 5km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 4 (Base)\nTrote suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s04-ma"},{"start_date_local":"2027-01-14T00:00:00","name":"Calidad · 6 km","description":"Calentamiento\n- 10m 9:00-8:15/km Pace\n\n5x\n- 2m 6:50-6:30/km Pace\n- 1m 9:30-8:30/km Pace\n\nVuelta a la calma\n- 10m 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 4 (Base)\nFartlek: 5 × 2 min a ~6:40 / 1 min suave.","external_id":"rumbo21k-v3-s04-ju"},{"start_date_local":"2027-01-16T00:00:00","name":"Suave + fuerza · 4 km","description":"- 4km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 4 (Base)\nSuave corto + 15 min de fuerza.\nDespués: 15 min de fuerza (sentadillas, zancadas, puente de glúteo, plancha, talones).","external_id":"rumbo21k-v3-s04-sa"},{"start_date_local":"2027-01-17T00:00:00","name":"Largo · 11 km","description":"- 11km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 4 (Base)\nLargo suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s04-dom"},{"start_date_local":"2027-01-19T00:00:00","name":"Suave · 5 km","description":"- 5km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 5 (Descarga)\nTrote suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s05-ma"},{"start_date_local":"2027-01-21T00:00:00","name":"Calidad · 5 km","description":"- 4km 9:00-8:15/km Pace\n\n4x\n- 20s 6:30-6:00/km Pace\n- 1m 9:30-8:30/km Pace\n\nRumbo a los 21K · Semana 5 (Descarga)\nSuave + 4 rectas de 20 s, rápidas y relajadas.","external_id":"rumbo21k-v3-s05-ju"},{"start_date_local":"2027-01-23T00:00:00","name":"Suave + fuerza · 3 km","description":"- 3km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 5 (Descarga)\nSuave corto + 15 min de fuerza.\nDespués: 15 min de fuerza (sentadillas, zancadas, puente de glúteo, plancha, talones).","external_id":"rumbo21k-v3-s05-sa"},{"start_date_local":"2027-01-24T00:00:00","name":"Largo · 9 km","description":"- 9km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 5 (Descarga)\nLargo suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s05-dom"},{"start_date_local":"2027-01-26T00:00:00","name":"Suave · 6 km","description":"- 6km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 6 (Desarrollo)\nTrote suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s06-ma"},{"start_date_local":"2027-01-28T00:00:00","name":"Calidad · 7 km","description":"Calentamiento\n- 15m 9:00-8:15/km Pace\n\n2x\n- 8m 6:55-6:45/km Pace\n- 3m 9:30-8:30/km Pace\n\nVuelta a la calma\n- 10m 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 6 (Desarrollo)\nTempo: 2 × 8 min a ~6:50 / 3 min suave.","external_id":"rumbo21k-v3-s06-ju"},{"start_date_local":"2027-01-30T00:00:00","name":"Suave + fuerza · 4 km","description":"- 4km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 6 (Desarrollo)\nSuave corto + 15 min de fuerza.\nDespués: 15 min de fuerza (sentadillas, zancadas, puente de glúteo, plancha, talones).","external_id":"rumbo21k-v3-s06-sa"},{"start_date_local":"2027-01-31T00:00:00","name":"Largo · 12 km","description":"- 12km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 6 (Desarrollo)\nLargo suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s06-dom"},{"start_date_local":"2027-02-02T00:00:00","name":"Suave · 6 km","description":"- 6km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 7 (Desarrollo)\nTrote suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s07-ma"},{"start_date_local":"2027-02-04T00:00:00","name":"Calidad · 7 km","description":"Calentamiento\n- 10m 9:00-8:15/km Pace\n\n5x\n- 3m 6:25-6:15/km Pace\n- 2m 9:30-8:30/km Pace\n\nVuelta a la calma\n- 10m 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 7 (Desarrollo)\nSeries: 5 × 3 min a ~6:20 / 2 min suave.","external_id":"rumbo21k-v3-s07-ju"},{"start_date_local":"2027-02-06T00:00:00","name":"Suave + fuerza · 5 km","description":"- 5km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 7 (Desarrollo)\nSuave corto + 15 min de fuerza.\nDespués: 15 min de fuerza (sentadillas, zancadas, puente de glúteo, plancha, talones).","external_id":"rumbo21k-v3-s07-sa"},{"start_date_local":"2027-02-07T00:00:00","name":"Largo · 13 km","description":"- 13km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 7 (Desarrollo)\nLargo suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s07-dom"},{"start_date_local":"2027-02-09T00:00:00","name":"Suave · 6 km","description":"- 6km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 8 (Desarrollo)\nTrote suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s08-ma"},{"start_date_local":"2027-02-11T00:00:00","name":"Calidad · 8 km","description":"Calentamiento\n- 15m 9:00-8:15/km Pace\n\n2x\n- 10m 6:55-6:45/km Pace\n- 3m 9:30-8:30/km Pace\n\nVuelta a la calma\n- 10m 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 8 (Desarrollo)\nTempo: 2 × 10 min a ~6:50 / 3 min suave.","external_id":"rumbo21k-v3-s08-ju"},{"start_date_local":"2027-02-13T00:00:00","name":"Suave + fuerza · 5 km","description":"- 5km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 8 (Desarrollo)\nSuave corto + 15 min de fuerza.\nDespués: 15 min de fuerza (sentadillas, zancadas, puente de glúteo, plancha, talones).","external_id":"rumbo21k-v3-s08-sa"},{"start_date_local":"2027-02-14T00:00:00","name":"Largo · 14 km","description":"- 14km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 8 (Desarrollo)\nLargo suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s08-dom"},{"start_date_local":"2027-02-16T00:00:00","name":"Suave · 5 km","description":"- 5km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 9 (Descarga + test)\nTrote suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s09-ma"},{"start_date_local":"2027-02-18T00:00:00","name":"Calidad · 6 km","description":"- 5km 9:00-8:15/km Pace\n\n6x\n- 20s 6:30-6:00/km Pace\n- 1m 9:30-8:30/km Pace\n\nRumbo a los 21K · Semana 9 (Descarga + test)\nSuave + 6 rectas de 20 s.","external_id":"rumbo21k-v3-s09-ju"},{"start_date_local":"2027-02-20T00:00:00","name":"Activación · 3 km","description":"- 15m 9:00-8:15/km Pace\n\n3x\n- 20s 7:00-6:30/km Pace\n- 40s 9:30-8:30/km Pace\n\nRumbo a los 21K · Semana 9 (Descarga + test)\nTrote de activación 20 min.","external_id":"rumbo21k-v3-s09-sa"},{"start_date_local":"2027-02-21T00:00:00","name":"Test 10K","description":"Calentamiento\n- 10m 9:00-8:15/km Pace\n\nTest 10K\n- 6km 7:20-7:10/km Pace\n- 4km 7:10-6:45/km Pace\n\nRumbo a los 21K · Semana 9 (Descarga + test)\nTest de 10K: parte a ~7:15 y aprieta desde el km 6.","external_id":"rumbo21k-v3-s09-dom"},{"start_date_local":"2027-02-23T00:00:00","name":"Suave · 7 km","description":"- 7km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 10 (Desarrollo)\nTrote suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s10-ma"},{"start_date_local":"2027-02-25T00:00:00","name":"Calidad · 8 km","description":"Calentamiento\n- 10m 9:00-8:15/km Pace\n\n6x\n- 3m 6:25-6:15/km Pace\n- 2m 9:30-8:30/km Pace\n\nVuelta a la calma\n- 10m 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 10 (Desarrollo)\nSeries: 6 × 3 min a ~6:20 / 2 min suave.","external_id":"rumbo21k-v3-s10-ju"},{"start_date_local":"2027-02-27T00:00:00","name":"Suave + fuerza · 5 km","description":"- 5km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 10 (Desarrollo)\nSuave corto + 15 min de fuerza.\nDespués: 15 min de fuerza (sentadillas, zancadas, puente de glúteo, plancha, talones).","external_id":"rumbo21k-v3-s10-sa"},{"start_date_local":"2027-02-28T00:00:00","name":"Largo · 15 km","description":"- 15km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 10 (Desarrollo)\nLargo suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s10-dom"},{"start_date_local":"2027-03-02T00:00:00","name":"Suave · 7 km","description":"- 7km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 11 (Desarrollo)\nTrote suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s11-ma"},{"start_date_local":"2027-03-04T00:00:00","name":"Calidad · 8 km","description":"Calentamiento\n- 15m 9:00-8:15/km Pace\n\n- 20m 6:55-6:45/km Pace\n\nVuelta a la calma\n- 10m 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 11 (Desarrollo)\nTempo continuo de 20 min a ~6:50.","external_id":"rumbo21k-v3-s11-ju"},{"start_date_local":"2027-03-06T00:00:00","name":"Suave + fuerza · 5 km","description":"- 5km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 11 (Desarrollo)\nSuave corto + 15 min de fuerza.\nDespués: 15 min de fuerza (sentadillas, zancadas, puente de glúteo, plancha, talones).","external_id":"rumbo21k-v3-s11-sa"},{"start_date_local":"2027-03-07T00:00:00","name":"Largo · 16 km","description":"- 16km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 11 (Desarrollo)\nLargo suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s11-dom"},{"start_date_local":"2027-03-09T00:00:00","name":"Suave · 7 km","description":"- 7km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 12 (Desarrollo)\nTrote suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s12-ma"},{"start_date_local":"2027-03-11T00:00:00","name":"Calidad · 9 km","description":"Calentamiento\n- 10m 9:00-8:15/km Pace\n\n4x\n- 5m 6:40-6:20/km Pace\n- 2m 9:30-8:30/km Pace\n\nVuelta a la calma\n- 10m 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 12 (Desarrollo)\nSeries: 4 × 5 min a ~6:30 / 2 min suave.","external_id":"rumbo21k-v3-s12-ju"},{"start_date_local":"2027-03-13T00:00:00","name":"Suave + fuerza · 5 km","description":"- 5km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 12 (Desarrollo)\nSuave corto + 15 min de fuerza.\nDespués: 15 min de fuerza (sentadillas, zancadas, puente de glúteo, plancha, talones).","external_id":"rumbo21k-v3-s12-sa"},{"start_date_local":"2027-03-14T00:00:00","name":"Largo · 16 km","description":"- 13km 9:00-8:15/km Pace\n- 3km 7:10-7:00/km Pace\n\nRumbo a los 21K · Semana 12 (Desarrollo)\nLargo: últimos 3 km a 7:05/km.","external_id":"rumbo21k-v3-s12-dom"},{"start_date_local":"2027-03-16T00:00:00","name":"Suave · 5 km","description":"- 5km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 13 (Descarga)\nTrote suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s13-ma"},{"start_date_local":"2027-03-18T00:00:00","name":"Calidad · 6 km","description":"- 5km 9:00-8:15/km Pace\n\n6x\n- 20s 6:30-6:00/km Pace\n- 1m 9:30-8:30/km Pace\n\nRumbo a los 21K · Semana 13 (Descarga)\nSuave + 6 rectas de 20 s.","external_id":"rumbo21k-v3-s13-ju"},{"start_date_local":"2027-03-20T00:00:00","name":"Suave + fuerza · 4 km","description":"- 4km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 13 (Descarga)\nSuave corto + 15 min de fuerza.\nDespués: 15 min de fuerza (sentadillas, zancadas, puente de glúteo, plancha, talones).","external_id":"rumbo21k-v3-s13-sa"},{"start_date_local":"2027-03-21T00:00:00","name":"Largo · 11 km","description":"- 11km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 13 (Descarga)\nLargo suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s13-dom"},{"start_date_local":"2027-03-23T00:00:00","name":"Suave · 7 km","description":"- 7km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 14 (Específico)\nTrote suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s14-ma"},{"start_date_local":"2027-03-25T00:00:00","name":"Calidad · 9 km","description":"Calentamiento\n- 15m 9:00-8:15/km Pace\n\n2x\n- 12m 6:55-6:45/km Pace\n- 3m 9:30-8:30/km Pace\n\nVuelta a la calma\n- 10m 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 14 (Específico)\nTempo: 2 × 12 min a ~6:50 / 3 min suave.","external_id":"rumbo21k-v3-s14-ju"},{"start_date_local":"2027-03-27T00:00:00","name":"Suave + fuerza · 5 km","description":"- 5km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 14 (Específico)\nSuave corto + 15 min de fuerza.\nDespués: 15 min de fuerza (sentadillas, zancadas, puente de glúteo, plancha, talones).","external_id":"rumbo21k-v3-s14-sa"},{"start_date_local":"2027-03-28T00:00:00","name":"Largo · 17 km","description":"- 17km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 14 (Específico)\nLargo suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s14-dom"},{"start_date_local":"2027-03-30T00:00:00","name":"Suave · 8 km","description":"- 8km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 15 (Específico)\nTrote suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s15-ma"},{"start_date_local":"2027-04-01T00:00:00","name":"Calidad · 9 km","description":"Calentamiento\n- 10m 9:00-8:15/km Pace\n\n3x\n- 2km 7:10-7:00/km Pace\n- 3m 9:30-8:30/km Pace\n\n- 10m 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 15 (Específico)\n3 × 2 km a 7:05/km / 3 min suave.","external_id":"rumbo21k-v3-s15-ju"},{"start_date_local":"2027-04-03T00:00:00","name":"Suave + fuerza · 5 km","description":"- 5km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 15 (Específico)\nSuave corto + 15 min de fuerza.\nDespués: 15 min de fuerza (sentadillas, zancadas, puente de glúteo, plancha, talones).","external_id":"rumbo21k-v3-s15-sa"},{"start_date_local":"2027-04-04T00:00:00","name":"Largo · 18 km","description":"- 18km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 15 (Específico)\nLargo suave; prueba gel e hidratación.","external_id":"rumbo21k-v3-s15-dom"},{"start_date_local":"2027-04-06T00:00:00","name":"Suave · 8 km","description":"- 8km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 16 (Específico)\nTrote suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s16-ma"},{"start_date_local":"2027-04-08T00:00:00","name":"Calidad · 10 km","description":"Calentamiento\n- 15m 9:00-8:15/km Pace\n\n- 25m 6:55-6:45/km Pace\n\nVuelta a la calma\n- 10m 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 16 (Específico)\nTempo continuo de 25 min a ~6:50.","external_id":"rumbo21k-v3-s16-ju"},{"start_date_local":"2027-04-10T00:00:00","name":"Suave + fuerza · 6 km","description":"- 6km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 16 (Específico)\nSuave corto + 15 min de fuerza.\nDespués: 15 min de fuerza (sentadillas, zancadas, puente de glúteo, plancha, talones).","external_id":"rumbo21k-v3-s16-sa"},{"start_date_local":"2027-04-11T00:00:00","name":"Largo · 16 km","description":"- 11km 9:00-8:15/km Pace\n- 5km 7:10-7:00/km Pace\n\nRumbo a los 21K · Semana 16 (Específico)\nLargo: últimos 5 km a 7:05/km.","external_id":"rumbo21k-v3-s16-dom"},{"start_date_local":"2027-04-13T00:00:00","name":"Suave · 6 km","description":"- 6km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 17 (Descarga + test)\nTrote suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s17-ma"},{"start_date_local":"2027-04-15T00:00:00","name":"Calidad · 6 km","description":"- 5km 9:00-8:15/km Pace\n\n6x\n- 20s 6:30-6:00/km Pace\n- 1m 9:30-8:30/km Pace\n\nRumbo a los 21K · Semana 17 (Descarga + test)\nSuave + 6 rectas de 20 s.","external_id":"rumbo21k-v3-s17-ju"},{"start_date_local":"2027-04-17T00:00:00","name":"Activación · 3 km","description":"- 15m 9:00-8:15/km Pace\n\n3x\n- 20s 7:00-6:30/km Pace\n- 40s 9:30-8:30/km Pace\n\nRumbo a los 21K · Semana 17 (Descarga + test)\nTrote de activación 20 min.","external_id":"rumbo21k-v3-s17-sa"},{"start_date_local":"2027-04-18T00:00:00","name":"Test 10K","description":"Calentamiento\n- 10m 9:00-8:15/km Pace\n\nTest 10K\n- 6km 7:20-7:10/km Pace\n- 4km 7:10-6:45/km Pace\n\nRumbo a los 21K · Semana 17 (Descarga + test)\nTest de 10K: define el ritmo final de carrera.","external_id":"rumbo21k-v3-s17-dom"},{"start_date_local":"2027-04-20T00:00:00","name":"Suave · 8 km","description":"- 8km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 18 (Específico)\nTrote suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s18-ma"},{"start_date_local":"2027-04-22T00:00:00","name":"Calidad · 10 km","description":"Calentamiento\n- 10m 9:00-8:15/km Pace\n\n3x\n- 3km 7:10-7:00/km Pace\n- 3m 9:30-8:30/km Pace\n\n- 10m 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 18 (Específico)\n3 × 3 km a 7:05/km / 3 min suave.","external_id":"rumbo21k-v3-s18-ju"},{"start_date_local":"2027-04-24T00:00:00","name":"Suave + fuerza · 5 km","description":"- 5km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 18 (Específico)\nSuave corto + 15 min de fuerza.\nDespués: 15 min de fuerza (sentadillas, zancadas, puente de glúteo, plancha, talones).","external_id":"rumbo21k-v3-s18-sa"},{"start_date_local":"2027-04-25T00:00:00","name":"Largo · 19 km","description":"- 19km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 18 (Específico)\nEl largo más largo del plan, con la ropa de carrera.","external_id":"rumbo21k-v3-s18-dom"},{"start_date_local":"2027-04-27T00:00:00","name":"Suave · 7 km","description":"- 7km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 19 (Afinamiento)\nTrote suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s19-ma"},{"start_date_local":"2027-04-29T00:00:00","name":"Calidad · 8 km","description":"Calentamiento\n- 10m 9:00-8:15/km Pace\n\n2x\n- 3km 7:10-7:00/km Pace\n- 3m 9:30-8:30/km Pace\n\n- 10m 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 19 (Afinamiento)\n2 × 3 km a 7:05/km.","external_id":"rumbo21k-v3-s19-ju"},{"start_date_local":"2027-05-01T00:00:00","name":"Suave corto · 5 km","description":"- 5km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 19 (Afinamiento)\nSuave corto.","external_id":"rumbo21k-v3-s19-sa"},{"start_date_local":"2027-05-02T00:00:00","name":"Largo · 14 km","description":"- 14km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 19 (Afinamiento)\nLargo suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s19-dom"},{"start_date_local":"2027-05-04T00:00:00","name":"Suave · 6 km","description":"- 6km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 20 (Afinamiento)\nTrote suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s20-ma"},{"start_date_local":"2027-05-06T00:00:00","name":"Calidad · 7 km","description":"Calentamiento\n- 10m 9:00-8:15/km Pace\n\n4x\n- 1km 7:10-7:00/km Pace\n- 3m 9:30-8:30/km Pace\n\n- 10m 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 20 (Afinamiento)\n4 × 1 km a 7:05/km.","external_id":"rumbo21k-v3-s20-ju"},{"start_date_local":"2027-05-08T00:00:00","name":"Suave corto · 4 km","description":"- 4km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 20 (Afinamiento)\nSuave corto.","external_id":"rumbo21k-v3-s20-sa"},{"start_date_local":"2027-05-09T00:00:00","name":"Largo · 10 km","description":"- 10km 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 20 (Afinamiento)\nLargo suave a 8:15–9:00/km.","external_id":"rumbo21k-v3-s20-dom"},{"start_date_local":"2027-05-11T00:00:00","name":"Suave · 5 km","description":"- 4km 9:00-8:15/km Pace\n\n4x\n- 20s 6:30-6:00/km Pace\n- 1m 9:30-8:30/km Pace\n\nRumbo a los 21K · Semana 21 (Carrera)\nSuave + 4 rectas de 20 s, rápidas y relajadas.","external_id":"rumbo21k-v3-s21-ma"},{"start_date_local":"2027-05-13T00:00:00","name":"Calidad · 4 km","description":"- 15m 9:00-8:15/km Pace\n\n3x\n- 1m 7:10-7:00/km Pace\n- 2m 9:30-8:30/km Pace\n\n- 10m 9:00-8:15/km Pace\n\nRumbo a los 21K · Semana 21 (Carrera)\nSuave con 3 × 1 min a 7:05/km.","external_id":"rumbo21k-v3-s21-ju"},{"start_date_local":"2027-05-15T00:00:00","name":"Activación · 3 km","description":"- 15m 9:00-8:15/km Pace\n\n3x\n- 20s 7:00-6:30/km Pace\n- 40s 9:30-8:30/km Pace\n\nRumbo a los 21K · Semana 21 (Carrera)\nTrote de activación 15–20 min.","external_id":"rumbo21k-v3-s21-sa"},{"start_date_local":"2027-05-16T00:00:00","name":"Maratón de Santiago 21K","description":"- 21.1km 7:10-7:00/km Pace\n\nRumbo a los 21K · Semana 21 (Carrera)\n¡Carrera! Meta: 2:30 (7:05/km).","external_id":"rumbo21k-v3-s21-dom"}];
+const DIA_KEY = {ma:1, ju:3, sa:5, dom:6};
+function eventosReloj(){
+  return PLAN_RELOJ.map(e => {
+    const m = e.external_id.match(/-s(\d\d)-(\w+)$/), s = m && POR_ID[id(+m[1]-1, DIA_KEY[m[2]])];
+    return {category:"WORKOUT", type:"Run", name:e.name, description:e.description, external_id:e.external_id,
+      start_date_local: s ? iso(s.f) + "T00:00:00" : e.start_date_local};
+  });
+}
+let subiendoPlan = false;
+async function subirPlanReloj(forzar){
+  if (!ICU.key || subiendoPlan || !navigator.onLine) return;
+  if (!forzar && ICU.planVer === PLAN_VER) return;
+  subiendoPlan = true;
+  const h = {Authorization:"Basic " + btoa("API_KEY:" + ICU.key), "Content-Type":"application/json"};
+  try {
+    if (ICU.planVer !== PLAN_VER) {   // borra los planes anteriores (2 dic, trotes fijos y 20 dic)
+      const viejos = [];
+      for (let w = 1; w <= 24; w++) ["ma","ju","sa","dom"].forEach(d => { viejos.push({external_id:`rumbo21k-s${String(w).padStart(2,"0")}-${d}`}); if (w <= 22) viejos.push({external_id:`rumbo21k-v2-s${String(w).padStart(2,"0")}-${d}`}); });
+      ["09","11","13","15","17"].forEach(d => viejos.push({external_id:"rumbo21k-libre-" + d}));
+      const r0 = await fetch("https://intervals.icu/api/v1/athlete/0/events/bulk-delete", {method:"PUT", headers:h, body:JSON.stringify(viejos)});
+      if (!r0.ok) throw new Error("borrar " + r0.status);
+    }
+    const r = await fetch("https://intervals.icu/api/v1/athlete/0/events/bulk?upsert=true", {method:"POST", headers:h, body:JSON.stringify(eventosReloj())});
+    if (!r.ok) throw new Error("subir " + r.status);
+    const nuevo = ICU.planVer !== PLAN_VER;
+    ICU.planVer = PLAN_VER; ICU.planTs = Date.now(); guardarICU();
+    if (nuevo) { hacer("salta", 600); decir(`¡Actualicé tu plan en el reloj! Parte el ${diaTxt(PRIMERA)} con ${fmtKm(TODAS[0].km)} km.`, 8000); }
+  } catch(e) { ICU.planErr = String(e.message || e); guardarICU(); }
+  finally { subiendoPlan = false; }
+}
 let sincronizando = false, errReloj = "";
 async function sincronizar(manual){
   if (!ICU.key || sincronizando) return;
@@ -980,7 +1017,7 @@ function comentario(s, a){
     if (a.ritmo <= rg[1] + 15) return `¡Clavado en el ritmo! ${mmss(a.ritmo)}/km, justo lo que tocaba. Así se entrena.`;
     return "Tranquila y constante. Hoy sumaste kilómetros y eso es lo que cuenta.";
   }
-  if (s.libre) return `¡${fmtKm(a.km)} km a ${mmss(a.ritmo)}/km! ${BRASIL ? "Obrigado, Jo: así se llega con piernas al 20." : "Así se llega con piernas al 20."}`;
+  if (s.libre) return `¡${fmtKm(a.km)} km a ${mmss(a.ritmo)}/km! ${BRASIL ? "Obrigado, Jo: así se llega con piernas al plan." : "Así se llega con piernas al plan."}`;
   return `¡${fmtKm(a.km)} km a ${mmss(a.ritmo)}/km! Un entrenamiento más en el bolsillo.`;
 }
 const CJ_MINI = `<svg viewBox="0 0 46 50" aria-hidden="true"><path d="M19 40 v6 M27 40 v6" stroke="#f2a400" stroke-width="2.4" stroke-linecap="round"/><path d="M13 49 q0-3 4-3 h3 q2 0 2 2 v1z" fill="#001fbd"/><path d="M24 49 q0-3 4-3 h3 q2 0 2 2 v1z" fill="#ff6a00"/>
@@ -1036,7 +1073,7 @@ function pintarReloj(){ document.querySelectorAll("[data-reloj]").forEach(b => {
 function abrirReloj(){
   const con = !!ICU.key;
   $("rlT").textContent = con ? "Tu reloj" : "Conecta tu Garmin";
-  $("rlS").textContent = con ? `Conectado a Intervals.icu. ${Object.keys(ICU.acts).length} ${Object.keys(ICU.acts).length === 1 ? "carrera guardada" : "carreras guardadas"}${ICU.ult ? ", última revisión " + hace(ICU.ult) : ""}.` : "La app trae tus carreras desde Intervals.icu (que ya está conectado a tu Garmin) y guarda los datos en cada entrenamiento.";
+  $("rlS").textContent = con ? `Conectado a Intervals.icu. ${Object.keys(ICU.acts).length} ${Object.keys(ICU.acts).length === 1 ? "carrera guardada" : "carreras guardadas"}${ICU.ult ? ", última revisión " + hace(ICU.ult) : ""}. ${ICU.planVer === PLAN_VER ? "Tu plan está cargado en el reloj." : "El plan del reloj se actualiza al buscar tus carreras."}` : "La app trae tus carreras desde Intervals.icu (que ya está conectado a tu Garmin) y guarda los datos en cada entrenamiento.";
   $("rlPasos").hidden = con; $("rlCon").hidden = con; $("rlSync").hidden = !con; $("rlDes").hidden = !con;
   $("rlMsg").textContent = errReloj; $("rlKey").value = "";
   $("reloj").hidden = false;
@@ -1052,11 +1089,11 @@ $("rlCon").addEventListener("click", async () => {
     ICU.key = k; ICU.ult = 0; errReloj = ""; guardarICU();
     $("reloj").hidden = true; pintar();
     decir("¡Reloj conectado! Voy a buscar tus carreras…", 5000); hacer("salta", 600);
-    sincronizar(true);
+    subirPlanReloj(false).then(() => sincronizar(true));
   } catch(e) { $("rlMsg").textContent = e.message === "clave" ? "Esa clave no funciona. Revisa que la copiaste completa." : "No pude conectarme. Revisa tu internet e intenta de nuevo."; }
   finally { $("rlCon").disabled = false; }
 });
-$("rlSync").addEventListener("click", () => { $("reloj").hidden = true; sincronizar(true); });
+$("rlSync").addEventListener("click", () => { $("reloj").hidden = true; subirPlanReloj(false).then(() => sincronizar(true)); });
 $("rlDes").addEventListener("click", () => { ICU.key = ""; errReloj = ""; guardarICU(); $("reloj").hidden = true; pintar(); });
 $("rlNo").addEventListener("click", () => { $("reloj").hidden = true; });
 document.addEventListener("click", e => {
@@ -1088,8 +1125,9 @@ function filaSesion(s){
   </div>`;
 }
 
-// ====== 4a. TROTE LIBRE: hasta el sábado 19 Jo corre lo que quiera y anota km y ritmo al subir las fotos ======
+// ====== 4a. TROTE LIBRE: hasta el día antes del plan Jo corre lo que quiera y anota km y ritmo al subir las fotos ======
 const idLibre = d => "libre-" + iso(d);
+const diaTxt = d => `${fmt(d,{weekday:"long"})} ${d.getDate()} de ${fmt(d,{month:"long"})}`;
 function abrirLibre(f){
   const d = f ? deIso(f) : new Date(hoy), k = idLibre(d);
   if (reg[k]) return abrirVer(k);
@@ -1098,14 +1136,14 @@ function abrirLibre(f){
 }
 function vistaLibre(){
   const k = idLibre(hoy), hecho = reg[k], faltan = Math.round((PRIMERA - hoy)/DIA);
-  const cuando = faltan === 1 ? "El plan parte mañana, domingo 20 de diciembre" : `Faltan ${faltan} días: el plan parte el domingo 20 de diciembre`;
+  const cuando = faltan === 1 ? `El plan parte mañana, ${diaTxt(PRIMERA)}` : `Faltan ${faltan} días: el plan parte el ${diaTxt(PRIMERA)}`;
   let html = hecho
     ? `<div class="bib done"><div class="when">Hoy · Trote libre</div><div class="type">${fmtKm(hecho.km)} km${hecho.ritmo ? ` a ${hecho.ritmo}/km` : ""}. ¡Hecho!</div>
         <button class="duo" data-ver="${k}" style="display:block;width:100%;border:0;padding:0">${duo(k)}</button></div>`
     : `<div class="bib rest">
         <div class="when">${cuando}</div>
         <div class="km txt">Trote libre</div>
-        <p class="desc">${BRASIL ? "Corre donde quieras, lo que quieras y a tu ritmo." : "Hasta el sábado 19, corre lo que quieras y a tu ritmo."} Después sube tus fotos${ICU.key ? ": los km y el ritmo los trae tu reloj." : " y anota cuántos km hiciste y a qué ritmo."}</p>
+        <p class="desc">${BRASIL ? "Corre donde quieras, lo que quieras y a tu ritmo." : `Hasta el ${fmt(new Date(PRIMERA - DIA),{weekday:"long"})} ${new Date(PRIMERA - DIA).getDate()}, corre lo que quieras y a tu ritmo.`} Después sube tus fotos${ICU.key ? ": los km y el ritmo los trae tu reloj." : " y anota cuántos km hiciste y a qué ritmo."}</p>
         ${lineaReloj(k)}
         <button class="big" id="btnLibre">Subir mi trote libre</button>
       </div>`;
@@ -1386,6 +1424,9 @@ const ro = new ResizeObserver(dibujar); ro.observe(svg);
 const VISTAS = ["hoy","semana","plan","fotos","puntos"];
 function pintar(){
   armarSesiones();
+  let cambio = false;
+  Object.values(ICU.acts).forEach(a => { if (a.sid && a.sid !== "extra" && !a.sid.startsWith("libre-") && !POR_ID[a.sid]) { a.sid = null; cambio = true; } });
+  if (cambio) guardarICU();
   document.getElementById("dias").textContent = Math.max(0, Math.round((CARRERA - hoy)/DIA));
   document.getElementById("sSem").textContent = (hoy < PRIMERA ? 0 : semActual+1) + "/" + PLAN.length;
   const hs = hechas();
@@ -1578,6 +1619,7 @@ $("lsDias").addEventListener("click", e => {
   lifesavers.push({id:s.id, a, mes:mesDe(hoy), ts:Date.now()}); guardarLS();
   armarSesiones(); $("info").hidden = true; pintar();
   abrirRescate(s, de, deIso(a));
+  subirPlanReloj(true);   // el reloj también se entera del cambio de día
 });
 $("inNo").addEventListener("click", () => { $("info").hidden = true; });
 $("inGo").addEventListener("click", () => {
@@ -1589,7 +1631,7 @@ $("inGo").addEventListener("click", () => {
 function felicitacion(s){
   const d = s.desc;
   if (s.libre) { const rt = reg[s.id] && reg[s.id].ritmo ? ` a ${reg[s.id].ritmo}/km` : "";
-    return BRASIL ? `¡${fmtKm(s.km)} km libres${rt}! Obrigado, Jo: llegas al 20 con piernas.` : `¡${fmtKm(s.km)} km libres${rt}! Así se llega al 20 con piernas.`; }
+    return BRASIL ? `¡${fmtKm(s.km)} km libres${rt}! Obrigado, Jo: llegas al plan con piernas.` : `¡${fmtKm(s.km)} km libres${rt}! Así se llega al plan con piernas.`; }
   if (/¡Carrera!/.test(d)) return "¡Medio maratonista! 21,1 km por Santiago. Lo lograste.";
   if (/Test de 10K/.test(d)) return "¡Test listo! Con este tiempo ajustamos los ritmos que vienen.";
   if (s.tipo === "Largo") return `¡${fmtKm(s.km)} km en las piernas! Cada largo te acerca a los 21.`;
@@ -1682,7 +1724,7 @@ function saludoDelDia(){
   if (hoy < PRIMERA) {
     if (reg[idLibre(hoy)]) return BRASIL ? "Muito bem, Jo! Trote libre listo. ¿Una caipirinha de jugo?" : "¡Trote libre listo! Descansa esas patas.";
     if (PRIMERA - hoy === DIA) return "¡Hola, Jo! Mañana parte el plan. ¡A dormir temprano!";
-    return BRASIL ? "Bom dia, Jo! Tudo bem? Hoy hay trote libre en la praia." : "¡Hola, Jo! Hoy hay trote libre. El plan parte el domingo 20.";
+    return BRASIL ? "Bom dia, Jo! Tudo bem? Hoy hay trote libre en la praia." : `¡Hola, Jo! Hoy hay trote libre. El plan parte el ${diaTxt(PRIMERA)}.`;
   }
   if (s && reg[s.id]) return "¡Hoy ya cumpliste! Descansa esas patas.";
   if (s) return `¡Hola, Jo! Hoy toca ${s.tipo.toLowerCase()}: ${fmtKm(s.km)} km.`;
@@ -1690,7 +1732,7 @@ function saludoDelDia(){
   return "Zzz… hoy es día de descanso.";
 }
 const FRASES = [`¡Soy ${NOMBRE}, tu compañero de entrenamiento!`,"¡Vamos, Jo!","¿Salimos a trotar?","Cocoricó… digo, ¡a correr!","Mis zapatillas están listas.","Cada salida enciende un piso de la torre.","Hidrátate, Jo.","¡A mover las patas!","Suave hoy, fuerte en mayo.","¿Ya viste tu balde de alitas?","Yo corro contigo, Jo.",`Jo y ${NOMBRE}: el mejor equipo del 21K.`];
-const FRASES_BR = ["Bom dia, Jo!","Tudo bem, Jo?","¡Vamos correr na praia!","Ginga, ginga… ¡capoeira de pollo!","Primero el trote, después la caipirinha.","Protector solar y a trotar, Jo.","Samba en las patas, Jo.","¡Que calor! Hidrátate, Jo.","Saudade de Santiago… nos vemos el 20.","¡Carnaval de alitas, Jo!"];
+const FRASES_BR = ["Bom dia, Jo!","Tudo bem, Jo?","¡Vamos correr na praia!","Ginga, ginga… ¡capoeira de pollo!","Primero el trote, después la caipirinha.","Protector solar y a trotar, Jo.","Samba en las patas, Jo.","¡Que calor! Hidrátate, Jo.","Saudade de Santiago…","¡Carnaval de alitas, Jo!"];
 if (BRASIL) FRASES.splice(0, FRASES.length, `¡Soy ${NOMBRE} y estoy de vacaciones en Brasil!`, ...FRASES_BR);
 let iFrase = Math.floor(Math.random()*FRASES.length);
 pollo.addEventListener("click", () => {
@@ -1727,7 +1769,7 @@ mostrar(location.hash.slice(1));
   catch(e) { persistente = false; reg = {}; }
   avisar();
   pintar();
-  setTimeout(() => sincronizar(false), 2500);
+  setTimeout(() => subirPlanReloj(false).then(() => sincronizar(false)), 2500);
   // La primera vez se presenta; después, el saludo del día
   let presentado = false;
   try { presentado = localStorage.getItem("rumbo21k-presentado") === "1"; } catch(e) {}
