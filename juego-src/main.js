@@ -1,9 +1,9 @@
 import * as T from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { M, curva, Pieza, lienzo, doblar, azar } from "./kit.js";
+import { M, VIA, Pieza, lienzo, doblar, azar } from "./kit.js";
 import { TEMAS, tramo, hito, LARGO_HITO, horizonte, torres } from "./ciudad.js";
 import { pollo, TIPOS, PREMIOS } from "./actores.js";
-import { TRAMOS, PTS, LARGO, LEJOS, PARADAS, xy, en } from "./ruta.js";
+import { TRAMOS, PTS, LARGO, LEJOS, PARADAS, xy, en, rumbo } from "./ruta.js";
 import CSS from "./juego.css";
 
 const META = 3600, ESC = META/LARGO, CARRIL = 2.5, VER = 200, MEDIA = 4.35;      // 1 km real = 170 m de juego; la vuelta calza justo en tramos de 40 m
@@ -52,7 +52,7 @@ export async function abrir(op={}){
   const asf = lienzo(512,1024,(c,w,h)=>{ c.fillStyle="#596069"; c.fillRect(0,0,w,h); const r=azar(4); for (let i=0;i<15000;i++){ const v=70+r()*55|0; c.fillStyle=`rgba(${v},${v+6},${v+13},.42)`; c.fillRect(r()*w,r()*h,2,2); } for (let i=0;i<7;i++){ c.strokeStyle="rgba(45,50,57,.5)"; c.lineWidth=2; c.beginPath(); let x=r()*w,y=r()*h; c.moveTo(x,y); for(let k=0;k<6;k++){ x+=(r()-.5)*70; y+=r()*60; c.lineTo(x,y);} c.stroke(); }
     const u=w/(MEDIA*2); c.fillStyle="#f4f3ec"; for (const s of [-1,1]) for (let k=0;k<4;k++) c.fillRect(w/2+s*CARRIL/2*u-5,k*h/4+20,10,h/8); c.fillStyle="#2f7dff"; for (const q of [-9,0,9]) c.fillRect(w/2+q-2.5,0,5,h); c.fillStyle="#ffc928"; c.fillRect(13,0,9,h); c.fillRect(w-22,0,9,h); });
   asf.wrapT = T.RepeatWrapping; asf.repeat.set(1,2); const mAsf = doblar(new T.MeshStandardMaterial({map:asf,roughness:.92,envMapIntensity:.35}));
-  const gCalle = new T.PlaneGeometry(MEDIA*2,40,1,8).rotateX(-Math.PI/2);
+  const gCalle = new T.PlaneGeometry(MEDIA*2,40,2,20).rotateX(-Math.PI/2);
 
   // Piezas de ciudad: se arman al cargar, 3 variantes por barrio
   const GEO = {}, malla = (q,sh=true) => { const m=new T.Mesh(q.g,q.m); m.castShadow=sh; m.receiveShadow=true; m.frustumCulled=false; return m; };
@@ -78,7 +78,7 @@ export async function abrir(op={}){
   let trozos = [], obst = [], mons = [], prem = [], decor = [];
   const quita = l => { l.forEach(o=>escena.remove(o.m)); l.length=0; };
   function nuevo(){ [trozos,obst,prem,decor].forEach(quita); mons.length=0; semilla = op.semilla || (Date.now()%2147483000)+1; R=azar(semilla);
-    E = {s:0, v:0, x:0, c:1, y:0, vy:0, suelo:0, rueda:0, t:0, mon:0, pts:0, mult:1, iman:0, x2:0, esc:0, inv:0, trop:-99, prox:42, trz:-40, tramo:-1, vuelta:0, bend:0, rumbo:en(0).r, muerto:0, km:0, port:0, kmp:1, kmv:0, giro:-1, ultP:0, sacude:0, gira:0};
+    E = {s:0, v:0, x:0, c:1, y:0, vy:0, suelo:0, rueda:0, t:0, mon:0, pts:0, mult:1, iman:0, x2:0, esc:0, inv:0, trop:-99, prox:42, trz:-40, tramo:-1, vuelta:0,  muerto:0, km:0, port:0, kmp:1, kmv:0, giro:-1, ultP:0, sacude:0, gira:0};
     ciudad(); generar(); calleNueva(true); }
   // ---- Ciudad por tramos ----
   const ranura = {}, NT = META/40, pon = p => { const n=(LARGO_HITO[p.id]||40)/40; let b=Math.round((p.d*ESC-n*20)/40)+(p.id==="entel"?1:0); const libre = q => [...Array(n)].every((_,i)=>!ranura[p.lado+"_"+(((q+i)%NT)+NT)%NT]); let k=0; while (!libre(b+k) && k<4) k=k>0?-k:-k+1; if (!libre(b+k)) return; for (let i=0;i<n;i++) ranura[p.lado+"_"+(((b+k+i)%NT)+NT)%NT]={id:p.id,i,n}; };
@@ -111,7 +111,7 @@ export async function abrir(op={}){
   const avisoEl=$(".jg-aviso"); let avT=0; function aviso(tx,cl=""){ avisoEl.textContent=tx; avisoEl.className="jg-aviso ver "+cl; avT=2.1; }
   const v0 = () => E.v||13.5;
   const DOBLA = i => { const a=en(TRAMOS[i].d-20).r, b=en(TRAMOS[i].d+20).r; return ((b-a+Math.PI*3)%(Math.PI*2))-Math.PI; };
-  function calleNueva(q){ const r=(E.s/ESC)%LARGO, sg=en(r+v0()*1.5/ESC).tramo; if (!q && sg!==E.giro && sg!==E.tramo && sg){ E.giro=sg; const g=DOBLA(sg); aviso((g>.35?"→ Dobla a la derecha: ":g<-.35?"← Dobla a la izquierda: ":"Sigue por ")+TRAMOS[sg].n,"calle"); } if (sg===E.tramo) E.giro=-1;
+  function calleNueva(q){ const r=(E.s/ESC)%LARGO, sg=en(r+(72+v0()*.7)/ESC).tramo; if (!q && sg!==E.giro && sg!==E.tramo && sg){ E.giro=sg; const g=DOBLA(sg); aviso((g>.35?"→ Dobla a la derecha: ":g<-.35?"← Dobla a la izquierda: ":"Sigue por ")+TRAMOS[sg].n,"calle"); } if (sg===E.tramo) E.giro=-1;
     const km=Math.floor(r/1000); if (!q && km!==E.kmv){ E.kmv=km; if (km && km%5===0){ aviso("¡Kilómetro "+km+"!","meta"); son.premio(); } } const i=en(r).tramo; if (i!==E.tramo){ E.tramo=i; t("calle").textContent=TRAMOS[i].n; } }
   const hud=$(".jg-hud"), pod=$(".jg-pod"), hecho=$(".jg-mini .jr-h"), punto=$(".jg-mini .jr-p");
   function pintaHud(){ t("pts").textContent=num(E.pts); t("mon").textContent=E.mon; const r=(E.s/ESC); t("km").textContent=kmt(r); t("x2").hidden=E.x2<=0; const f=(r%LARGO), q=px(en(f)); punto.setAttribute("cx",q[0]); punto.setAttribute("cy",q[1]); hecho.style.strokeDashoffset=1000-1000*f/LARGO;
@@ -169,15 +169,16 @@ export async function abrir(op={}){
     for (const d of decor) if (d.pub!==undefined) d.m.position.y=.2+Math.abs(Math.sin(vuelo*6.5+d.pub))*.13; for (const p of prem){ p.m.rotation.y+=dt*2.4; p.m.position.y=p.y+Math.sin(E.t*4+p.s)*.13; } for (const b of obst) if (b.tipo==="quiltro") b.m.position.y=Math.abs(Math.sin(vuelo*7+b.s))*.09;
     for (const l of [trozos,obst]) for (const o of l){ const z=-o.m.position.z-E.s, c=z<74&&z>-34; if (o.cs!==c){ o.cs=c; o.m.isMesh?o.m.castShadow=c:o.m.children.forEach((h,i)=>{ if(i) h.castShadow=c; }); } } let n=0; for (const m of mons){ if (m.ok||n>=MAXM||m.s>E.s+VER) continue; ob.position.set(m.x,m.y+.05*Math.sin(vuelo*4+m.s),-m.s); ob.rotation.set(0,vuelo*3.1+m.s*.22,0); ob.scale.setScalar(1); ob.updateMatrix(); monG.setMatrixAt(n++,ob.matrix); } monG.count=n; monG.instanceMatrix.needsUpdate=true;
     chis.forEach((c,i)=>{ if (c.v>0){ c.v-=dt; c.d.y-=9*dt; c.p.addScaledVector(c.d,dt); } ob.position.copy(c.p); ob.rotation.set(c.v*9,c.v*7,0); ob.scale.setScalar(c.v>0?c.e*c.v/c.ti:0); ob.updateMatrix(); chG.setMatrixAt(i,ob.matrix); }); chG.instanceMatrix.needsUpdate=true; }
-  function camara(dt){ vuelo+=dt; const real=E.s/ESC, a=en(real), dl=en(real+330), gr=((dl.r-a.r+Math.PI*3)%(Math.PI*2))-Math.PI; E.bend+=((gr*.0044)-E.bend)*Math.min(1,dt*2.1); curva.value.x=E.bend; const dr=((a.r-E.rumbo+Math.PI*3)%(Math.PI*2))-Math.PI; E.rumbo+=dr*Math.min(1,dt*2);
+  function camara(dt){ vuelo+=dt; const real=E.s/ESC, a=en(real), th=rumbo(E.s);
+    { let x=0,z=0; const P=VIA.p.value, c=VIA.atras/VIA.paso; VIA.s.value=E.s; P[c].set(0,0,0); for (let i=c+1;i<VIA.n;i++){ const m=rumbo(E.s+(i-c-.5)*VIA.paso)-th; x+=Math.sin(m)*VIA.paso; z+=Math.cos(m)*VIA.paso; P[i].set(x,z,rumbo(E.s+(i-c)*VIA.paso)-th); } x=z=0; for (let i=c-1;i>=0;i--){ const m=rumbo(E.s+(i-c+.5)*VIA.paso)-th; x-=Math.sin(m)*VIA.paso; z-=Math.cos(m)*VIA.paso; P[i].set(x,z,rumbo(E.s+(i-c)*VIA.paso)-th); } }
     if (estado==="inicio"){ const q=Math.sin(vuelo*.32)*.5+.35; cam.position.set(E.x+Math.sin(q)*5.2,1.9,-E.s-Math.cos(q)*5.2); mira.set(E.x,cam.aspect<1?.15:.9,-E.s); }
-    else { const y=E.y*.62; COL.y+=(y-COL.y)*Math.min(1,dt*6); COL.x+=(E.x*.72-COL.x)*Math.min(1,dt*9); cam.position.set(COL.x,4.75+COL.y,-E.s+7.6); mira.set(COL.x*.92,1.75+COL.y*.85,-E.s-8); } if (E.sacude>0){ E.sacude-=dt; cam.position.x+=Math.sin(vuelo*70)*E.sacude*.35; cam.position.y+=Math.cos(vuelo*83)*E.sacude*.25; } cam.lookAt(mira); if (estado!=="inicio") cam.rotateZ(-E.bend*11);
-    fondo.position.set(cam.position.x,0,cam.position.z); fondo.rotation.y=E.rumbo; for (const [k,o,al] of [["costanera",tor.costanera,1],["cristobal",tor.cristobal,1.25]]){ const q=xy(LEJOS[k]), dx=q[0]-a.x, dy=q[1]-a.y, d=Math.hypot(dx,dy), R0=620, e=Math.min(1.5,Math.max(.55,al*3000/Math.max(1500,d))); o.position.set(dx/d*R0,-4,-dy/d*R0); o.scale.setScalar(e*(k==="costanera"?1.05:1.5)); o.rotation.y=-Math.atan2(dx,dy); }
+    else { const y=E.y*.62; COL.y+=(y-COL.y)*Math.min(1,dt*6); COL.x+=(E.x*.84-COL.x)*Math.min(1,dt*9); cam.position.set(COL.x,4.75+COL.y,-E.s+7.6); { const q=VIA.p.value[16].x*.2; mira.set(COL.x*.92+q,1.75+COL.y*.85,-E.s-8); } } if (E.sacude>0){ E.sacude-=dt; cam.position.x+=Math.sin(vuelo*70)*E.sacude*.35; cam.position.y+=Math.cos(vuelo*83)*E.sacude*.25; } cam.lookAt(mira);
+    fondo.position.set(cam.position.x,0,cam.position.z); fondo.rotation.y=th; for (const [k,o,al] of [["costanera",tor.costanera,1],["cristobal",tor.cristobal,1.25]]){ const q=xy(LEJOS[k]), dx=q[0]-a.x, dy=q[1]-a.y, d=Math.hypot(dx,dy), R0=620, e=Math.min(1.5,Math.max(.55,al*3000/Math.max(1500,d))); o.position.set(dx/d*R0,-4,-dy/d*R0); o.scale.setScalar(e*(k==="costanera"?1.05:1.5)); o.rotation.y=-Math.atan2(dx,dy); }
     sol.position.set(E.x-16,38,-E.s+16); sol.target.position.set(E.x*.3,0,-E.s-14); }
   // Baja la calidad solo si el teléfono no da abasto
   let cu=0, tac=0; function vigila(dt){ if (op.fijo || estado!=="juego") return; cu++; tac+=dt; if (tac>2.5){ const fps=cu/tac; cu=tac=0; if (fps<43){ if (calidad>1.15){ calidad=Math.max(1,calidad*.8); renderer.setPixelRatio(calidad); mide(); } else if (sol.castShadow){ sol.shadow.mapSize.set(1024,1024); sol.shadow.map&&sol.shadow.map.dispose(); sol.shadow.map=null; sol.castShadow=fps>30; } } } }
   function cuadro(dt){ if (estado==="juego"){ let r=dt; while (r>0 && estado==="juego"){ const h=Math.min(r,1/90); paso(h); r-=h; } pintaHud(); } if (avT>0){ avT-=dt; if (avT<=0) avisoEl.classList.remove("ver"); } if (estado!=="pausa"){ anima(dt); camara(dt); } }
   nuevo(); inicio(); let ant=performance.now(); const bucle = ah => { if (!vivo) return; raf=requestAnimationFrame(bucle); const dt=Math.min(.05,(ah-ant)/1000); vigila((ah-ant)/1000); ant=ah; cuadro(dt); renderer.render(escena,cam); };
   if (!op.fijo) raf=requestAnimationFrame(bucle);
-  return {cerrar, prueba:{cuadro, jugar, dibuja:v=>{ if (v){ cam.position.set(v[0],v[1],-E.s+v[2]); mira.set(v[3],v[4],-E.s+v[5]); cam.lookAt(mira); } renderer.render(escena,cam); }, cerca:()=>obst.filter(b=>b.s>E.s-24&&b.s<E.s+30).map(b=>b.tipo+b.c+"@"+(b.s-E.s).toFixed(1)).join(" "), bot:v=>{bot=v;}, get E(){return E;}, get estado(){return estado;}, ir(s){ E.s=s; E.prox=s+40; E.trz=Math.floor(s/40)*40-40; [trozos,obst,prem,decor].forEach(quita); mons.length=0; E.port=TRAMOS.findIndex(q=>q.d*ESC>s); if (E.port<0) E.port=TRAMOS.length; E.rumbo=en(s/ESC).r; ciudad(); generar(); }, info:()=>renderer.info.render, META}};
+  return {cerrar, prueba:{cuadro, jugar, dibuja:v=>{ if (v){ cam.position.set(v[0],v[1],-E.s+v[2]); mira.set(v[3],v[4],-E.s+v[5]); cam.lookAt(mira); } renderer.render(escena,cam); }, cerca:()=>obst.filter(b=>b.s>E.s-24&&b.s<E.s+30).map(b=>b.tipo+b.c+"@"+(b.s-E.s).toFixed(1)).join(" "), bot:v=>{bot=v;}, get E(){return E;}, get estado(){return estado;}, ir(s){ E.s=s; E.prox=s+40; E.trz=Math.floor(s/40)*40-40; [trozos,obst,prem,decor].forEach(quita); mons.length=0; E.port=TRAMOS.findIndex(q=>q.d*ESC>s); if (E.port<0) E.port=TRAMOS.length; ciudad(); generar(); }, info:()=>renderer.info.render, META}};
 }

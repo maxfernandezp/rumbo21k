@@ -45,3 +45,12 @@ HITOS.forEach(h => { const q = xy(h.c), c = [];
     const e = en(c[i][0]), cr = Math.sin(e.r)*(q[1]-e.y) - Math.cos(e.r)*(q[0]-e.x);
     PARADAS.push({id:h.id, n:h.n, d:c[i][0], lado: cr < 0 ? 1 : -1}); } } });
 PARADAS.sort((a,b) => a.d-b.d);
+
+// ---- Trazado suave para el juego: rumbo por metro de juego, con cada esquina repartida en una curva larga ----
+export const VUELTA = 3600;
+const crudo = new Float64Array(VUELTA); { let ant = en(0).r, ac = ant; for (let i=0;i<VUELTA;i++){ const r=en((i+.5)*LARGO/VUELTA).r; let d=((r-ant+Math.PI*3)%(Math.PI*2))-Math.PI; ac+=d; ant=r; crudo[i]=ac; } }
+const giroTotal = (() => { const d=((en(0).r-crudo[VUELTA-1]+Math.PI*3)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI; return crudo[VUELTA-1]+d-crudo[0]; })();
+const cr = i => { const v=Math.floor(i/VUELTA); return crudo[i-v*VUELTA]+v*giroTotal; };
+const caja = (f,h) => { const o=new Float64Array(VUELTA); let s=0; for (let k=-h;k<=h;k++) s+=f(k); for (let i=0;i<VUELTA;i++){ o[i]=s/(2*h+1); s+=f(i+h+1)-f(i-h); } return i=>{ const v=Math.floor(i/VUELTA); return o[i-v*VUELTA]+v*giroTotal; }; };
+const liso = caja(caja(cr,60),26);                      // esquina de 90 grados en unos 150 m, entrando y saliendo de a poco
+export const rumbo = s => { const i=Math.floor(s-.5), f=s-.5-i; return liso(i)+(liso(i+1)-liso(i))*f; };
