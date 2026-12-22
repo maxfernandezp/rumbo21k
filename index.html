@@ -111,8 +111,8 @@ summary span{color:var(--soft);font-size:14px;display:block}
 .sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:18px}
 .empty{background:var(--card);border-radius:14px;padding:22px;text-align:center;color:var(--soft)}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(env(safe-area-inset-bottom,0px) + 6px)}
-.tabs div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:560px;gap:0}
-.tab{min-height:48px;border:0;border-radius:12px;background:transparent;color:var(--soft);font-weight:600;font-size:14px;padding:0 2px}
+.tabs div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;max-width:600px;gap:0}
+.tab{min-height:48px;border:0;border-radius:12px;background:transparent;color:var(--soft);font-weight:600;font-size:clamp(11px,3.15vw,14px);padding:0}
 .tab[aria-selected=true]{background:var(--card);color:var(--azul)}
 .sheet{position:fixed;inset:0;z-index:10;background:rgba(10,12,16,.55);display:flex;align-items:flex-end;justify-content:center}
 .panel{background:var(--bg);width:100%;max-width:560px;max-height:100%;overflow-y:auto;border-radius:20px 20px 0 0;padding:20px max(16px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 16px)}
@@ -185,7 +185,7 @@ summary span{color:var(--soft);font-size:14px;display:block}
 button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within{outline:2px solid var(--azul);outline-offset:2px;transition:none}
 /* Pestañas: un indicador que viaja solo con transform */
 .tabs div{position:relative}
-.tab-ind{position:absolute;left:0;top:0;bottom:0;width:20%;border-radius:12px;background:var(--card);transition:transform 240ms cubic-bezier(.65,0,.35,1);pointer-events:none}
+.tab-ind{position:absolute;left:0;top:0;bottom:0;width:calc(100%/6);border-radius:12px;background:var(--card);transition:transform 240ms cubic-bezier(.65,0,.35,1);pointer-events:none}
 .tab{position:relative;z-index:1}
 .tab[aria-selected=true]{background:transparent}
 /* Entrada al abrir: el título sube línea a línea, luego lo demás; la torre se asienta */
@@ -321,6 +321,13 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
 .libre:active:not(:disabled){transform:scale(.98)}
 .tips{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px;color:var(--soft)}
 .tips b{color:var(--ink)}
+.jportada{position:relative;display:block;width:100%;border:0;padding:0;border-radius:20px;overflow:hidden;background:#7fc4ef}
+.jportada img{display:block;width:100%;height:auto;aspect-ratio:1.36;object-fit:cover;object-position:50% 74%}
+.jportada .big{position:absolute;left:14px;right:14px;bottom:14px;width:auto;margin:0;display:grid;place-items:center}
+.jportada:active{transform:scale(.99)}
+.jtxt{margin:12px 0;font-size:16px;line-height:1.45}
+.jrec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.jrec div{background:var(--card);border-radius:14px;padding:12px;display:grid;gap:4px}.jrec .num{font-size:28px;line-height:1}.jrec span:last-child{font-size:13px;color:var(--soft)}
 .bchip{display:none}
 .ritmo{display:flex;align-items:center;gap:6px}
 .ritmo input{flex:0 0 76px;width:76px;text-align:center}
@@ -489,6 +496,7 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
   <section id="v-plan" hidden></section>
   <section id="v-fotos" hidden></section>
   <section id="v-puntos" hidden></section>
+  <section id="v-juego" hidden></section>
 
   <p class="note">Plan de 21 semanas desde el miércoles 23 de diciembre, 4 días por semana, meta 2:30 (7:05/km). Antes, trotes libres. Cada piso de la torre es una semana. Suave = poder conversar. Los test de 10K de febrero y abril sirven para ajustar los ritmos. Para marcar una sesión como hecha se suben 2 fotos: lo que ves y una selfie. Todo queda guardado en este teléfono.</p>
 </main>
@@ -576,6 +584,7 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
   <button class="tab" role="tab" id="t-plan" data-v="plan">Plan</button>
   <button class="tab" role="tab" id="t-fotos" data-v="fotos">Recuerdos</button>
   <button class="tab" role="tab" id="t-puntos" data-v="puntos">Alitas</button>
+  <button class="tab" role="tab" id="t-juego" data-v="juego">Juego</button>
 </div></nav>
 
 <!-- Hoja para subir las 2 fotos -->
@@ -1224,6 +1233,23 @@ function vistaFotos(){
       <p><b>${fmt(s.f,{weekday:"short",day:"numeric",month:"short"})}</b><br><span>${s.tipo} · ${fmtKm(kmDe(s))} km${actDe(s.id) ? ` · ${mmss(actDe(s.id).ritmo)}/km` : ""}</span></p></button>`).join("")}</div>`;
 }
 
+// ====== JUEGO 3D: vive en juego.js y se descarga solo al apretar Jugar ======
+function vistaJuego(){
+  let r = {}; try { r = JSON.parse(localStorage.getItem("rumbo21k-juego")) || {}; } catch(e) {}
+  return `<h2>Chicken Jo corre por Santiago</h2>
+    <button class="jportada" data-jugar><img src="juego-portada.jpg" alt="Chicken Jo corriendo en 3D por Santiago, con la cordillera al fondo" width="1080" height="1080"><span class="big alt">Jugar</span></button>
+    <p class="msg" id="jgMsg" role="status"></p>
+    <p class="jtxt">Corre los 21K por sus calles: Alameda, Beaucheff, Matta, Grecia, Pocuro, Providencia y vuelta a La Moneda. Esquiva micros, taxis y quiltros, y junta monedas.</p>
+    ${r.puntos ? `<div class="jrec"><div><span class="num">${r.puntos.toLocaleString("es-CL")}</span><span>récord de puntos</span></div><div><span class="num">${fmtKm(Math.round((r.km||0)*10)/10)}</span><span>km más lejos</span></div><div><span class="num">${r.metas||0}</span><span>metas cruzadas</span></div></div>` : ""}
+    <p class="note">Los puntos y monedas son solo del juego: las alitas se ganan corriendo de verdad.</p>`;
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-jugar]"); if (!b || b.disabled) return;
+  const m = document.getElementById("jgMsg"); b.disabled = true; m.textContent = "Cargando el juego…";
+  try { const j = await import("./juego.js"); m.textContent = ""; await j.abrir({alCerrar(){ document.getElementById("v-juego").innerHTML = vistaJuego(); }}); }
+  catch(err) { m.textContent = "No se pudo cargar el juego. Revisa tu internet e intenta de nuevo."; }
+  finally { b.disabled = false; }
+});
 function vistaPuntos(){
   const c = calcular();
   const cupos = Array.from({length:POR_BALDE}, (_,i) => ALITA(i < c.resto)).join("");
@@ -1421,7 +1447,7 @@ function rio(W, H, suelo){
 const ro = new ResizeObserver(dibujar); ro.observe(svg);
 
 // ====== 6. PINTAR y navegación ======
-const VISTAS = ["hoy","semana","plan","fotos","puntos"];
+const VISTAS = ["hoy","semana","plan","fotos","puntos","juego"];
 function pintar(){
   armarSesiones();
   let cambio = false;
@@ -1438,6 +1464,7 @@ function pintar(){
   document.getElementById("v-plan").innerHTML = vistaPlan();
   document.getElementById("v-fotos").innerHTML = vistaFotos();
   document.getElementById("v-puntos").innerHTML = vistaPuntos();
+  document.getElementById("v-juego").innerHTML = vistaJuego();
   if (abiertas.length) document.querySelectorAll("#v-plan details").forEach((d,i) => d.open = abiertas[i]);
   dibujar();
 }

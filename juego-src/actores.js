@@ -1,0 +1,49 @@
+import * as T from "three";
+import { Pieza, M, lienzo, doblar } from "./kit.js";
+// ---- Chicken Jo en 3D ---- (mira hacia -z, pies en y=0, alto ~1.75)
+export function pollo(){
+  const g = new T.Group(), cuerpo = new T.Group(), P = f => { const p=new Pieza(); f(p); return p.malla(); };
+  const BL="#fffdf6", SO="#f3ead8", NA="#ff6a00", AZ="#1539d6", RO="#ff3f1a", PA="#f5a300";
+  cuerpo.add(P(p => {
+    p.esf(.56,0,0,.02,BL,{n:32,sy:1.02,sz:.98}); p.esf(.44,0,.5,-.06,BL,{n:32,sy:.96}); p.esf(.5,0,-.2,.06,SO,{n:24,sy:.7});
+    p.toro(.425,.062,0,.63,-.06,NA,{rx:Math.PI/2}); p.toro(.43,.02,0,.665,-.06,"#fff",{rx:Math.PI/2});
+    [[0,.98,-.2,.13],[0,1.04,-.02,.16],[0,.98,.17,.13],[0,.88,.3,.09]].forEach(([x,y,z,r])=>p.esf(r,x,y,z,RO,{n:14,sx:.55,sy:1.25}));
+    for (const s of [-1,1]){ p.esf(.105,s*.17,.52,-.43,"#fff",{n:16,sz:.6}); p.esf(.068,s*.17,.52,-.485,"#0d1440",{n:14,sz:.6}); p.esf(.024,s*.17+.025,.55,-.525,"#fff",{n:8}); p.esf(.085,s*.31,.38,-.36,"#ff9fae",{n:12,sz:.45}); p.caja(.16,.03,.04,s*.17,.655,-.44,"#4a3a30",{rz:s*-.2}); }
+    p.cil(.12,.24,0,.31,-.56,"#ffb400",{n:4,t:.02,rx:-Math.PI/2,ry:0}); p.cil(.085,.15,0,.27,-.5,"#f08a00",{n:4,t:.05,rx:-Math.PI/2}); p.esf(.07,0,.24,-.46,RO,{n:10,sy:1.4});
+    for (let i=-2;i<=2;i++) p.esf(.12,i*.1,-.3+.05*(2-Math.abs(i)),.56,i%2?SO:BL,{n:12,sx:.6,sy:1.5,sz:.6,rx:1.0,rz:-i*.2});
+    for (let i=0;i<9;i++){ const a=-1.2+i*.3; p.esf(.1,Math.sin(a)*.52,-.28,Math.cos(a)*.5,SO,{n:8,sy:.7}); }
+  }));
+  // Dorsal en la espalda y en el pecho
+  const dt = lienzo(512,384,(c,w,h)=>{ c.fillStyle="#fff"; c.fillRect(0,0,w,h); c.fillStyle="#1539d6"; c.fillRect(0,0,w,82); c.fillStyle="#ff6a00"; c.fillRect(0,h-44,w,44); c.fillStyle="#fff"; c.font="700 50px 'Familjen Grotesk',Arial"; c.textAlign="center"; c.fillText("CHICKEN JO",w/2,60); c.fillStyle="#0d1440"; c.font="italic 700 218px 'Barlow Condensed','Arial Narrow',Arial"; c.fillText("21K",w/2-8,298); c.fillStyle="#999"; for (const [x,y] of [[24,104],[w-24,104],[24,h-66],[w-24,h-66]]){ c.beginPath(); c.arc(x,y,9,0,7); c.fill(); } });
+  const dm = doblar(new T.MeshStandardMaterial({map:dt,roughness:.75,side:T.DoubleSide}));
+  const dg = new T.CylinderGeometry(.585,.575,.42,18,1,true,-.5,1); const d1 = new T.Mesh(dg,dm); d1.position.set(0,.06,.035); const d2=d1.clone(); d2.rotation.y=Math.PI; d2.scale.setScalar(.99); d2.position.y=-.14; cuerpo.add(d1,d2);
+  const ala = s => { const q=new T.Group(); q.position.set(s*.5,.14,.02); q.add(P(p=>{ p.esf(.3,s*.1,-.2,.02,BL,{n:18,sx:.4,sy:1.05,sz:.85}); for (let i=0;i<3;i++) p.esf(.13,s*.12,-.42+i*.06,.14-i*.13,i%2?SO:BL,{n:12,sx:.5,sy:1.3,sz:.8}); })); cuerpo.add(q); return q; };
+  const pata = (s,col) => { const c=new T.Group(); c.position.set(s*.21,.64,.02); const m=new T.Group(); m.position.y=-.27; c.add(P(p=>{ p.esf(.15,0,-.02,0,BL,{n:14}); p.cil(.052,.28,0,-.28,0,PA,{n:10}); }),m);
+    m.add(P(p=>{ p.esf(.058,0,0,0,PA,{n:10}); p.cil(.048,.27,0,-.27,0,PA,{n:10}); p.toro(.075,.028,0,-.2,0,"#fff",{rx:Math.PI/2}); p.esf(.13,0,-.27,-.07,col,{n:18,sx:.86,sy:.72,sz:1.6}); p.caja(.21,.07,.4,0,-.385,-.07,"#fff"); p.caja(.2,.025,.39,0,-.4,-.07,"#ffcf4a"); for (const q of [-1,1]) p.caja(.012,.05,.17,q*.112,-.28,-.06,"#fff",{rx:.4}); for (let i=0;i<3;i++) p.caja(.13,.016,.022,0,-.2-i*.018,-.1-i*.05,"#fff",{rx:.5}); })); g.add(c); return {c,m}; };
+  const r = {g, cuerpo, ai:ala(-1), ad:ala(1), pi:pata(-1,AZ), pd:pata(1,NA)}; cuerpo.position.y = 1.02; g.add(cuerpo);
+  const aro = P(p=>{ for (let i=0;i<8;i++) p.toro(.82,.13,0,0,0,i%2?"#ff3b2f":"#ffffff",{arc:Math.PI/4+.02,rx:Math.PI/2,rz:0,ry:0}); }); // se rehace abajo por sectores
+  aro.geometry.dispose(); { const p=new Pieza(); for (let i=0;i<8;i++){ const t=new T.TorusGeometry(.82,.13,12,8,Math.PI/4); t.rotateZ(i*Math.PI/4); t.rotateX(Math.PI/2); const n=t.toNonIndexed(); n.deleteAttribute("uv"); p.add(n,i%2?"#ff3b2f":"#ffffff",0,0,0); } const q=p.geometria(); aro.geometry=q.g; aro.material=q.m; } aro.position.y=.95; aro.visible=false; g.add(aro); r.aro=aro;
+  return r;
+}
+// ---- Obstáculos ---- cada uno: {g,m,cajas:[{x,z0,z1,y0,y1}]}; el largo va hacia -z (adelante) desde z=0
+const NEG="#23272f", GRIS="#8b929b";
+function ruedas(p,x,zs,r,w=.34){ for (const z of zs) for (const s of [-1,1]){ p.cil(r,w,s*x,r-w/2,z,NEG,{n:16,rz:Math.PI/2}); p.cil(r*.5,w+.04,s*x,r-w/2-.02,z,"#c9cdd2",{n:10,rz:Math.PI/2}); } }
+export const TIPOS = {
+  micro(largo=13){ const p=new Pieza(), z=-largo/2, R="#d9202b", B="#f7f4ee"; p.suave(2.3,2.5,largo,0,.4,z,R,{r:.1}); p.caja(2.32,.5,largo-.5,0,.45,z,B); p.caja(2.33,.95,largo-1.2,0,1.5,z,"#25323f",{br:true}); for (let i=0,n=Math.round(largo/1.6);i<=n;i++) p.caja(2.35,.97,.14,0,1.49,-.6-i*(largo-1.2)/n,R);
+    p.caja(1.9,1.15,.08,0,1.3,.0,"#1d2934",{br:true}); p.caja(1.5,.3,.09,0,2.5,.01,"#14181d"); for (let i=0;i<9;i++) p.caja(.1,.16,.1,-.6+i*.15,2.57,.03,"#ffb51f"); p.caja(1.9,1.1,.08,0,1.3,-largo,"#1d2934",{br:true}); for (const s of [-1,1]){ p.suave(.34,.2,.1,s*.8,.72,.02,"#fff7d6",{br:true}); p.caja(.3,.24,.1,s*.85,.75,-largo-.01,"#ff5a3c"); p.caja(.1,.5,.24,s*1.3,1.7,.1,NEG); } p.caja(2.2,.16,.14,0,.36,.03,NEG);
+    p.caja(1.9,.14,largo-1.2,0,2.88,z,"#eceae4"); for (const k of [.28,.72]) p.suave(1.3,.3,1.9,0,2.95,-largo*k,"#dcdfe2"); ruedas(p,1.0,[-2.2,-largo+2.6],.46); return {...p.geometria(), cajas:[{z0:-.0,z1:largo,y0:0,y1:3.02}]}; },
+  rampa(){ const L=6.5,p=new Pieza(), a=Math.atan2(3.02,L), h=Math.hypot(3.02,L); p.caja(2.1,.16,h,0,1.43,-L/2,"#f2b632",{rx:a}); for (let i=0;i<6;i++) p.caja(1.5,.03,.32,0,1.6+(i-2.5)*.5,-L/2-(i-2.5)*1.08,"#2b2f36",{rx:a}); for (const s of [-1,1]){ p.caja(.12,.3,h,s*1.05,1.45,-L/2,"#1539d6",{rx:a}); p.caja(.14,2.4,.14,s*.95,0,-L+1,GRIS); p.caja(.14,1.2,.14,s*.95,0,-L/2-.3,GRIS); } return {...p.geometria(), rampa:L}; },
+  taxi(){ const p=new Pieza(), N="#1c1f26"; p.suave(1.86,.72,4.3,0,.32,-2.15,N,{r:.3}); p.suave(1.62,.62,2.3,0,.95,-2.3,"#ffcc1a",{r:.35}); p.caja(1.64,.4,1.9,0,1.0,-2.3,"#9fc3d6",{br:true}); p.caja(1.4,.42,2.2,0,.98,-2.3,"#7d9fb3",{br:true}); p.suave(.7,.2,.3,0,1.55,-2.2,"#fff6d2"); p.caja(1.88,.1,3.6,0,.66,-2.15,"#ffcc1a"); for (const s of [-1,1]){ p.suave(.36,.18,.1,s*.62,.62,-.0,"#fff8dc",{br:true}); p.caja(.34,.16,.08,s*.62,.66,-4.32,"#ff4b36"); } p.caja(1.8,.16,.12,0,.34,-.0,GRIS); ruedas(p,.8,[-.85,-3.4],.34,.24); return {...p.geometria(), cajas:[{z0:0,z1:4.3,y0:0,y1:1.55}]}; },
+  valla(){ const p=new Pieza(); for (const s of [-1,1]){ p.caja(.1,1.05,.1,s*.85,0,-.2,GRIS); p.caja(.14,.08,.8,s*.85,0,-.2,GRIS); } for (const y of [.35,.72]) for (let i=0;i<8;i++) p.caja(.265,.25,.09,-.93+i*.265,y,-.14,i%2?"#fff":"#f0452e"); for (const s of [-1,1]) p.esf(.12,s*.85,1.13,-.2,"#ffb21c",{n:10,br:true}); return {...p.geometria(), cajas:[{z0:0,z1:.4,y0:0,y1:1.0}]}; },
+  conos(){ const p=new Pieza(); for (const x of [-.68,0,.68]){ p.caja(.52,.06,.52,x,0,-.3,"#e9521f"); p.cil(.2,.74,x,.05,-.3,"#ff6a21",{n:14,t:.18}); p.cil(.155,.13,x,.33,-.3,"#fff",{n:14,t:.8}); } return {...p.geometria(), cajas:[{z0:0,z1:.6,y0:0,y1:.78}]}; },
+  arco(){ const p=new Pieza(); for (const s of [-1,1]){ p.cil(.11,2.9,s*1.08,0,-.2,"#2b3550",{n:10}); p.caja(.5,.14,.7,s*1.0,0,-.2,"#2b3550"); } p.suave(2.3,1.5,.24,0,1.24,-.2,"#1539d6",{r:.3}); p.caja(2.0,.16,.27,0,1.36,-.2,"#ffcc1a"); p.caja(2.0,.16,.27,0,2.46,-.2,"#ffcc1a"); for (let i=-1;i<=1;i++) for (const s of [-1,1]) p.caja(.12,.42,.28,i*.6+s*.11,1.62,-.2,"#fff",{rz:s*-.65}); return {...p.geometria(), cajas:[{z0:0,z1:.4,y0:1.18,y1:3.1}]}; },
+  carrito(){ const p=new Pieza(); p.suave(1.6,.8,1.2,0,.42,-.7,"#e2483d",{r:.12}); p.caja(1.75,.1,1.35,0,1.2,-.7,"#f3f3ef"); for (let i=0;i<8;i++) p.caja(.25,.09,1.7,-.87+i*.25,2.25,-.7,i%2?"#fff":"#ffb21c"); for (const s of [-1,1]) for (const z of [-.1,-1.3]) p.caja(.06,1,.06,s*.78,1.3,z,GRIS); for (let i=0;i<7;i++) p.cil(.17,.05,-.55+(i%4)*.36,1.3+(i>3?.06:0),-.5-(i>3?.3:0),"#e0983c",{n:12}); p.cil(.09,.32,.6,1.3,-1,"#d3202a",{n:10,t:.6}); p.cil(.09,.32,.35,1.3,-1.05,"#f5c21c",{n:10,t:.6}); p.caja(1.1,.4,.03,0,.62,-.08,"#fff3cf"); ruedas(p,.74,[-.35,-1.05],.27,.12); return {...p.geometria(), cajas:[{z0:0,z1:1.4,y0:0,y1:2.3}]}; },
+  quiltro(){ const p=new Pieza(), C="#c98a4b", O="#8a5a30"; p.esf(.3,0,.52,-.5,C,{n:16,sz:1.7}); p.esf(.24,0,.86,-.08,C,{n:16}); p.esf(.13,0,.79,.14,"#e8c79a",{n:12,sz:1.3}); p.esf(.05,0,.83,.29,NEG,{n:8}); for (const s of [-1,1]){ p.esf(.1,s*.17,1.06,-.1,O,{n:10,sy:1.6,sx:.6,rz:s*.4}); p.esf(.035,s*.1,.92,.13,NEG,{n:8}); for (const z of [-.2,-.85]) p.caja(.11,.42,.12,s*.17,0,z,z<-.5?O:C); } p.esf(.08,0,.82,-1.05,O,{n:8,sy:2.6,rx:-.5}); p.toro(.2,.035,0,.68,-.16,"#e2283d",{rx:1.2}); p.esf(.2,.08,.6,-.7,O,{n:10,sx:1.3}); return {...p.geometria(), cajas:[{z0:-.1,z1:1.1,y0:0,y1:.9}]}; }
+};
+// ---- Cosas para recoger ----
+export const PREMIOS = {
+  moneda(){ const p=new Pieza(); p.cil(.36,.1,0,-.05,0,"#ffb400",{n:28,rx:Math.PI/2,br:true}); p.toro(.34,.045,0,0,0,"#ffd84a",{br:true}); for (const s of [-1,1]){ p.esf(.13,.05,.05,s*.055,"#fff0b0",{n:12,sz:.3,sy:1.25,rz:-.6,br:true}); p.caja(.05,.2,.02,-.1,-.2,s*.06,"#fff0b0",{rz:-.6,br:true}); } return p.geometria(); },
+  salvavidas(){ const p=new Pieza(); for (let i=0;i<8;i++){ const t=new T.TorusGeometry(.42,.14,14,8,Math.PI/4); t.rotateZ(i*Math.PI/4); const n=t.toNonIndexed(); n.deleteAttribute("uv"); p.add(n,i%2?"#ff3b2f":"#ffffff",0,0,0); } return p.geometria(); },
+  iman(){ const p=new Pieza(); p.toro(.33,.13,0,.05,0,"#e2283d",{arc:Math.PI}); for (const s of [-1,1]){ p.cil(.13,.3,s*.33,-.25,0,"#e2283d",{n:14}); p.cil(.135,.2,s*.33,-.45,0,"#eef1f4",{n:14,br:true}); } return p.geometria(); },
+  completo(){ const p=new Pieza(); p.esf(.27,0,-.08,0,"#e2a455",{n:18,sx:2.0,sy:.75}); p.esf(.15,0,.09,0,"#c4432c",{n:14,sx:3.7}); for (let i=0;i<8;i++) p.esf(.085,-.4+i*.115,.17,(i%2-.5)*.14,["#8fc04a","#e2392c"][i%2],{n:8}); for (let i=0;i<11;i++) p.esf(.05,-.45+i*.09,.26,Math.sin(i*1.6)*.09,"#fff8e2",{n:8}); return p.geometria(); }
+};
