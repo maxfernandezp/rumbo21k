@@ -35,3 +35,6 @@
 @media (max-height:700px) and (orientation:portrait){.jg-ini header h2{font-size:32px}.jg-ini header p,.jg-mapa{display:none}}
 @media (orientation:landscape) and (max-height:560px){.jg-ini{flex-direction:row;max-width:900px;align-items:center}.jg-ini header{flex:1}.jg-ini .jg-caja{flex:1;max-width:400px}.jg-mapa{display:none}.jg-aviso{top:18%}}
 @media (prefers-reduced-motion:reduce){.jg-aviso{transition:opacity .2s;transform:none}.jg-carga i{animation:none}}
+.jg-mapa.hasta .jr-v{stroke:#cdd6ea}.jg-mapa.hasta .jr-h{display:block;stroke:#ff6a00;stroke-width:7;stroke-dashoffset:var(--f)}.jg-mapa.hasta svg{max-height:19vh}
+.jg-aviso.calle{font-size:31px}
+@media (max-height:700px){.jg-mapa.hasta{display:none}}
