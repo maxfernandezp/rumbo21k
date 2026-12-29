@@ -1,0 +1,20 @@
+name: Mantener avisos activos
+# GitHub apaga los horarios si el repositorio pasa 60 días sin cambios: esto deja una marca dos veces al mes.
+on:
+  schedule:
+    - cron: "23 11 1,15 * *"
+      timezone: "America/Santiago"
+permissions:
+  contents: write
+jobs:
+  marca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          date -u +%F > .github/ultima-marca.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/ultima-marca.txt
+          git diff --cached --quiet || { git commit -m "Marca para mantener los avisos activos"; git push; }

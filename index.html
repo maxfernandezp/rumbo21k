@@ -677,6 +677,23 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
   </div>
 </div>
 
+<!-- Avisos de entrenamiento -->
+<div class="sheet" id="avisos" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="avTit">
+    <h3 id="avTit">Avisos para correr</h3>
+    <p class="sub" id="avSub"></p>
+    <button class="big alt" id="avOn">Activar avisos</button>
+    <div id="avCod" hidden>
+      <button class="big alt" id="avMandar">Mandar código a Max</button>
+      <button class="big ghost" id="avCopiar">Copiar código</button>
+      <p class="note">Mándalo solo a Max: el código incluye tu clave de Intervals.icu.</p>
+    </div>
+    <p class="msg" id="avMsg" role="status"></p>
+    <button class="big ghost" id="avOff" hidden>Desactivar avisos</button>
+    <button class="big ghost" id="avNo">Cerrar</button>
+  </div>
+</div>
+
 <div class="sheet" id="ver" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="veT">
     <h3 id="veT"></h3>
@@ -1119,6 +1136,70 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 window.addEventListener("online", () => sincronizar(false));
 }
 
+// ====== 3c. AVISOS: hasta 3 al día si hay entrenamiento y todavía no corre. Los manda GitHub (ver .github/workflows/avisos.yml) ======
+const KEY_AV = "rumbo21k-avisos";
+let AV = {}; try { AV = JSON.parse(localStorage.getItem(KEY_AV)) || {}; } catch(e) {}
+const guardarAV = () => { try { localStorage.setItem(KEY_AV, JSON.stringify(AV)); } catch(e) {} };
+const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const deB64u = t => Uint8Array.from(atob(t.replace(/-/g,"+").replace(/_/g,"/")), c => c.charCodeAt(0));
+const puedeAvisar = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const avListo = () => !!(AV.sub && AV.icu === ICU.key && puedeAvisar() && Notification.permission === "granted");
+const ICO_CAMPANA = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3.5h16L18 13V9a6 6 0 0 0-6-6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9.8 19.5a2.4 2.4 0 0 0 4.4 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+function franjaAvisos(){
+  if (PRUEBA) return "";
+  return avListo() ? `<button class="rstrip" data-avisos>${ICO_CAMPANA}<span><b>Avisos activados</b> · los días con entrenamiento</span></button>`
+    : `<button class="rstrip off" data-avisos>${ICO_CAMPANA}<span><b>${AV.sub ? "Vuelve a activar tus avisos" : "Activa los avisos"}</b> y Chicken Jo te recuerda cuando te falte correr.</span></button>`;
+}
+// Par de claves propio del teléfono (se crea una vez): con él se firman los avisos
+async function clavesAV(){
+  if (AV.pub && AV.priv) return;
+  const k = await crypto.subtle.generateKey({name:"ECDSA", namedCurve:"P-256"}, true, ["sign","verify"]);
+  AV.pub = b64u(await crypto.subtle.exportKey("raw", k.publicKey)); AV.priv = (await crypto.subtle.exportKey("jwk", k.privateKey)).d; guardarAV();
+}
+const codigoAV = () => "JO21-" + b64u(new TextEncoder().encode(JSON.stringify({v:1, sub:AV.sub, pub:AV.pub, priv:AV.priv, icu:AV.icu})));
+let regSW = null;
+async function abrirAvisos(){
+  const on = avListo(), sinApp = !puedeAvisar(), sinReloj = !ICU.key;
+  $("avSub").textContent = on ? "Falta un solo paso si no lo has hecho: mándale el código a Max para que los deje funcionando."
+    : sinApp ? "Para recibir avisos, abre la app desde el ícono de tu pantalla de inicio (no desde Safari) y con iOS 16.4 o más nuevo."
+    : sinReloj ? "Primero conecta tu Garmin en la app: así Chicken Jo sabe si ya corriste y no te molesta de más."
+    : "Los días con entrenamiento, Chicken Jo te avisa cerca de las 8:30, 13:30 y 19:00. Apenas corres y tu Garmin sincroniza, deja de avisarte.";
+  $("avOn").hidden = on || sinApp || sinReloj; $("avCod").hidden = !on; $("avOff").hidden = !on; $("avMsg").textContent = "";
+  $("avisos").hidden = false;
+  if (sinApp || sinReloj || on) return;
+  // Se prepara antes de apretar el botón, porque el iPhone exige que el permiso se pida justo al tocarlo
+  $("avOn").disabled = true;
+  try { await clavesAV(); await navigator.serviceWorker.register("./sw.js"); regSW = await navigator.serviceWorker.ready; $("avOn").disabled = false; }
+  catch(e) { $("avMsg").textContent = "No se pudieron preparar los avisos. Revisa tu internet y abre esta pantalla de nuevo."; }
+}
+function iniciarAvisos(){
+  $("avOn").addEventListener("click", async () => {
+    $("avOn").disabled = true; $("avMsg").textContent = "Activando…";
+    try {
+      const p = await Notification.requestPermission();
+      if (p !== "granted") { $("avMsg").textContent = "El permiso quedó apagado. Actívalo en Ajustes → Notificaciones → Rumbo 21K y vuelve a intentar."; return; }
+      let sub = await regSW.pushManager.getSubscription();
+      if (sub) await sub.unsubscribe();
+      sub = await regSW.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:deB64u(AV.pub)});
+      AV.sub = sub.toJSON(); AV.icu = ICU.key; guardarAV(); pintar(); await abrirAvisos();
+      $("avMsg").textContent = "¡Listo! Ahora mándale el código a Max.";
+    } catch(e) { $("avMsg").textContent = "No se pudieron activar. Revisa tu internet e intenta de nuevo."; }
+    finally { $("avOn").disabled = false; }
+  });
+  const copiar = async () => { try { await navigator.clipboard.writeText(codigoAV()); $("avMsg").textContent = "Código copiado. Pégaselo a Max por WhatsApp."; } catch(e) { $("avMsg").textContent = "No se pudo copiar. Prueba con “Mandar código a Max”."; } };
+  $("avCopiar").addEventListener("click", copiar);
+  $("avMandar").addEventListener("click", async () => { if (!navigator.share) return copiar(); try { await navigator.share({text:codigoAV()}); } catch(e) { if (e.name !== "AbortError") copiar(); } });
+  $("avOff").addEventListener("click", async () => {
+    try { const r = await navigator.serviceWorker.getRegistration(), q = r && await r.pushManager.getSubscription(); if (q) await q.unsubscribe(); }
+    catch(e) { $("avMsg").textContent = "No se pudieron desactivar. Intenta de nuevo."; return; }
+    AV = {}; guardarAV(); $("avisos").hidden = true; pintar();
+  });
+  $("avNo").addEventListener("click", () => { $("avisos").hidden = true; });
+  document.addEventListener("click", e => { if (e.target.closest("[data-avisos]")) abrirAvisos(); });
+  // Si el iPhone botó la suscripción, la app pide activarlos de nuevo
+  if (AV.sub && puedeAvisar()) navigator.serviceWorker.getRegistration().then(r => r ? r.pushManager.getSubscription() : null).then(q => { if (!q || q.endpoint !== AV.sub.endpoint) { AV.icu = ""; guardarAV(); pintar(); } }).catch(() => {});
+}
+
 // ====== 4. PANTALLAS ======
 function boton(s){
   if (reg[s.id]) return `<button class="act ok" data-ver="${s.id}" aria-label="Ver fotos"><img src="${urlDe(s.id,"b")}" alt=""></button>`;
@@ -1156,7 +1237,7 @@ function vistaLibre(){
         ${lineaReloj(k)}
         <button class="big" id="btnLibre">Subir mi trote libre</button>
       </div>`;
-  html += franjaReloj();
+  html += franjaReloj() + franjaAvisos();
   const prox = TODAS[0];
   html += `<p class="next">Primera sesión del plan: <b>${fmt(prox.f,{weekday:"long",day:"numeric",month:"short"})}</b> · ${prox.tipo}, ${fmtKm(prox.km)} km</p>`;
   return html;
@@ -1192,7 +1273,7 @@ function vistaHoy(){
       <p class="desc">El descanso también es entrenamiento. Camina, elonga, duerme bien.</p>
     </div>`;
   }
-  html = avisosReloj() + html + franjaReloj();
+  html = avisosReloj() + html + franjaReloj() + franjaAvisos();
   if (pend.length) html += `<p class="next">Te falta subir: ${pend.map(x => `<b>${x.tipo} del ${fmt(x.f,{weekday:"long"})}</b>`).join(", ")}. Lo puedes hacer en Semana.</p>`;
   if (prox && !(s && prox === s)) html += `<p class="next">Próxima: <b>${fmt(prox.f,{weekday:"long",day:"numeric",month:"short"})}</b> · ${prox.tipo}, ${fmtKm(prox.km)} km</p>`;
   return html;
@@ -1715,8 +1796,8 @@ $("veDel").addEventListener("click", async () => {
   soltarUrls(verId); delete reg[verId];
   $("ver").hidden = true; pintar();
 });
-["subir","ver","info","reloj"].forEach(x => $(x).addEventListener("click", e => { if (e.target.id === x) $(x).hidden = true; }));
-document.addEventListener("keydown", e => { if (e.key === "Escape") { $("reloj").hidden = true; $("subir").hidden = true; $("ver").hidden = true; $("info").hidden = true; if (!$("fiesta").hidden) $("fiOk").click(); if (!$("rescate").hidden) $("reOk").click(); }
+["subir","ver","info","reloj","avisos"].forEach(x => $(x).addEventListener("click", e => { if (e.target.id === x) $(x).hidden = true; }));
+document.addEventListener("keydown", e => { if (e.key === "Escape") { $("reloj").hidden = true; $("avisos").hidden = true; $("subir").hidden = true; $("ver").hidden = true; $("info").hidden = true; if (!$("fiesta").hidden) $("fiOk").click(); if (!$("rescate").hidden) $("reOk").click(); }
   if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".row[data-info]")) { e.preventDefault(); abrirInfo(e.target.dataset.info); } });
 
 document.addEventListener("click", e => {
@@ -1788,6 +1869,7 @@ window.__polloCelebra = (balde, logros) => {
 
 // ====== 9. ARRANQUE: cargar fotos guardadas y pintar ======
 iniciarReloj();
+iniciarAvisos();
 avisar();
 pintar();
 mostrar(location.hash.slice(1));

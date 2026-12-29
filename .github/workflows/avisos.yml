@@ -1,0 +1,53 @@
+name: Avisos para Jo
+# Hasta 3 avisos los días con entrenamiento (8:30, 13:30 y 19:00), solo si todavía no corre.
+# GitHub puede atrasar sus horarios, por eso revisa cada media hora y marca cada turno como resuelto para no repetirlo.
+on:
+  schedule:
+    - cron: "7,37 8-21 * * *"
+      timezone: "America/Santiago"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: avisos
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ACTIVO: ${{ secrets.AVISOS_JO != '' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Ver qué turno toca
+        id: turno
+        if: github.event_name == 'schedule' && env.ACTIVO == 'true'
+        run: node .github/avisos/avisos.mjs turno >> "$GITHUB_OUTPUT"
+      - name: Ver si ese turno ya está resuelto
+        id: hecho
+        if: steps.turno.outputs.clave != ''
+        uses: actions/cache/restore@v6
+        with:
+          path: turno-resuelto
+          key: aviso-${{ steps.turno.outputs.clave }}
+      - name: Instalar
+        if: env.ACTIVO == 'true' && (github.event_name == 'workflow_dispatch' || (steps.turno.outputs.clave != '' && steps.hecho.outputs.cache-hit != 'true'))
+        run: npm ci --ignore-scripts --prefix .github/avisos
+      - name: Aviso de prueba
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          AVISOS_JO: ${{ secrets.AVISOS_JO }}
+        run: node .github/avisos/avisos.mjs prueba
+      - name: Avisar si falta correr
+        if: steps.turno.outputs.clave != '' && steps.hecho.outputs.cache-hit != 'true'
+        env:
+          AVISOS_JO: ${{ secrets.AVISOS_JO }}
+          CLAVE: ${{ steps.turno.outputs.clave }}
+        run: node .github/avisos/avisos.mjs avisar "$CLAVE"
+      - name: Marcar el turno como resuelto
+        if: always() && hashFiles('turno-resuelto') != '' && steps.turno.outputs.clave != '' && steps.hecho.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: turno-resuelto
+          key: aviso-${{ steps.turno.outputs.clave }}
