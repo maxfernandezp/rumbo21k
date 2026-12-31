@@ -207,7 +207,37 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
 .pollo .p-ala{transform-box:fill-box;transform-origin:80% 20%}
 .pollo .p-pata{transform-box:fill-box;transform-origin:50% 0%}
 .pollo .p-ojo{transform-box:fill-box;transform-origin:50% 50%}
-.pollo .p-dormido{display:none}
+.pollo .p-dormido,.pollo .p-triste{display:none}
+.pollo.triste .p-triste{display:inline}
+.pollo.triste .p-cuerpo{transform:rotate(5deg) translateY(3px)}
+/* Chicken Jo decepcionado y candado */
+.animo{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:14px;margin:12px 0}
+#pausa .chip{text-transform:none}
+.animo svg.cjt{width:92px;height:auto;overflow:visible}
+.animo b{display:block;font-size:17px;line-height:1.25;margin-bottom:4px}
+.animo p{margin:0;font-size:15px;line-height:1.4;color:var(--soft)}
+.animo p strong{color:var(--ink);font-weight:600}
+.animo .pie{grid-column:1/-1;display:grid;gap:2px}
+.animo .big{margin:0;min-height:46px;font-size:16px}
+.lk{border:0;background:none;color:var(--azul);font:inherit;font-size:14.5px;min-height:44px;text-decoration:underline;text-underline-offset:3px;padding:0 4px;cursor:pointer}
+.candado{position:fixed;inset:0;z-index:9;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top,0px) + 20px) 18px calc(env(safe-area-inset-bottom,0px) + 20px)}
+.candado .int{min-height:100%;max-width:440px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.candado svg.cjt{width:min(230px,56vw);height:auto;overflow:visible;margin:0 auto 10px}
+.candado h2{font-size:34px;line-height:1.05;margin:0 0 8px;text-wrap:balance}
+.candado p{margin:0 0 12px;font-size:16.5px;line-height:1.45;color:var(--soft)}
+.candado ul{list-style:none;margin:0 0 14px;padding:0;background:var(--card);border-radius:14px;text-align:left}
+.candado li{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;font-size:15.5px}
+.candado li+li{border-top:1px solid var(--line)}
+.candado li span{color:var(--soft)}
+.candado .big{margin:0 0 6px}
+@media (prefers-reduced-motion:no-preference){
+  .cjt .t-cuerpo{animation:suspiro 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+  .cjt .t-pie{animation:golpecito .7s ease-in-out infinite;transform-box:fill-box;transform-origin:10% 100%}
+  .cjt .t-gota,.pollo .p-lagrima{animation:lagrima 3s ease-in infinite}
+  @keyframes suspiro{0%,60%,100%{transform:none}30%{transform:scale(1.03,1.03)}45%{transform:scale(1,.97)}}
+  @keyframes golpecito{0%,55%,100%{transform:none}28%{transform:rotate(-16deg)}}
+  @keyframes lagrima{0%,35%{opacity:0;transform:none}45%{opacity:1}90%{opacity:1;transform:translateY(13px)}100%{opacity:0;transform:translateY(15px)}}
+}
 .pollo.duerme .p-ojo{display:none}
 .pollo.duerme .p-dormido{display:inline}
 .globo{position:absolute;left:4%;bottom:84px;max-width:min(56%,240px);background:#fff;color:#0d1440;border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.3;font-weight:500;box-shadow:0 4px 14px rgba(0,20,120,.15);z-index:3;transition:opacity 200ms var(--ease),transform 200ms var(--ease)}
@@ -472,6 +502,7 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
         <rect x="18" y="22" width="44" height="7" rx="3.5" fill="#ff6a00"/><rect x="18" y="22" width="44" height="2.5" rx="1.2" fill="#ffba00"/>
         <g class="p-ojo"><circle cx="32" cy="35" r="3.6" fill="#0d1440"/><circle cx="33.2" cy="33.8" r="1.1" fill="#fff"/></g>
         <g class="p-ojo"><circle cx="49" cy="35" r="3.6" fill="#0d1440"/><circle cx="50.2" cy="33.8" r="1.1" fill="#fff"/></g>
+        <g class="p-triste"><path d="M26 31.5 l9 -3 M55 31.5 l-9 -3" stroke="#0d1440" stroke-width="2.2" stroke-linecap="round"/><path class="p-lagrima" d="M54 39 q-3.4 5 0 7 q3.4 -2 0 -7z" fill="#5cb8f0"/></g>
         <g class="p-dormido"><path d="M28 35 q4 3 8 0 M45 35 q4 3 8 0" stroke="#0d1440" stroke-width="2" fill="none" stroke-linecap="round"/></g>
         <g class="solo-brasil"><path d="M25 31 h15 l-1 6 q-1 3-6 3 q-6 0-7-3z M42 31 h15 l-1 6 q-1 3-6 3 q-6 0-7-3z" fill="#0d1440"/><path d="M40 32 h2" stroke="#0d1440" stroke-width="2"/><path d="M28 33 l4 -1.5 M45 33 l4 -1.5" stroke="#13b6a6" stroke-width="1.6" stroke-linecap="round"/></g>
         <circle cx="26" cy="42" r="3.5" fill="#ff9c9c" opacity=".55"/><circle cx="55" cy="42" r="3.5" fill="#ff9c9c" opacity=".55"/>
@@ -674,6 +705,19 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
     <button class="big ghost" id="rlDes" hidden>Desconectar reloj</button>
     <button class="big ghost" id="rlNo">Cerrar</button>
     <p class="note">Tu clave queda guardada solo en este teléfono.</p>
+  </div>
+</div>
+
+<!-- App bloqueada: 2 faltas en una semana -->
+<div class="candado" id="candado" role="region" aria-labelledby="caT" hidden><div class="int" id="caInt"></div></div>
+<!-- Pausa por enfermedad o lesión -->
+<div class="sheet" id="pausa" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="paT">
+    <h3 id="paT">Primero te cuidas</h3>
+    <p class="sub">Con dolor, fiebre o una lesión no se corre. La app se desbloquea y estos días no cuentan como faltas. ¿Cuánto descanso necesitas?</p>
+    <div class="chips"><button class="chip" data-pausa="3">3 días</button><button class="chip" data-pausa="7">1 semana</button><button class="chip" data-pausa="14">2 semanas</button></div>
+    <p class="note">Si el dolor sigue o empeora, consulta a un médico o kinesiólogo antes de volver a correr.</p>
+    <button class="big ghost" id="paNo">Volver</button>
   </div>
 </div>
 
@@ -1043,7 +1087,7 @@ function comentario(s, a){
     if (a.ritmo <= rg[1] + 15) return `¡Clavado en el ritmo! ${mmss(a.ritmo)}/km, justo lo que tocaba. Así se entrena.`;
     return "Tranquila y constante. Hoy sumaste kilómetros y eso es lo que cuenta.";
   }
-  if (s.libre) return `¡${fmtKm(a.km)} km a ${mmss(a.ritmo)}/km! ${BRASIL ? "Obrigado, Jo: así se llega con piernas al plan." : "Así se llega con piernas al plan."}`;
+  if (s.libre) return `¡${fmtKm(a.km)} km a ${mmss(a.ritmo)}/km! ${BRASIL ? "Obrigado, Jo: así se llega con piernas al plan." : s.f < PRIMERA ? "Así se llega con piernas al plan." : "Cada trote cuenta, Jo."}`;
   return `¡${fmtKm(a.km)} km a ${mmss(a.ritmo)}/km! Un entrenamiento más en el bolsillo.`;
 }
 const CJ_MINI = `<svg viewBox="0 0 46 50" aria-hidden="true"><path d="M19 40 v6 M27 40 v6" stroke="#f2a400" stroke-width="2.4" stroke-linecap="round"/><path d="M13 49 q0-3 4-3 h3 q2 0 2 2 v1z" fill="#001fbd"/><path d="M24 49 q0-3 4-3 h3 q2 0 2 2 v1z" fill="#ff6a00"/>
@@ -1200,6 +1244,84 @@ function iniciarAvisos(){
   if (AV.sub && puedeAvisar()) navigator.serviceWorker.getRegistration().then(r => r ? r.pushManager.getSubscription() : null).then(q => { if (!q || q.endpoint !== AV.sub.endpoint) { AV.icu = ""; guardarAV(); pintar(); } }).catch(() => {});
 }
 
+// ====== 3d. COMPROMISO: Chicken Jo se decepciona con una falta; con 2 en la misma semana la app se bloquea hasta que Jo trote ======
+const REGLA = new Date(2027,0,4), MAX_FALTAS = 2;       // el bloqueo cuenta desde la semana del lunes 4 de enero
+const KEY_PAUSA = "rumbo21k-pausas"; let PAUSAS = []; try { PAUSAS = JSON.parse(localStorage.getItem(KEY_PAUSA)) || []; } catch(e) {}
+let fotosListas = false, estabaBloqueada = false;        // sin las fotos cargadas no se juzga nada
+const enPausa = d => PAUSAS.find(q => iso(d) >= q.desde && iso(d) <= q.hasta);
+const otroDia = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+// Falta = entrenamiento de un día que ya pasó, sin fotos ni carrera en el reloj. Moverlo con un lifesaver le cambia la fecha, así que no cuenta.
+const faltas = w => delaSemana(w).filter(s => s.f < hoy && !reg[s.id] && !actDe(s.id) && !enPausa(s.f)).sort((a,b) => a.f - b.f);
+function trotoDesde(d){
+  const i = iso(d);
+  return Object.values(ICU.acts).some(a => a.fecha >= i && a.km >= 1) || Object.entries(reg).some(([k,r]) => r.libre ? r.fecha >= i && r.km >= 1 : iso(new Date(r.ts)) >= i);
+}
+function bloqueo(){
+  if (!fotosListas || !persistente || PRUEBA || hoy > CARRERA || enPausa(hoy)) return null;
+  for (let w = semActual; w >= 0 && fecha(w,0) >= REGLA; w--) {
+    const f = faltas(w); if (f.length < MAX_FALTAS) continue;
+    const desde = otroDia(f[MAX_FALTAS-1].f, 1);
+    if (!trotoDesde(desde) && !PAUSAS.some(q => q.hasta >= iso(desde))) return {f, w};
+  }
+  return null;
+}
+const nombreDia = s => fmt(s.f, {weekday:"long"});
+const POLLO_TRISTE = candado => `<svg class="cjt" viewBox="0 0 ${candado ? 150 : 104} 118" aria-hidden="true"><ellipse cx="50" cy="112" rx="32" ry="4" fill="#000" opacity=".14"/>
+  <path d="M41 82 L40 98" stroke="#f2a400" stroke-width="4.5" stroke-linecap="round"/><path d="M26 101 q1-9 11-9 h8 q6 0 7 6 v4 q0 4-4 4 h-20 q-4 0-2-5z" fill="#001fbd"/><path d="M25 106 h28" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>
+  <g class="t-pie"><path d="M59 82 L60 98" stroke="#f2a400" stroke-width="4.5" stroke-linecap="round"/><path d="M56 101 q0-9 9-9 h6 q9 1 11 9 q1 5-3 5 h-20 q-4 0-3-5z" fill="#ff6a00"/><path d="M56 106 h26" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></g>
+  <g class="t-cuerpo"><path d="M17 58 q-11-1-12-13 q8 3 15 1" fill="#fff" stroke="#e7dcc8" stroke-width="1.8"/><ellipse cx="50" cy="58" rx="33" ry="29" fill="#fff" stroke="#e7dcc8" stroke-width="1.8"/>
+    <path d="M38 30 q-9 0-11 8 q-5-10 4-15 q1-8 11-6 q7-6 13 1 q8 1 7 8 q-3 5-10 5z" fill="#ff4f12"/><rect x="22" y="29" width="56" height="8.5" rx="4.2" fill="#ff6a00"/><rect x="22" y="29" width="56" height="3" rx="1.5" fill="#ffba00"/>
+    <circle cx="38" cy="50" r="6.4" fill="#fff" stroke="#0d1440" stroke-width="1.4"/><circle cx="62" cy="50" r="6.4" fill="#fff" stroke="#0d1440" stroke-width="1.4"/><circle cx="38.6" cy="52.6" r="3.5" fill="#0d1440"/><circle cx="62.6" cy="52.6" r="3.5" fill="#0d1440"/>
+    <path d="M31 47.5 h14 M55 47.5 h14" stroke="#e7dcc8" stroke-width="5"/><path d="M29 44.5 L45 40 M71 44.5 L55 40" stroke="#0d1440" stroke-width="3" stroke-linecap="round"/>
+    <path class="t-gota" d="M70 56 q-4.4 7 0 9.5 q4.4 -2.500 0 -9.500z" fill="#5cb8f0"/><path d="M44 59.500 l6 -2.500 l6 2.500 l-6 5z" fill="#ffba00" stroke="#f2a400" stroke-linejoin="round"/><path d="M44 70 q6 -5 12 0" stroke="#c97b00" stroke-width="2.200" fill="none" stroke-linecap="round"/>
+    <path d="M20 66 q-2 14 14 15 q14 1 22-5 q-3-6-10-4 q-12 2-26-6z" fill="#fff" stroke="#e7dcc8" stroke-width="1.8"/><path d="M80 66 q2 14-14 16 q-14 1-21-5 q4-6 11-4 q11 2 24-7z" fill="#fff" stroke="#e7dcc8" stroke-width="1.8"/></g>
+  ${candado ? `<g transform="translate(97 58)"><path d="M10 22 v-9 a12 12 0 0 1 24 0 v9" fill="none" stroke="#9aa6c4" stroke-width="6.500"/><rect x="0" y="20" width="44" height="33" rx="8" fill="#ffba00"/><rect x="0" y="20" width="44" height="9" rx="4.500" fill="#ffd257"/><circle cx="22" cy="37" r="4.600" fill="#0d1440"/><rect x="20" y="38" width="4" height="9" rx="2" fill="#0d1440"/></g>` : ""}</svg>`;
+const MSJ_FALTA = [d => `Te esperé el ${d} con las zapatillas puestas.`, d => `El ${d} elongué solo, Jo.`, d => `El ${d} me quedé mirando la puerta.`];
+// Tarjeta de Hoy: pausa, decepción o anuncio de la regla
+function vistaAnimo(){
+  if (hoy > CARRERA || hoy < PRIMERA || !fotosListas) return "";
+  const q = enPausa(hoy);
+  if (q) return `<div class="rq"><p><b>Estás en pausa hasta el ${fmt(deIso(q.hasta),{weekday:"long",day:"numeric",month:"long"})}.</b> Descansa y mejórate: no cuenta como falta. Cuando vuelvas, parte con algo corto y suave.</p><button class="big alt" data-finpausa>Ya estoy bien</button></div>`;
+  const f = faltas(semActual), regla = fecha(semActual,0) >= REGLA;
+  const anuncio = hoy < REGLA ? `<div class="rq"><p><b>Regla nueva desde el lunes 4 de enero.</b> Si faltas a ${MAX_FALTAS} entrenamientos en la misma semana, la app se bloquea hasta que salgas a trotar. Los que muevas con un lifesaver no cuentan, y si estás enferma o con dolor puedes ponerla en pausa.</p></div>` : "";
+  if (f.length) {
+    const u = f[f.length-1], mov = f.find(s => puedeMover(s) && quedanLS() > 0 && diasLibres(s).length), hizoHoy = trotoDesde(hoy);
+    return `<div class="animo">${POLLO_TRISTE(false)}<div><b>${MSJ_FALTA[u.f.getDate() % MSJ_FALTA.length](nombreDia(u))}</b>
+      <p>${hizoHoy ? "Pero hoy saliste, y eso es lo que importa." : regla && f.length < MAX_FALTAS ? `Llevas <strong>1 falta esta semana</strong>. Con otra, la app se bloquea hasta que trotes.` : "Todavía puedes dar vuelta la semana. Vamos por el próximo."}</p></div>
+      <div class="pie">${mov ? `<button class="big alt" data-info="${mov.id}">Usar un lifesaver</button>` : ""}<button class="lk" data-abrepausa>Estoy enferma o con dolor</button></div></div>${anuncio}`;
+  }
+  return anuncio;
+}
+function pintarCandado(){
+  const b = bloqueo(), c = $("candado"), s = TODAS.find(x => mismoDia(x.f, hoy) && !reg[x.id]);
+  c.hidden = !b;
+  [...document.body.children].forEach(e => { if (e !== c && !e.matches(".sheet,.fiesta,script,[role=dialog]") && !e.querySelector(".sheet,.fiesta,.candado")) e.inert = !!b; });
+  document.body.style.overflow = b ? "hidden" : "";
+  if (b) $("caInt").innerHTML = `${POLLO_TRISTE(true)}<h2 id="caT">Chicken Jo cerró la app</h2>
+    <p>${b.w === semActual ? "Esta semana" : "La semana pasada"} faltaste a ${b.f.length} entrenamientos. Sal a trotar, aunque sea 1 km, y se abre de nuevo.</p>
+    <ul>${b.f.map(x => `<li>${x.tipo} · ${fmtKm(x.km)} km<span>${fmt(x.f,{weekday:"short",day:"numeric"})}</span></li>`).join("")}</ul>
+    <button class="big alt" ${s ? `data-subir="${s.id}"` : "data-libre-f=\"" + iso(hoy) + "\""}>${s ? "Subir el entrenamiento de hoy" : "Ya troté: subir mi trote"}</button>
+    ${ICU.key ? `<button class="big ghost" data-buscareloj>${sincronizando ? "Buscando…" : "Buscar mi trote en el reloj"}</button>` : ""}
+    <button class="lk" data-abrepausa>Estoy enferma, lesionada o con dolor</button>${errReloj ? `<p class="msg">${errReloj}</p>` : ""}`;
+  else if (estabaBloqueada && !enPausa(hoy)) setTimeout(() => { hacer("salta", 600); decir("¡Volviste, Jo! Sabía que podía contar contigo.", 8000); }, 600);
+  estabaBloqueada = !!b;
+  pollo.classList.toggle("triste", !b && fotosListas && hoy >= PRIMERA && !enPausa(hoy) && !trotoDesde(hoy) && faltas(semActual).length > 0);
+}
+function guardarPausas(){
+  try { localStorage.setItem(KEY_PAUSA, JSON.stringify(PAUSAS)); } catch(e) {}
+  const q = enPausa(hoy); if ("caches" in window) caches.open("rumbo21k-estado").then(c => c.put("pausa", new Response(q ? q.hasta : ""))).catch(() => {});   // para que los avisos también descansen
+}
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-abrepausa]")) { $("pausa").hidden = false; return; }
+  if (e.target.closest("#paNo") || e.target.id === "pausa") { $("pausa").hidden = true; return; }
+  const p = e.target.closest("[data-pausa]");
+  if (p) { PAUSAS.push({desde:iso(hoy), hasta:iso(otroDia(hoy, +p.dataset.pausa - 1))}); guardarPausas(); $("pausa").hidden = true; pintar(); decir("Tranquila, Jo. Descansa, yo te cuido el puesto.", 7000); return; }
+  if (e.target.closest("[data-finpausa]")) { const q = enPausa(hoy); if (q) q.hasta = iso(otroDia(hoy,-1)); PAUSAS = PAUSAS.filter(x => x.hasta >= x.desde); guardarPausas(); pintar(); decir("¡Qué bueno verte de vuelta! Partamos suave.", 7000); return; }
+  if (e.target.closest("[data-buscareloj]")) sincronizar(true).then(() => { if (bloqueo() && !errReloj) errReloj = "Todavía no aparece un trote. Sincroniza el reloj con Garmin Connect y prueba en un minuto."; pintarCandado(); });
+});
+// Si la app quedó abierta de un día para otro, se recarga para no usar la fecha de ayer
+document.addEventListener("visibilitychange", () => { if (!PRUEBA && document.visibilityState === "visible" && iso(new Date()) !== iso(hoy) && ![...document.querySelectorAll(".sheet")].some(x => !x.hidden) && !document.querySelector(".jg")) location.reload(); });
+
 // ====== 4. PANTALLAS ======
 function boton(s){
   if (reg[s.id]) return `<button class="act ok" data-ver="${s.id}" aria-label="Ver fotos"><img src="${urlDe(s.id,"b")}" alt=""></button>`;
@@ -1273,7 +1395,7 @@ function vistaHoy(){
       <p class="desc">El descanso también es entrenamiento. Camina, elonga, duerme bien.</p>
     </div>`;
   }
-  html = avisosReloj() + html + franjaReloj() + franjaAvisos();
+  html = vistaAnimo() + avisosReloj() + html + franjaReloj() + franjaAvisos();
   if (pend.length) html += `<p class="next">Te falta subir: ${pend.map(x => `<b>${x.tipo} del ${fmt(x.f,{weekday:"long"})}</b>`).join(", ")}. Lo puedes hacer en Semana.</p>`;
   if (prox && !(s && prox === s)) html += `<p class="next">Próxima: <b>${fmt(prox.f,{weekday:"long",day:"numeric",month:"short"})}</b> · ${prox.tipo}, ${fmtKm(prox.km)} km</p>`;
   return html;
@@ -1548,6 +1670,7 @@ function pintar(){
   document.getElementById("v-juego").innerHTML = vistaJuego();
   if (abiertas.length) document.querySelectorAll("#v-plan details").forEach((d,i) => d.open = abiertas[i]);
   dibujar();
+  pintarCandado();
 }
 function mostrar(v){
   if (!VISTAS.includes(v)) v = "hoy";
@@ -1739,7 +1862,7 @@ $("inGo").addEventListener("click", () => {
 function felicitacion(s){
   const d = s.desc;
   if (s.libre) { const rt = reg[s.id] && reg[s.id].ritmo ? ` a ${reg[s.id].ritmo}/km` : "";
-    return BRASIL ? `¡${fmtKm(s.km)} km libres${rt}! Obrigado, Jo: llegas al plan con piernas.` : `¡${fmtKm(s.km)} km libres${rt}! Así se llega al plan con piernas.`; }
+    return BRASIL ? `¡${fmtKm(s.km)} km libres${rt}! Obrigado, Jo: llegas al plan con piernas.` : `¡${fmtKm(s.km)} km libres${rt}! ${s.f < PRIMERA ? "Así se llega al plan con piernas." : "Cada trote cuenta, Jo."}`; }
   if (/¡Carrera!/.test(d)) return "¡Medio maratonista! 21,1 km por Santiago. Lo lograste.";
   if (/Test de 10K/.test(d)) return "¡Test listo! Con este tiempo ajustamos los ritmos que vienen.";
   if (s.tipo === "Largo") return `¡${fmtKm(s.km)} km en las piernas! Cada largo te acerca a los 21.`;
@@ -1796,8 +1919,8 @@ $("veDel").addEventListener("click", async () => {
   soltarUrls(verId); delete reg[verId];
   $("ver").hidden = true; pintar();
 });
-["subir","ver","info","reloj","avisos"].forEach(x => $(x).addEventListener("click", e => { if (e.target.id === x) $(x).hidden = true; }));
-document.addEventListener("keydown", e => { if (e.key === "Escape") { $("reloj").hidden = true; $("avisos").hidden = true; $("subir").hidden = true; $("ver").hidden = true; $("info").hidden = true; if (!$("fiesta").hidden) $("fiOk").click(); if (!$("rescate").hidden) $("reOk").click(); }
+["subir","ver","info","reloj","avisos","pausa"].forEach(x => $(x).addEventListener("click", e => { if (e.target.id === x) $(x).hidden = true; }));
+document.addEventListener("keydown", e => { if (e.key === "Escape") { $("reloj").hidden = true; $("avisos").hidden = true; $("pausa").hidden = true; $("subir").hidden = true; $("ver").hidden = true; $("info").hidden = true; if (!$("fiesta").hidden) $("fiOk").click(); if (!$("rescate").hidden) $("reOk").click(); }
   if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".row[data-info]")) { e.preventDefault(); abrirInfo(e.target.dataset.info); } });
 
 document.addEventListener("click", e => {
@@ -1834,7 +1957,9 @@ function saludoDelDia(){
     if (PRIMERA - hoy === DIA) return "¡Hola, Jo! Mañana parte el plan. ¡A dormir temprano!";
     return BRASIL ? "Bom dia, Jo! Tudo bem? Hoy hay trote libre en la praia." : `¡Hola, Jo! Hoy hay trote libre. El plan parte el ${diaTxt(PRIMERA)}.`;
   }
+  if (enPausa(hoy)) { pollo.classList.add("duerme"); return "Shh… Jo está descansando para volver mejor."; }
   if (s && reg[s.id]) return "¡Hoy ya cumpliste! Descansa esas patas.";
+  if (pollo.classList.contains("triste")) return s ? `Hoy toca ${s.tipo.toLowerCase()}: ${fmtKm(s.km)} km. ¿Esta vez sí, Jo?` : (() => { const q = TODAS.find(x => x.f > hoy); return `Te eché de menos, Jo. ${q ? `¿Salimos ${mismoDia(q.f, otroDia(hoy,1)) ? "mañana" : "el " + nombreDia(q)}?` : ""}`; })();
   if (s) return `¡Hola, Jo! Hoy toca ${s.tipo.toLowerCase()}: ${fmtKm(s.km)} km.`;
   pollo.classList.add("duerme");
   return "Zzz… hoy es día de descanso.";
@@ -1845,6 +1970,7 @@ if (BRASIL) FRASES.splice(0, FRASES.length, `¡Soy ${NOMBRE} y estoy de vacacion
 let iFrase = Math.floor(Math.random()*FRASES.length);
 pollo.addEventListener("click", () => {
   if (pollo.classList.contains("duerme")) { pollo.classList.remove("duerme"); hacer("salta", 600); decir("¡Uy! Me despertaste. Igual hoy es descanso."); setTimeout(() => pollo.classList.add("duerme"), 6000); return; }
+  if (pollo.classList.contains("triste")) { decir(["No estoy enojado… solo decepcionado.","Mis zapatillas preguntaron por ti.","Tenía hasta la playlist lista.","Un trote corto y se me pasa.","Todavía creo en ti, Jo."][iFrase++ % 5]); return; }
   const acciones = BRASIL ? [["ginga",1200],["saluda",900],["ginga",1200]] : [["saluda",900],["salta",600]];
   const [c, ms] = acciones[Math.floor(Math.random()*acciones.length)];
   hacer(c, ms); decir(FRASES[iFrase++ % FRASES.length]);
@@ -1874,7 +2000,7 @@ avisar();
 pintar();
 mostrar(location.hash.slice(1));
 (async () => {
-  try { reg = await BD.todo(); }
+  try { reg = await BD.todo(); fotosListas = true; }
   catch(e) { persistente = false; reg = {}; }
   avisar();
   pintar();
