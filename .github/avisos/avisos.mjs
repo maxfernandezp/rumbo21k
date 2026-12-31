@@ -42,10 +42,12 @@ export async function principal({prueba, turnoId, fecha, enviar}){
   else { const n = await pendiente(fecha, d.icu); m = n && mensaje(turnoId, n); }
   if (m) await enviar(d, m);
 }
+// Solo el nombre del error que da Apple (una palabra), nunca la respuesta completa
+const motivo = b => { try { const m = JSON.parse(b).reason; return /^[A-Za-z]{3,40}$/.test(m) ? ", " + m : ""; } catch(e) { return ""; } };
 async function enviarPush(d, m){
   const wp = (await import("web-push")).default;
-  try { await wp.sendNotification(d.sub, JSON.stringify(m), {TTL:10800, urgency:"high", topic:"entrenamiento", timeout:30000, vapidDetails:{subject:"https://maxfernandezp.github.io/rumbo21k/", publicKey:d.pub, privateKey:d.priv}}); }
-  catch(e) { throw e.statusCode === 404 || e.statusCode === 410 ? fijo("El iPhone de Jo ya no acepta avisos: tiene que activarlos de nuevo en la app.") : new Error( "No se pudo mandar el aviso (código " + (e.statusCode || "de red") + ")."); }
+  try { await wp.sendNotification(d.sub, JSON.stringify(m), {TTL:10800, urgency:"high", timeout:30000, vapidDetails:{subject:"https://maxfernandezp.github.io/rumbo21k/", publicKey:d.pub, privateKey:d.priv}}); }
+  catch(e) { throw e.statusCode === 404 || e.statusCode === 410 ? fijo("El iPhone de Jo ya no acepta avisos: tiene que activarlos de nuevo en la app.") : new Error("No se pudo mandar el aviso (código " + (e.statusCode || "de red") + motivo(e.body) + ")."); }
 }
 if (process.argv[2]) {
   const a = ahora(), t = turno(a.min);
