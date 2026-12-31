@@ -224,9 +224,10 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
 .candado h2{font-size:34px;line-height:1.05;margin:0 0 8px;text-wrap:balance}
 .candado p{margin:0 0 12px;font-size:16.5px;line-height:1.45;color:var(--soft)}
 .candado ul{list-style:none;margin:0 0 14px;padding:0;background:var(--card);border-radius:14px;text-align:left}
-.candado li{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;font-size:15.5px}
+.candado li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 8px 8px 14px;font-size:15.5px}
+.candado li button{border:0;border-radius:10px;min-height:44px;padding:0 14px;background:var(--bg);color:var(--azul);font:inherit;font-weight:600;font-size:14.5px;white-space:nowrap}
 .candado li+li{border-top:1px solid var(--line)}
-.candado li span{color:var(--soft)}
+.candado li span{display:block;color:var(--soft);font-size:14px}
 .candado .big{margin:0 0 6px}
 @media (prefers-reduced-motion:no-preference){
   .cjt .t-cuerpo{animation:suspiro 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
@@ -1285,7 +1286,7 @@ function pintarCandado(){
   document.body.style.overflow = b ? "hidden" : "";
   if (b) $("caInt").innerHTML = `${POLLO_TRISTE(true)}<h2 id="caT">Chicken Jo cerró la app</h2>
     <p>${b.w === semActual ? "Esta semana" : "La semana pasada"} faltaste a ${b.f.length} entrenamientos. Sal a trotar, aunque sea 1 km, y se abre de nuevo.</p>
-    <ul>${b.f.map(x => `<li>${x.tipo} · ${fmtKm(x.km)} km<span>${fmt(x.f,{weekday:"short",day:"numeric"})}</span></li>`).join("")}</ul>
+    <ul>${b.f.map(x => `<li><div>${x.tipo} · ${fmtKm(x.km)} km<span>${fmt(x.f,{weekday:"long",day:"numeric"})}</span></div><button data-subir="${x.id}" aria-label="Ya hice ${x.tipo}, ${fmtKm(x.km)} km">Ya lo hice</button></li>`).join("")}</ul>
     <button class="big alt" ${s ? `data-subir="${s.id}"` : "data-libre-f=\"" + iso(hoy) + "\""}>${s ? "Subir el entrenamiento de hoy" : "Ya troté: subir mi trote"}</button>
     ${ICU.key ? `<button class="big ghost" data-buscareloj>${sincronizando ? "Buscando…" : "Buscar mi trote en el reloj"}</button>` : ""}
     ${errReloj ? `<p class="msg">${errReloj}</p>` : ""}`;
