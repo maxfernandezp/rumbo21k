@@ -104,6 +104,10 @@ summary span{color:var(--soft);font-size:14px;display:block}
 .duo>img{width:100%;height:100%;object-fit:cover;display:block}
 .duo .mini{position:absolute;top:8px;left:8px;width:34%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:2px solid #000}
 .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cobtn{position:absolute;top:10px;right:10px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(11,20,80,.78);color:#fff;display:grid;place-items:center;cursor:pointer}
+.cobtn svg{width:25px;height:25px}
+.coimg{display:grid;place-items:center;margin-top:12px;min-height:200px}
+.coimg img{display:block;max-width:100%;height:auto;max-height:56vh;border-radius:16px;box-shadow:0 6px 24px rgba(5,10,40,.28)}
 .memo{border:0;background:transparent;padding:0;text-align:left}
 .memo p{margin:6px 0 0;font-size:14px;line-height:1.3}
 .memo p b{text-transform:capitalize}
@@ -606,6 +610,7 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
     <span class="premio-txt" id="fiP"></span>
     <p class="extra" id="fiX" hidden></p>
     <button class="big alt" id="fiOk" style="margin-top:16px">¡Gracias, Chicken Jo!</button>
+    <button class="big ghost" id="fiComp">Compartir mi entrenamiento</button>
   </div>
 </div>
 <nav class="tabs" role="tablist"><div><span class="tab-ind" id="tabInd" aria-hidden="true"></span>
@@ -733,8 +738,21 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
     <div class="duo" id="veD"></div>
     <p id="veN"></p>
     <div id="veR"></div>
-    <button class="big alt" id="veOk">Cerrar</button>
+    <button class="big alt" id="veComp">Compartir o guardar</button>
+    <button class="big ghost" id="veOk">Cerrar</button>
     <button class="big del" id="veDel">Borrar registro</button>
+  </div>
+</div>
+
+<!-- Imagen para compartir: las dos fotos juntas con los datos -->
+<div class="sheet" id="comp" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="coT">
+    <h3 id="coT">Comparte tu entrenamiento</h3>
+    <div class="coimg"><img id="coImg" alt="Tus dos fotos juntas con los datos del entrenamiento" hidden></div>
+    <p class="msg" id="coMsg" role="status"></p>
+    <button class="big alt" id="coOk" disabled>Compartir o guardar</button>
+    <button class="big ghost" id="coGira">Cambiar la foto grande</button>
+    <button class="big ghost" id="coNo">Cerrar</button>
   </div>
 </div>
 
@@ -1862,6 +1880,7 @@ function abrirFiesta(s, c, balde, nuevos){
   const cols = BRASIL ? ["#00a443","#ffdf00","#002776","#ff2d87","#13b6a6"] : ["#ff4f12","#ffba00","#001fbd","#ffffff","#ff9c00"];
   for (let i = 0; i < 16; i++) { const c = document.createElement("span"); c.className = "confeti";
     c.style.left = (4 + Math.random()*92) + "%"; c.style.background = cols[i % cols.length]; c.style.animationDelay = (Math.random()*0.6) + "s"; $("fiE").append(c); }
+  $("fiComp").hidden = !reg[s.id]; $("fiComp").dataset.k = s.id;
   fiestaFin = () => window.__polloCelebra && window.__polloCelebra(balde, nuevos);
   $("fiesta").hidden = false;
   $("fiOk").focus();
@@ -1884,21 +1903,81 @@ function abrirVer(k){
   const s = POR_ID[k], r = reg[k]; verId = k; confirmar = false;
   $("veT").textContent = `${s.tipo} · ${fmtKm(s.km)} km`;
   $("veS").textContent = `${fmt(s.f,{weekday:"long",day:"numeric",month:"long"})} · ${s.libre ? s.desc : "Semana " + (s.w+1)}`;
-  $("veD").innerHTML = duo(k);
+  $("veD").innerHTML = duo(k) + `<button class="cobtn" data-comp="${k}" aria-label="Compartir o guardar las dos fotos juntas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500 M7.500 7.500 L12 3 l4.500 4.500 M6 11.500 H5 v9 h14 v-9 h-1" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
   $("veN").textContent = r.nota ? "“" + r.nota + "”" : "";
   $("veR").innerHTML = tarjetaReloj(k);
   $("veDel").textContent = "Borrar registro";
   $("ver").hidden = false;
 }
 $("veOk").addEventListener("click", () => { $("ver").hidden = true; });
+
+// ====== 8b. COMPARTIR: una sola imagen (1080 × 1920) con las dos fotos y los datos. Se arma en el teléfono ======
+const cargaImg = src => new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => mal(new Error("imagen")); i.src = src; });
+// Datos que van en la imagen: los del reloj si están; si no, lo que hay
+function datosComp(k){
+  const s = POR_ID[k], r = reg[k], a = actDe(k), d = [[fmtKm(kmDe(s)), "km"]];
+  if (a) { d.push([mmss(a.ritmo), "min/km"], [duracion(a.t), "tiempo"]); }
+  else if (r.ritmo) { const [m, g] = r.ritmo.split(":").map(Number); d.push([r.ritmo, "min/km"], [duracion((m*60 + g) * r.km), "tiempo"]); }
+  else d.push(["+2", "alitas"], [`${s.w+1}/${PLAN.length}`, "semana"]);
+  const f = a ? deIso(a.fecha) : s.f, dias = Math.round((CARRERA - f)/DIA);
+  const extra = [a && a.fc ? `Pulso ${a.fc}` : "", dias > 0 ? `Faltan ${dias} días para los 21K` : dias === 0 ? "¡Hoy fueron los 21K!" : ""].filter(Boolean).join("  ·  ");
+  return {d, titulo: s.libre ? s.tipo : `${s.tipo} · Semana ${s.w+1}`, fecha: fmt(f, {day:"numeric", month:"long", year:"numeric"}), extra};
+}
+async function armarComp(k, giro){
+  const W = 1080, H = 1920, r = reg[k], q = datosComp(k), c = document.createElement("canvas"), x = c.getContext("2d"); c.width = W; c.height = H;
+  try { await Promise.all([document.fonts.load('italic 700 100px "Barlow Condensed"'), document.fonts.load('600 40px "Familjen Grotesk"'), document.fonts.load('400 40px "Familjen Grotesk"')]); } catch(e) {}
+  const [grande, chica, pollito] = await Promise.all([cargaImg(urlDe(k, giro ? "b" : "a")), cargaImg(urlDe(k, giro ? "a" : "b")), cargaImg("data:image/svg+xml;charset=utf-8," + encodeURIComponent(CJ_MINI.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="460" height="500" ')))]);
+  const caja = (a,b,w,h,rr) => { x.beginPath(); x.moveTo(a+rr,b); x.arcTo(a+w,b,a+w,b+h,rr); x.arcTo(a+w,b+h,a,b+h,rr); x.arcTo(a,b+h,a,b,rr); x.arcTo(a,b,a+w,b,rr); x.closePath(); };
+  const foto = (i,a,b,w,h,rr) => { const e = Math.max(w/i.naturalWidth, h/i.naturalHeight), iw = i.naturalWidth*e, ih = i.naturalHeight*e; x.save(); caja(a,b,w,h,rr); x.clip(); x.drawImage(i, a+(w-iw)/2, b+(h-ih)/2, iw, ih); x.restore(); };
+  const texto = (t,a,b,fu,col,al="left",max=0) => { x.font = fu; x.fillStyle = col; x.textAlign = al; let n = +fu.match(/(\d+)px/)[1]; while (max && x.measureText(t).width > max && n > 20) { n -= 2; x.font = fu.replace(/\d+px/, n + "px"); } x.fillText(t,a,b); };
+  const NUM = '"Barlow Condensed","Arial Narrow",sans-serif', TXT = '"Familjen Grotesk",system-ui,sans-serif';
+  x.fillStyle = "#0b1450"; x.fillRect(0,0,W,H);
+  texto("Rumbo a los 21K", 44, 92, `600 44px ${TXT}`, "#fff"); texto(q.fecha, W-44, 92, `400 36px ${TXT}`, "#c4cdf2", "right");
+  foto(grande, 40, 130, 1000, 1333, 52);
+  x.fillStyle = "#0b1450"; caja(66, 156, 336, 444, 42); x.fill(); foto(chica, 74, 164, 320, 428, 34);
+  // Chicken Jo parado sobre el borde de la foto
+  x.save(); x.shadowColor = "rgba(5,10,40,.45)"; x.shadowBlur = 26; x.shadowOffsetY = 8; x.drawImage(pollito, 826, 1262, 198, 215); x.restore();
+  texto(q.titulo, 44, 1540, `600 46px ${TXT}`, "#fff", "left", 760);
+  // Los tres números van del mismo tamaño: el más grande con que caben los tres
+  const col = [44, 392, 700], anc = [326, 286, 336]; let tam = 176;
+  while (tam > 60 && q.d.some(([v],i) => { x.font = `italic 700 ${tam}px ${NUM}`; return x.measureText(v).width > anc[i]; })) tam -= 2;
+  q.d.forEach(([v,l],i) => { texto(v, col[i], 1712, `italic 700 ${tam}px ${NUM}`, i ? "#fff" : "#ff7a1a"); texto(l, col[i]+4, 1766, `400 38px ${TXT}`, "#c4cdf2"); });
+  x.fillStyle = "#ff6a00"; x.fillRect(0, H-84, W, 84); texto(q.extra || "Maratón de Santiago 21K", W/2, H-29, `600 38px ${TXT}`, "#0b1450", "center", 990);
+  return new Promise((ok, mal) => c.toBlob(b => b ? ok(b) : mal(new Error("imagen")), "image/jpeg", .92));
+}
+let coK = null, coGiro = false, coArchivo = null, coUrl = "", coVez = 0;
+async function abrirComp(k, giro = false){
+  const vez = ++coVez; coK = k; coGiro = giro; coArchivo = null;
+  $("comp").hidden = false; $("coOk").disabled = true; $("coGira").disabled = true; $("coMsg").textContent = "Armando tu imagen…";
+  try {
+    const b = await armarComp(k, giro); if (vez !== coVez) return;
+    coArchivo = new File([b], `rumbo-21k-${iso(POR_ID[k].f)}.jpg`, {type:"image/jpeg"});
+    if (coUrl) URL.revokeObjectURL(coUrl); coUrl = URL.createObjectURL(b); $("coImg").src = coUrl; $("coImg").hidden = false;
+    $("coMsg").textContent = ""; $("coOk").disabled = false; $("coGira").disabled = false;
+  } catch(e) { if (vez === coVez) { $("coMsg").textContent = "No se pudo armar la imagen. Cierra e intenta de nuevo."; $("coGira").disabled = false; } }
+}
+$("coOk").addEventListener("click", async () => {
+  if (!coArchivo) return;
+  // El menú del iPhone trae "Guardar imagen", Instagram, WhatsApp, etc.
+  if (navigator.canShare && navigator.canShare({files:[coArchivo]})) {
+    try { await navigator.share({files:[coArchivo]}); } catch(e) { if (e.name !== "AbortError") $("coMsg").textContent = "No se pudo compartir. Mantén apretada la imagen para guardarla."; }
+    return;
+  }
+  const a = document.createElement("a"); a.href = coUrl; a.download = coArchivo.name; document.body.append(a); a.click(); a.remove(); $("coMsg").textContent = "Imagen descargada.";
+});
+$("coGira").addEventListener("click", () => abrirComp(coK, !coGiro));
+$("coNo").addEventListener("click", () => { $("comp").hidden = true; });
+$("veComp").addEventListener("click", () => abrirComp(verId));
+$("veD").addEventListener("click", e => { const b = e.target.closest("[data-comp]"); if (b) abrirComp(b.dataset.comp); });
+$("fiComp").addEventListener("click", () => { const k = $("fiComp").dataset.k; $("fiOk").click(); abrirComp(k); });
 $("veDel").addEventListener("click", async () => {
   if (!confirmar) { confirmar = true; $("veDel").textContent = "¿Segura? Toca de nuevo para borrar"; return; }
   try { if (persistente) await BD.borrar(verId); } catch(e) {}
   soltarUrls(verId); delete reg[verId];
   $("ver").hidden = true; pintar();
 });
-["subir","ver","info","reloj","avisos"].forEach(x => $(x).addEventListener("click", e => { if (e.target.id === x) $(x).hidden = true; }));
-document.addEventListener("keydown", e => { if (e.key === "Escape") { $("reloj").hidden = true; $("avisos").hidden = true; $("subir").hidden = true; $("ver").hidden = true; $("info").hidden = true; if (!$("fiesta").hidden) $("fiOk").click(); if (!$("rescate").hidden) $("reOk").click(); }
+["subir","ver","info","reloj","avisos","comp"].forEach(x => $(x).addEventListener("click", e => { if (e.target.id === x) $(x).hidden = true; }));
+document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("comp").hidden) { $("comp").hidden = true; return; } $("reloj").hidden = true; $("avisos").hidden = true; $("subir").hidden = true; $("ver").hidden = true; $("info").hidden = true; if (!$("fiesta").hidden) $("fiOk").click(); if (!$("rescate").hidden) $("reOk").click(); }
   if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".row[data-info]")) { e.preventDefault(); abrirInfo(e.target.dataset.info); } });
 
 document.addEventListener("click", e => {
