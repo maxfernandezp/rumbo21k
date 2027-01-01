@@ -6,6 +6,12 @@ on:
     - cron: "7,37 8-21 * * *"
       timezone: "America/Santiago"
   workflow_dispatch:
+    inputs:
+      modo:
+        description: "prueba = manda un aviso de prueba; revisar = avisa solo si falta correr"
+        type: choice
+        options: [prueba, revisar]
+        default: prueba
 permissions:
   contents: read
 concurrency:
@@ -16,13 +22,14 @@ jobs:
     timeout-minutes: 10
     env:
       ACTIVO: ${{ secrets.AVISOS_JO != '' }}
+      REVISAR: ${{ github.event_name == 'schedule' || inputs.modo == 'revisar' }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Ver qué turno toca
         id: turno
-        if: github.event_name == 'schedule' && env.ACTIVO == 'true'
+        if: env.REVISAR == 'true' && env.ACTIVO == 'true'
         run: node .github/avisos/avisos.mjs turno >> "$GITHUB_OUTPUT"
       - name: Ver si ese turno ya está resuelto
         id: hecho
@@ -32,10 +39,10 @@ jobs:
           path: turno-resuelto
           key: aviso-${{ steps.turno.outputs.clave }}
       - name: Instalar
-        if: env.ACTIVO == 'true' && (github.event_name == 'workflow_dispatch' || (steps.turno.outputs.clave != '' && steps.hecho.outputs.cache-hit != 'true'))
+        if: env.ACTIVO == 'true' && (env.REVISAR != 'true' || (steps.turno.outputs.clave != '' && steps.hecho.outputs.cache-hit != 'true'))
         run: npm ci --ignore-scripts --prefix .github/avisos
       - name: Aviso de prueba
-        if: github.event_name == 'workflow_dispatch'
+        if: env.REVISAR != 'true'
         env:
           AVISOS_JO: ${{ secrets.AVISOS_JO }}
         run: node .github/avisos/avisos.mjs prueba
