@@ -106,6 +106,35 @@ summary span{color:var(--soft);font-size:14px;display:block}
 .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .cobtn{position:absolute;top:10px;right:10px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(11,20,80,.78);color:#fff;display:grid;place-items:center;cursor:pointer}
 .cobtn svg{width:25px;height:25px}
+/* Tips para principiantes */
+#tips .panel{min-height:min(100%,86vh)}
+.ti-sal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.ti-r{border:0;border-radius:16px;background:var(--azul);color:#fff;padding:10px 12px 14px;text-align:left;font:inherit;cursor:pointer}
+.ti-r.b{background:var(--card);color:var(--ink)}
+.ti-r b{display:block;font-size:17px;line-height:1.2}
+.ti-r span{font-size:14px;opacity:.9}
+.fig-e{display:block;width:100%;height:auto;max-height:110px}
+.fig-e .at{stroke:var(--slate);fill:none}.fig-e .cu{stroke:currentColor;fill:none}.fig-e .ad{stroke:var(--coral);fill:none}.fig-e .ap{stroke:var(--slate);fill:none}
+#tips details p,#tips details li{font-size:16px;line-height:1.45}
+#tips details p{margin:0 0 10px}
+#tips details ul{margin:0 0 12px;padding-left:20px}
+#tips details li{margin:0 0 7px}
+#tips details h4{margin:12px 0 6px;font-size:16px;font-weight:600}
+#tips summary svg{width:18px;height:18px;color:var(--soft)}
+#tips details[open] summary svg{transform:rotate(180deg)}
+.ti-ojo{background:var(--card);border-left:5px solid var(--coral);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.ti-ojo ul:last-child,.ti-ojo p:last-child{margin-bottom:0!important}
+.ru{text-align:center}
+.ru .fig-e{max-height:210px;margin:6px 0}
+.ru h4{font-size:24px;font-weight:600;margin:0;line-height:1.15}
+.ru p{margin:8px auto 0;max-width:30em;font-size:16.5px;line-height:1.4}
+.ru .num{display:block;font-size:76px;margin:8px 0 0;color:var(--coral)}
+.ru-lado{display:block;min-height:24px;font-weight:600;color:var(--azul)}
+.ru-pasos{display:flex;gap:5px;margin:4px 0 8px}
+.ru-pasos i{flex:1;height:6px;border-radius:3px;background:var(--slate2)}.ru-pasos i.on{background:var(--coral)}
+.ru-bot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ques .que{margin:-6px 0 14px}
+.ques{display:flex;flex-wrap:wrap;justify-content:center;column-gap:18px}
 .coimg{display:grid;place-items:center;margin-top:12px;min-height:200px}
 .coimg img{display:block;max-width:100%;height:auto;max-height:56vh;border-radius:16px;box-shadow:0 6px 24px rgba(5,10,40,.28)}
 .memo{border:0;background:transparent;padding:0;text-align:left}
@@ -709,6 +738,15 @@ button:focus-visible,.row:focus-visible,summary:focus-visible,.slot:focus-within
     <button class="big ghost" id="rlDes" hidden>Desconectar reloj</button>
     <button class="big ghost" id="rlNo">Cerrar</button>
     <p class="note">Tu clave queda guardada solo en este teléfono.</p>
+  </div>
+</div>
+
+<!-- Tips para empezar a correr -->
+<div class="sheet" id="tips" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="tiT">
+    <h3 id="tiT"></h3>
+    <div id="tiX"></div>
+    <button class="big ghost" id="tiNo">Cerrar</button>
   </div>
 </div>
 
@@ -1333,6 +1371,114 @@ function filaSesion(s){
   </div>`;
 }
 
+// ====== 3e. TIPS para principiantes: rutinas guiadas (calentar y elongar) y consejos por tema ======
+// Figura de perfil: c cabeza, n cuello, h cadera, p pierna de adelante (naranja = la que trabaja), q la otra, a y b brazos, x apoyo (muro, peldaño)
+const figura = f => { const l = (cl,pts) => pts ? `<polyline class="${cl}" points="${pts.join(" ")}"/>` : "";
+  return `<svg class="fig-e" viewBox="0 0 120 116" aria-hidden="true" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path class="ap" stroke-width="2" d="M6 113.500 H114"/>${f.x ? `<path class="ap" stroke-width="4" d="${f.x}"/>` : ""}${l("at",f.b && [f.n,...f.b])}${l("at",[f.h,...f.q])}${l("cu",[f.n,f.h])}<circle cx="${f.c[0]}" cy="${f.c[1]}" r="8.500" fill="currentColor"/>${l("ad",[f.h,...f.p])}${l("cu",f.a && [f.n,...f.a])}</svg>`; };
+const PIE = [[60,86],[59,108],[68,108]], MURO = "M104 20 V112";
+const FIG = {
+  caminar:{c:[63,20],n:[60,34],h:[58,64],p:[[69,84],[76,106],[85,104]],q:[[54,86],[41,103],[47,109]],a:[[50,48],[56,61]],b:[[70,48],[80,42]]},
+  rodillas:{c:[62,20],n:[60,34],h:[59,64],p:[[81,58],[79,81],[88,83]],q:PIE,a:[[50,48],[56,60]],b:[[72,46],[80,34]]},
+  talones:{c:[63,20],n:[61,34],h:[59,64],p:[[63,86],[41,82],[38,91]],q:PIE,a:[[51,48],[58,60]],b:[[72,46],[82,42]]},
+  balanceo:{c:[61,20],n:[60,34],h:[60,64],p:[[78,78],[96,92],[103,86]],q:[[59,86],[58,108],[67,108]],a:[[44,44],[22,46]],b:[[68,50],[72,62]],x:"M18 20 V112"},
+  estocada:{c:[58,28],n:[56,42],h:[54,73],p:[[79,82],[78,108],[87,108]],q:[[40,98],[20,99],[17,108]],a:[[64,56],[54,64]]},
+  puntas:{c:[61,14],n:[60,28],h:[60,57],p:[[60,79],[59,100],[67,108]],q:[[57,79],[55,100],[63,108]],a:[[76,36],[100,38]],x:MURO},
+  pantorrilla:{c:[79,32],n:[72,43],h:[55,67],p:[[41,87],[25,108],[34,108]],q:[[72,84],[68,108],[77,108]],a:[[84,50],[100,42]],x:MURO},
+  cuadriceps:{c:[61,20],n:[60,34],h:[60,64],p:[[60,88],[42,77],[37,69]],q:[[62,86],[61,108],[70,108]],a:[[50,50],[40,67]],b:[[78,42],[100,42]],x:MURO},
+  isquios:{c:[76,30],n:[68,41],h:[54,66],p:[[76,78],[97,90],[101,81]],q:[[54,87],[53,108],[62,108]],a:[[72,56],[76,69]],x:"M90 112 V97 H112 V112"},
+  cadera:{c:[57,34],n:[56,48],h:[55,79],p:[[41,105],[19,107],[12,107]],q:[[80,82],[79,108],[88,108]],a:[[68,62],[78,76]]},
+  gluteo:{c:[18,99],n:[33,102],h:[64,104],p:[[53,79],[76,76],[81,68]],q:[[86,105],[106,107],[109,98]],a:[[44,90],[56,82]]}
+};
+// Segundos de cada paso; lado = se cambia de pierna a la mitad
+const RUTINAS = {
+  calentar:{n:"Calentar antes de correr", fin:"Lista para salir. Parte más lento de lo que crees y deja que el ritmo llegue solo.", p:[
+    {f:"caminar",n:"Camina rápido",t:120,d:"Brazos sueltos. La idea es entrar en calor de a poco."},
+    {f:"rodillas",n:"Rodillas arriba",t:30,d:"Camina subiendo las rodillas hasta la cadera, sin apuro."},
+    {f:"talones",n:"Talones atrás",t:30,d:"Trote suave en el lugar, llevando los talones hacia los glúteos."},
+    {f:"balanceo",n:"Balancea la pierna",t:40,lado:1,d:"Afírmate y balancea la pierna adelante y atrás, sin forzar."},
+    {f:"estocada",n:"Estocadas caminando",t:40,d:"Paso largo y baja hasta donde te sientas cómoda."},
+    {f:"puntas",n:"Sube a la punta de los pies",t:40,d:"Afírmate, sube y baja lento. Prepara las pantorrillas."}]},
+  elongar:{n:"Elongar después de correr", fin:"Terminaste. Toma agua, come algo y descansa. Mañana tus piernas te lo agradecen.", p:[
+    {f:"caminar",n:"Camina suave",t:120,d:"No pares de golpe: camina hasta respirar tranquila."},
+    {f:"pantorrilla",n:"Pantorrilla",t:50,lado:1,d:"Manos en el muro. Pierna de atrás estirada y talón pegado al suelo."},
+    {f:"cuadriceps",n:"Muslo por delante",t:50,lado:1,d:"Lleva el talón al glúteo, con las rodillas juntas."},
+    {f:"isquios",n:"Muslo por detrás",t:50,lado:1,d:"Talón sobre un escalón, espalda recta, inclínate apenas adelante."},
+    {f:"cadera",n:"Cadera",t:50,lado:1,d:"Una rodilla en el suelo. Aprieta el glúteo y lleva la cadera adelante."},
+    {f:"gluteo",n:"Glúteo y espalda baja",t:50,lado:1,d:"De espaldas, lleva una rodilla al pecho y respira lento."}]}
+};
+const minRut = r => Math.round(RUTINAS[r].p.reduce((a,x) => a + x.t, 0)/60);
+const li = (...x) => `<ul>${x.map(t => `<li>${t}</li>`).join("")}</ul>`;
+const TIPS = [
+  {id:"parar",t:"Cuándo parar",s:"Lo más importante de todo",h:`<div class="ti-ojo"><p><b>Para de inmediato y pide ayuda (SAMU 131)</b> si sientes:</p>${li("Dolor o presión en el pecho","Desmayo o sensación de que te vas a desmayar","Mucha falta de aire que no se pasa al parar","Confusión, sobre todo si hace calor")}</div>
+    <p><b>Cansancio es normal. Dolor no.</b> Corta el trote y vuelve caminando si el dolor:</p>${li("te hace cojear o pisar distinto","está en un punto exacto","aumenta mientras corres")}<p>Con fiebre o enferma no se entrena. Un trote menos no cambia nada.</p>`},
+  {id:"calentar",t:"Calentamiento",s:"5 minutos antes de salir",h:`<p>El cuerpo necesita unos minutos para pasar de la silla al trote. Primero camina rápido y después haz movimientos suaves.</p>${li("Antes de correr, <b>muévete</b>: nada de estirarte quieta en frío.","Si hace frío o es temprano, calienta un poco más.","El primer kilómetro también es calentamiento: hazlo lento.")}<button class="big alt" data-rutina="calentar">Empezar a calentar</button>`},
+  {id:"elongar",t:"Elongación",s:"Después del trote, con calma",h:`<p>Sirve para soltar las piernas y ganar flexibilidad. Por sí sola no evita lesiones: eso lo hace subir los kilómetros de a poco.</p>${li("Camina unos minutos antes de elongar.","Sostén cada postura unos 25 segundos por pierna.","Tirante está bien, dolor no. Sin rebotes.")}<button class="big alt" data-rutina="elongar">Empezar a elongar</button>`},
+  {id:"periostitis",t:"Periostitis",s:"El dolor en la canilla del que recién empieza",h:`<p>Es un dolor a lo largo del borde interno de la canilla. Aparece cuando las piernas reciben más carga de la que alcanzan a recuperar.</p>
+    <h4>Cómo evitarla</h4>${li("<b>Respeta el plan.</b> No agregues kilómetros ni días, aunque te sientas bien.","Los días suaves van suaves de verdad.","Usa zapatillas de running en buen estado.","Da pasos cortos y cae liviana.","Fortalece las pantorrillas: 2 series de 12 subidas a la punta de los pies, los días de fuerza.","Si puedes, alterna el cemento con pasto parejo o maicillo.")}
+    <h4>Si te empieza a doler</h4>${li("Deja de correr esos días. No corras para probar si pasó.","Hielo envuelto en un paño, 15 a 20 minutos.","Mientras tanto, bici o piscina si no te duele.","Vuelve cuando camines y trotes corto sin nada de dolor.","No tomes antiinflamatorios para poder correr: tapan el aviso.")}
+    <div class="ti-ojo"><p><b>Anda al médico</b> si te duele al caminar, en reposo o de noche, si duele en un punto exacto, si se hincha o si no mejora en 2 semanas. Puede ser una fractura por estrés.</p></div>
+    <p>Avísale a Max y mueve la sesión con un lifesaver. Ninguna regla de la app vale más que tu pierna.</p>`},
+  {id:"agua",t:"Hidratación",s:"Ni poca ni demasiada",h:`${li("<b>Durante el día:</b> toma agua de a poco. El pipí amarillo claro es buena señal.","<b>Antes:</b> un vaso de agua un rato antes de salir.","<b>Trotes de menos de 1 hora:</b> normalmente basta con tomar antes y después. Si hace calor, lleva agua.","<b>Trotes de más de 1 hora:</b> lleva agua y toma sorbos cuando tengas sed. En los más largos, algo con sales ayuda.","<b>Después:</b> agua y comida normal, sin tomar todo de una vez.")}
+    <div class="ti-ojo"><p><b>Tomar de más también es peligroso.</b> Guíate por la sed. Si en un trote largo tomaste mucha agua y te sientes hinchada, con náuseas, dolor de cabeza o confundida, deja de tomar y pide ayuda.</p></div>`},
+  {id:"ritmo",t:"Ritmo y respiración",s:"Si puedes conversar, vas bien",h:`${li("<b>Prueba de la conversación:</b> en los días suaves tienes que poder hablar frases completas. Si no, baja el ritmo.","Respira por la nariz y la boca a la vez, como te salga natural.","Caminar un minuto no es fallar. Camina, respira y sigue.","Si te da una puntada al costado, baja el ritmo y bota el aire lento.")}<h4>Postura</h4>${li("Mira hacia adelante, no al suelo.","Hombros abajo y manos sueltas.","Pasos cortos y rápidos, sin estirar la pierna de más.")}`},
+  {id:"comida",t:"Qué comer",s:"Antes y después del trote",h:`${li("<b>Antes:</b> algo liviano 1 a 2 horas antes, como pan con mermelada o un plátano.","Evita comidas pesadas, muy grasosas o picantes antes de correr.","<b>Después:</b> come normal, con carbohidratos y proteína: huevos con pan, yogur con fruta, arroz con pollo (perdón, Chicken Jo).","Prueba en los entrenamientos lo que vas a comer el día de la carrera.")}`},
+  {id:"zapatillas",t:"Zapatillas y ropa",s:"Lo que de verdad importa",h:`${li("Zapatillas de running que te queden cómodas desde el primer minuto, con un poco de espacio adelante.","Duran entre 500 y 800 kilómetros. Después amortiguan menos.","Calcetines deportivos, no de algodón: menos ampollas.","Un buen peto deportivo y vaselina donde te roce.","<b>Nada nuevo el día de la carrera.</b> Todo se estrena entrenando.")}`},
+  {id:"calor",t:"Calor y calle",s:"Para correr segura en verano",h:`${li("Sal temprano o al atardecer. Evita las horas de más sol.","Bloqueador, jockey y ropa clara.","Con calor el pulso sube: corre más lento y listo.","Avisa por dónde vas y lleva el celular.","Música baja, para escuchar los autos y las bicis.","De noche, ropa que se vea y calles con luz.")}`},
+  {id:"descanso",t:"Descanso y fuerza",s:"Aquí es donde mejoras",h:`${li("Dormir bien es parte del entrenamiento.","Los días de descanso son descanso: caminar sí, correr no.","Si te saltaste un trote, <b>no lo recuperes haciendo doble</b>.","La fuerza de los sábados protege rodillas y canillas: sentadillas, puente de glúteos, subidas a la punta de los pies y plancha.","Cansada varios días seguidos, duermes mal o todo te cuesta: afloja unos días.")}`}
+];
+const TIP_DIA = [["ritmo","Si puedes conversar mientras corres, vas al ritmo correcto."],["agua","Toma agua de a poco durante el día, no toda justo antes de salir."],["periostitis","No agregues kilómetros extra: así se evita el dolor de canilla."],["zapatillas","Tus zapatillas de running son para correr, no para todo el día."],["descanso","En el descanso es cuando el cuerpo mejora. No te lo saltes."],["calor","Con calor, sal temprano y baja el ritmo."],["comida","Algo liviano 1 a 2 horas antes, y a correr."],["parar","Cansancio es normal. Dolor no: si cojeas, para."],["elongar","Camina unos minutos al terminar, antes de elongar."],["calentar","Cinco minutos de calentamiento hacen más fácil el primer kilómetro."]];
+const ICO_TIPS = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.500 15c-2-1.400-3-3.300-3-5.500a6.500 6.500 0 0 1 13 0c0 2.200-1 4.100-3 5.500z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function franjaTips(){ const t = TIP_DIA[Math.round(hoy.getTime()/DIA) % TIP_DIA.length];
+  return `<button class="rstrip" data-tips="">${ICO_TIPS}<span><b>Tips de Chicken Jo</b> · ${t[1]}</span></button>`; }
+const botonRutina = r => `<button class="que" data-rutina="${r}">${r === "calentar" ? "Calentar" : "Elongar"} (${minRut(r)} min)</button>`;
+let rut = null, rutReloj = 0, rutLuz = null;
+function pararRutina(){ clearInterval(rutReloj); rut = null; if (rutLuz) { rutLuz.release().catch(() => {}); rutLuz = null; } }
+function cerrarTips(){ pararRutina(); $("tips").hidden = true; }
+function abrirTips(id){
+  pararRutina(); $("tiT").textContent = "Tips para correr";
+  $("tiX").innerHTML = `<p class="sub">Lo básico para empezar bien y sin lesionarte, Jo.</p>
+    <div class="ti-sal">${["calentar","elongar"].map((r,i) => `<button class="ti-r${i ? " b" : ""}" data-rutina="${r}">${figura(FIG[i ? "pantorrilla" : "rodillas"])}<b>${i ? "Elongar" : "Calentar"}</b><span>${i ? "Después" : "Antes"} de correr · ${minRut(r)} min</span></button>`).join("")}</div>
+    ${TIPS.map(t => `<details id="tip-${t.id}"${t.id === id ? " open" : ""}><summary><div><b>${t.t}</b><span>${t.s}</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>${t.h}</details>`).join("")}
+    <p class="note">Son consejos generales y no reemplazan a un médico o kinesiólogo.</p>`;
+  $("tips").hidden = false; $("tips").querySelector(".panel").scrollTop = 0;
+  if (id) $("tip-" + id).scrollIntoView({block:"start"});
+}
+function abrirRutina(r){
+  pararRutina(); rut = {r, i:0, q:RUTINAS[r].p[0].t, fin:0, va:false};
+  $("tips").hidden = false; $("tips").querySelector(".panel").scrollTop = 0; pintarRutina();
+}
+function pintarRutina(){
+  const R = RUTINAS[rut.r], p = R.p[rut.i]; $("tiT").textContent = R.n;
+  if (!p) { clearInterval(rutReloj);
+    $("tiX").innerHTML = `<div class="ru"><div class="ru-pasos">${R.p.map(() => `<i class="on"></i>`).join("")}</div>${figura(FIG.caminar)}<h4>¡Listo, Jo!</h4><p>${R.fin}</p></div><button class="big alt" data-tips="">Ver más tips</button>`; return; }
+  $("tiX").innerHTML = `<div class="ru"><div class="ru-pasos" role="img" aria-label="Paso ${rut.i+1} de ${R.p.length}">${R.p.map((_,i) => `<i class="${i <= rut.i ? "on" : ""}"></i>`).join("")}</div>${figura(FIG[p.f])}<h4>${p.n}</h4><p>${p.d}</p><span class="num" id="ruN"></span><span class="ru-lado" id="ruL" role="status"></span></div>
+    <div class="ru-bot"><button class="big alt" id="ruVa">${rut.va ? "Pausa" : rut.i || rut.q < p.t ? "Seguir" : "Empezar"}</button><button class="big ghost" id="ruSig">Siguiente</button></div>`;
+  pintarSeg();
+}
+function pintarSeg(){ const p = RUTINAS[rut.r].p[rut.i], q = Math.max(0, Math.ceil(rut.q));
+  $("ruN").textContent = `${Math.floor(q/60)}:${String(q%60).padStart(2,"0")}`;
+  const l = p.lado ? (rut.q > p.t/2 ? "Primera pierna" : "Cambia de pierna") : ""; if ($("ruL").textContent !== l) $("ruL").textContent = l; }
+// Cuenta con el reloj del teléfono, así no se atrasa si la pantalla se apaga un momento
+function pasoRutina(n){ rut.i = n; const p = RUTINAS[rut.r].p[n]; if (p) { rut.q = p.t; rut.fin = Date.now() + p.t*1000; } pintarRutina(); }
+function andarRutina(){ if (!rut || !rut.va) return; rut.q = (rut.fin - Date.now())/1000; if (rut.q <= 0) pasoRutina(rut.i + 1); else pintarSeg(); }
+function iniciarTips(){
+$("tiX").addEventListener("click", e => {
+  if (!rut) return;
+  if (e.target.closest("#ruSig")) return pasoRutina(rut.i + 1);
+  if (!e.target.closest("#ruVa")) return;
+  rut.va = !rut.va; clearInterval(rutReloj);
+  if (rut.va) { rut.fin = Date.now() + rut.q*1000; rutReloj = setInterval(andarRutina, 250);
+    if (navigator.wakeLock && !rutLuz) navigator.wakeLock.request("screen").then(l => { if (rut) rutLuz = l; else l.release(); }).catch(() => {}); }
+  pintarRutina();
+});
+$("tiNo").addEventListener("click", cerrarTips);
+$("tips").addEventListener("click", e => { if (e.target.id === "tips") cerrarTips(); });
+document.addEventListener("click", e => {
+  const r = e.target.closest("[data-rutina]"); if (r) return abrirRutina(r.dataset.rutina);
+  const t = e.target.closest("[data-tips]"); if (t) abrirTips(t.dataset.tips);
+});
+}
+
 // ====== 4a. TROTE LIBRE: hasta el día antes del plan Jo corre lo que quiera y anota km y ritmo al subir las fotos ======
 const idLibre = d => "libre-" + iso(d);
 const diaTxt = d => `${fmt(d,{weekday:"long"})} ${d.getDate()} de ${fmt(d,{month:"long"})}`;
@@ -1372,7 +1518,7 @@ function vistaHoy(){
     html = `<div class="bib done"><div class="when">16 de mayo</div><div class="km">21,1<small> km</small></div><div class="type">¡Lo lograste!</div><p class="desc">Mira todo tu camino en Recuerdos.</p></div>`;
   } else if (s && reg[s.id]) {
     html = `<div class="bib done"><div class="when">Hoy · Semana ${s.w+1}</div><div class="type">${s.tipo}, ${fmtKm(s.km)} km. ¡Hecha!</div>${lineaReloj(s.id)}
-      <button class="duo" data-ver="${s.id}" style="display:block;width:100%;border:0;padding:0">${duo(s.id)}</button></div>`;
+      <button class="duo" data-ver="${s.id}" style="display:block;width:100%;border:0;padding:0">${duo(s.id)}</button>${botonRutina("elongar").replace('class="que"','class="que" style="color:inherit;margin:10px auto -8px"')}</div>`;
   } else if (s) {
     html = `<div class="bib">
       <div class="when">Hoy, ${fmt(s.f,{weekday:"long",day:"numeric",month:"long"})} · Semana ${s.w+1}</div>
@@ -1381,7 +1527,7 @@ function vistaHoy(){
       <div class="centro"><span class="pts">+2 alitas</span></div>
       <p class="desc">${s.desc}</p>
       ${lineaReloj(s.id)}
-      <button class="que" data-info="${s.id}">¿De qué se trata?</button>
+      <div class="ques"><button class="que" data-info="${s.id}">¿De qué se trata?</button>${botonRutina("calentar")}</div>
       <button class="big" data-subir="${s.id}">Subir fotos y marcar hecha</button>
     </div>`;
   } else {
@@ -1391,7 +1537,7 @@ function vistaHoy(){
       <p class="desc">El descanso también es entrenamiento. Camina, elonga, duerme bien.</p>
     </div>`;
   }
-  html = vistaAnimo() + avisosReloj() + html + franjaReloj() + franjaAvisos();
+  html = vistaAnimo() + avisosReloj() + html + franjaTips() + franjaReloj() + franjaAvisos();
   if (pend.length) html += `<p class="next">Te falta subir: ${pend.map(x => `<b>${x.tipo} del ${fmt(x.f,{weekday:"long"})}</b>`).join(", ")}. Lo puedes hacer en Semana.</p>`;
   if (prox && !(s && prox === s)) html += `<p class="next">Próxima: <b>${fmt(prox.f,{weekday:"long",day:"numeric",month:"short"})}</b> · ${prox.tipo}, ${fmtKm(prox.km)} km</p>`;
   return html;
@@ -1977,7 +2123,7 @@ $("veDel").addEventListener("click", async () => {
   $("ver").hidden = true; pintar();
 });
 ["subir","ver","info","reloj","avisos","comp"].forEach(x => $(x).addEventListener("click", e => { if (e.target.id === x) $(x).hidden = true; }));
-document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("comp").hidden) { $("comp").hidden = true; return; } $("reloj").hidden = true; $("avisos").hidden = true; $("subir").hidden = true; $("ver").hidden = true; $("info").hidden = true; if (!$("fiesta").hidden) $("fiOk").click(); if (!$("rescate").hidden) $("reOk").click(); }
+document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("tips").hidden) return cerrarTips(); if (!$("comp").hidden) { $("comp").hidden = true; return; } $("reloj").hidden = true; $("avisos").hidden = true; $("subir").hidden = true; $("ver").hidden = true; $("info").hidden = true; if (!$("fiesta").hidden) $("fiOk").click(); if (!$("rescate").hidden) $("reOk").click(); }
   if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".row[data-info]")) { e.preventDefault(); abrirInfo(e.target.dataset.info); } });
 
 document.addEventListener("click", e => {
@@ -2051,7 +2197,7 @@ window.__polloCelebra = (balde, logros) => {
 
 // ====== 9. ARRANQUE: cargar fotos guardadas y pintar ======
 iniciarReloj();
-iniciarAvisos();
+iniciarTips(); iniciarAvisos();
 avisar();
 pintar();
 mostrar(location.hash.slice(1));
